@@ -1,0 +1,23 @@
+/* Cabecera principal */
+.cabecera-principal {
+    position: sticky;
+    top: 0;
+    z-index: 3000;
+    border-bottom: 0.0625rem solid var(--volcan-borde-medio);
+    background-color: var(--volcan-blanco);
+    box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.04);
+}
+
+.barra-superior {
+    padding: 0.45rem 0;
+    background-color: var(--volcan-claro);
+    font-size: clamp(0.78rem, 0.88vw, 0.95rem);
+}
+
+.contenido-barra-superior {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1.5rem;
+}

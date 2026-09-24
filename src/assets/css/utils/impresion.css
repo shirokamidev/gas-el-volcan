@@ -1,0 +1,148 @@
+/* Catálogo de productos en papel */
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+@media print {
+    .cabecera-principal,
+    .pie-pagina,
+    .pagina-productos .hero-catalogo,
+    .pagina-productos .columna-filtros,
+    .pagina-productos .herramientas-catalogo,
+    .pagina-productos .restablecer-filtros,
+    .pagina-productos .overlay-filtros,
+    .pagina-productos .producto-controles {
+        display: none;
+    }
+
+    body:has(.pagina-productos) #root,
+    body:has(.pagina-productos) .layout-publico,
+    body:has(.pagina-productos) .contenido-principal {
+        display: block;
+        min-height: 0;
+        height: auto;
+        overflow: visible;
+    }
+
+    body:has(.pagina-productos),
+    .pagina-productos,
+    .pagina-productos .seccion-catalogo-fondo {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        background: var(--volcan-blanco);
+        color: var(--volcan-oscuro);
+    }
+
+    .pagina-productos .contenedor-catalogo-principal,
+    .pagina-productos .layout-catalogo,
+    .pagina-productos .columna-productos {
+        display: block;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .pagina-productos .columna-productos::before {
+        content: "Gas El Volcán · Catálogo de Productos";
+        display: block;
+        margin-bottom: 3mm;
+        color: var(--volcan-azul);
+        font-size: 17pt;
+        font-weight: 700;
+    }
+
+    .pagina-productos .texto-resultados.activo {
+        display: block;
+        margin-bottom: 3mm;
+        font-size: 10pt;
+    }
+
+    .pagina-productos .grilla-productos-catalogo.row {
+        display: block;
+        font-size: 0;
+        --bs-gutter-x: 0;
+        --bs-gutter-y: 0;
+        break-inside: auto;
+        padding: 0;
+        width: 100%;
+        margin: 0;
+    }
+
+    .pagina-productos .grilla-productos-catalogo.row > .col,
+    .pagina-productos .grilla-productos-catalogo.row > [class*="col-"] {
+        display: inline-block;
+        vertical-align: top;
+        width: 50%;
+        height: 82mm;
+        box-sizing: border-box;
+        max-width: none;
+        min-width: 0;
+        margin: 0;
+        padding: 0 2mm 4mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .pagina-productos .tarjeta-producto {
+        display: flex;
+        flex-direction: column;
+        height: 78mm;
+        min-height: 0;
+        box-sizing: border-box;
+        font-size: 10pt;
+        padding: 3mm;
+        border: 0.0625rem solid var(--volcan-borde-medio);
+        box-shadow: none;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .pagina-productos .producto-enlace-img {
+        height: 25mm;
+        flex-shrink: 0;
+        margin-bottom: 3mm;
+    }
+
+    .pagina-productos .tarjeta-producto .producto-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .pagina-productos .producto-detalle {
+        margin-bottom: 3mm;
+        min-height: 0;
+        font-size: 8.5pt;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .pagina-productos .producto-nombre {
+        font-size: 12pt;
+        min-height: 0;
+        margin-bottom: 2mm;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .pagina-productos .barra-resultados {
+        margin-bottom: 1mm;
+    }
+
+    .pagina-productos .producto-precios {
+        min-height: 0;
+        flex-shrink: 0;
+    }
+
+    .pagina-productos .precio-principal {
+        font-size: 11pt;
+    }
+
+    .pagina-productos .precio-secundario {
+        font-size: 9pt;
+    }
+}

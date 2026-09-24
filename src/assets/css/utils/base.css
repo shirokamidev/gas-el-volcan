@@ -1,0 +1,184 @@
+/* Sucursal virtual y compra */
+.pagina-nueva {
+    min-height: 72vh;
+    padding: 1.25rem 0 5rem;
+    background: #f6f8fa;
+    color: var(--volcan-texto);
+}
+
+.pagina-nueva .ruta-navegacion {
+    margin-bottom: 1.75rem;
+}
+
+.pagina-nueva h1, .pagina-nueva h2, .pagina-nueva h3 {
+    font-weight: 700;
+}
+
+.pagina-nueva h1 {
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    color: var(--volcan-azul-oscuro);
+}
+
+.pagina-nueva h2 {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    color: var(--volcan-azul-oscuro);
+}
+
+.pagina-nueva h3 {
+    font-size: 1.08rem;
+    color: var(--volcan-azul-oscuro);
+}
+
+.pagina-nueva p {
+    line-height: 1.65;
+}
+
+.panel-nuevo {
+    min-width: 0;
+    background: #fff;
+    border: .0625rem solid #e1e7ec;
+    border-radius: .9rem;
+    padding: 1.25rem;
+    box-shadow: 0 .5rem 1.7rem rgba(0, 44, 80, .045);
+}
+
+.etiqueta-capsula {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .4rem .8rem;
+    color: var(--volcan-azul);
+    border-radius: 3rem;
+    background: #e8f2fa;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+}
+
+.encabezado-nuevo {
+    max-width: 50rem;
+    margin: 0 0 2rem;
+}
+
+.encabezado-nuevo h1 {
+    margin: 1rem 0 .65rem;
+}
+
+.encabezado-nuevo p {
+    color: #5f7080;
+}
+
+.pagina-nueva .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.pagina-nueva .boton:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+}
+
+.boton-rojo-nuevo {
+    background: #c53040;
+    color: #fff;
+    border: .0625rem solid #c53040;
+}
+
+.boton-rojo-nuevo:hover {
+    background: #96212f;
+    color: #fff;
+}
+
+.formulario-nuevo label {
+    display: block;
+    margin-bottom: .4rem;
+    font-weight: 600;
+    font-size: .86rem;
+}
+
+.formulario-nuevo input:not([type="radio"]):not([type="checkbox"]), .formulario-nuevo select,
+.rastreo-formulario input, .admin-busqueda input, .cuenta-eliminar input {
+    width: 100%;
+    min-height: 2.85rem;
+    border: .0625rem solid #d9e0e6;
+    border-radius: .48rem;
+    background: #fff;
+    padding: .75rem .85rem;
+    color: #202e3b;
+    outline-color: var(--volcan-azul);
+}
+
+.formulario-nuevo input:disabled {
+    background: #f3f5f7;
+    color: #88929c;
+    cursor: not-allowed;
+}
+
+.formulario-grilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.formulario-grilla .campo-ancho {
+    grid-column: 1 / -1;
+}
+
+.formulario-nuevo h2 {
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    margin: .25rem 0 1.2rem;
+}
+
+.formulario-nuevo h2:not(:first-child) {
+    margin-top: 1.8rem;
+    padding-top: 1.4rem;
+    border-top: .0625rem solid #e7edf1;
+}
+
+.formulario-nuevo .boton {
+    margin-top: .75rem;
+}
+
+.error-nuevo {
+    color: #bb2737;
+    font-weight: 600;
+    font-size: .84rem;
+    margin: .35rem 0 .9rem;
+}
+
+.mensaje-formulario-nuevo {
+    margin: 1rem 0 0;
+    color: var(--volcan-azul);
+    font-weight: 600;
+}
+
+.aviso-demostracion {
+    color: #667786;
+    font-size: .83rem;
+    padding: .85rem 1rem;
+    border-radius: .5rem;
+    background: #eff4f8;
+    margin-top: 1rem;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .panel-nuevo {
+        padding: 1.7rem;
+    }
+    .formulario-grilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Textos de controles Bootstrap */
+button, input, select, textarea, .btn, .form-control, .form-select {
+    font-family: 'Montserrat', sans-serif;
+}

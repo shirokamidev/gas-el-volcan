@@ -1,0 +1,193 @@
+/* Tarjetas del catálogo */
+.tarjeta-producto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    position: relative;
+    overflow: visible;
+    padding: 1.5rem 1.1rem;
+    border: 0.0625rem solid var(--volcan-borde-claro);
+    border-radius: 0.625rem;
+    background: var(--volcan-blanco);
+    box-shadow: 0 0.3125rem 1rem rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+.tarjeta-producto:hover {
+    z-index: 2;
+    box-shadow: 0 0.625rem 1.5rem rgba(0, 0, 0, 0.1);
+}
+
+/* Imagen del producto */
+.producto-enlace-img {
+    display: block;
+    position: relative;
+    overflow: visible;
+    width: 100%;
+    margin-bottom: 0.9rem;
+    text-align: center;
+}
+
+.producto-enlace-img:hover {
+    z-index: 3;
+}
+
+.producto-img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 9.375rem;
+    object-fit: contain;
+    transform-origin: center;
+    transition: transform 0.45s ease;
+}
+
+.producto-enlace-img:hover .producto-img {
+    transform: scale(1.06);
+}
+
+/* Datos del producto */
+.producto-categoria {
+    margin-bottom: 0.25rem;
+    color: var(--volcan-naranja);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.producto-nombre {
+    margin-bottom: 0.5rem;
+    color: var(--volcan-azul);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.producto-detalle {
+    flex-grow: 1;
+    margin-bottom: 0.9rem;
+    color: var(--volcan-gris);
+    font-size: 0.97rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Precios del producto */
+.producto-precios {
+    width: 100%;
+    text-align: center;
+}
+
+.precio-principal {
+    margin-bottom: 0.2rem;
+    color: var(--volcan-oscuro);
+    font-size: 1.16rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.precio-secundario {
+    margin-bottom: 0;
+    color: var(--volcan-gris-claro);
+    font-size: 0.96rem;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+/* Control de cantidad */
+.producto-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    width: 100%;
+    margin-top: 0.9rem;
+}
+
+.producto-controles .boton {
+    display: flex;
+    width: 100%;
+    padding: 0.72rem 0.3rem;
+    font-size: 0.92rem;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .tarjeta-producto {
+        padding: 1.45rem 1rem;
+    }
+    .producto-precios {
+        min-height: 3rem;
+    }
+    .precio-principal {
+        font-size: 1.12rem;
+    }
+    .precio-secundario {
+        font-size: 0.96rem;
+    }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .tarjeta-producto {
+        padding: 1.5rem 1rem;
+    }
+    .producto-img {
+        height: 9.375rem;
+    }
+    .producto-nombre {
+        font-size: clamp(1.16rem, 1.1vw, 1.32rem);
+    }
+    .producto-detalle {
+        font-size: clamp(0.86rem, 0.92vw, 1rem);
+    }
+    .precio-principal {
+        font-size: clamp(0.95rem, 1vw, 1.12rem);
+    }
+    .precio-secundario {
+        font-size: clamp(0.82rem, 0.87vw, 0.96rem);
+    }
+    .producto-controles .boton {
+        padding: 0.68rem 0.3rem;
+        font-size: clamp(0.83rem, 0.86vw, 0.95rem);
+    }
+}
+
+/* Clases de uso compartido */
+.oferta-precio-etiqueta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .55rem;
+    margin: .4rem 0;
+    font-size: .82rem;
+}
+
+.oferta-precio-etiqueta span {
+    padding: .2rem .55rem;
+    border-radius: .3rem;
+    background: #eaf4e9;
+    color: #286735;
+    font-weight: 700;
+}
+
+.oferta-precio-etiqueta del {
+    color: #8d959e;
+}
+
+/* Nombres de categorías */
+.tarjeta-producto .producto-categoria {
+    text-transform: none;
+}
+
+/* Mayúsculas y minúsculas de las categorías */
+.tarjeta-producto .producto-categoria {
+    text-transform: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+}

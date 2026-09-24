@@ -1,0 +1,42 @@
+@import './admin-tablas.css';
+@import './admin-formularios.css';
+
+/* Distribución de categorías y formulario */
+.admin-categorias-layout {
+    align-items: start;
+}
+
+.admin-mensaje-categoria {
+    margin-top: 1rem;
+    color: var(--volcan-azul);
+    font-weight: 600;
+}
+
+.admin-reporte-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.admin-reporte-acciones .boton,
+.admin-boleta-acciones .boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Avisos y bordes de validación */
+.admin-categorias-layout .admin-campo [aria-invalid="true"] {
+    border-color: var(--volcan-rojo);
+}
+
+.admin-categorias-layout .admin-error-campo {
+    color: var(--volcan-rojo);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: 0.4rem;
+}
+
+.admin-categorias-layout .admin-formulario .admin-error {
+    margin: 1rem 0 0;
+}

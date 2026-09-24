@@ -1,0 +1,13 @@
+/* Hojas de estilos compartidas */
+@import './utils/variables.css';
+@import './utils/fuentes.css';
+@import './utils/base.css';
+@import './utils/clases-comunes.css';
+@import './utils/contenedores.css';
+@import './utils/botones.css';
+@import './utils/formularios.css';
+@import './utils/header.css';
+@import './utils/navbar.css';
+@import './utils/footer.css';
+@import './utils/seguimiento-pedidos.css';
+@import './utils/vistas-compartidas.css';

@@ -1,0 +1,21 @@
+/* Fuentes Montserrat */
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../../fonts/montserrat/Montserrat-Variable.woff2') format('woff2');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url('../../fonts/montserrat/Montserrat-Italic-Variable.woff2') format('woff2');
+    font-weight: 400 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Tipografía de la tienda y administración */
+:root, body, #root, button, input, select, textarea {
+    font-family: 'Montserrat', sans-serif;
+}

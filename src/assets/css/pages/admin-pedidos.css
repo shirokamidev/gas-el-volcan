@@ -1,0 +1,247 @@
+/* Pedidos y perfil administrativo */
+.admin-ordenes-contenido {
+    padding: 1.5rem;
+}
+
+.admin-ordenes-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.admin-busqueda {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    border: .0625rem solid #d5e1e9;
+    padding: .1rem .7rem;
+    border-radius: .5rem;
+    min-width: min(100%, 19rem);
+}
+
+.admin-busqueda input {
+    border: 0;
+    min-height: 2.5rem;
+    padding: .5rem 0;
+    outline: none;
+}
+
+.tabla-ordenes-scroll {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.tabla-ordenes {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .84rem;
+}
+
+.tabla-ordenes th {
+    padding: .85rem .7rem;
+    background: #eef4f8;
+    color: var(--volcan-azul-oscuro);
+    white-space: nowrap;
+    text-align: left;
+}
+
+.tabla-ordenes td {
+    padding: .95rem .7rem;
+    border-bottom: .0625rem solid #e4ecf1;
+    vertical-align: middle;
+}
+
+.tabla-ordenes td:first-child {
+    white-space: nowrap;
+}
+
+.tabla-ordenes button {
+    background: #e8f2f9;
+    color: var(--volcan-azul);
+    border: 0;
+    padding: .5rem .65rem;
+    border-radius: .4rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-detalle-orden {
+    margin-top: 2rem;
+    padding: 1.2rem;
+    border: .0625rem solid #dbe5ec;
+    border-radius: .7rem;
+}
+
+.admin-estado-editar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+}
+
+.admin-estado-editar label {
+    font-weight: 700;
+    color: var(--volcan-azul-oscuro);
+}
+
+.admin-estado-editar select {
+    min-height: 2.6rem;
+    padding: .5rem .7rem;
+    border: .0625rem solid #cedae4;
+    border-radius: .5rem;
+}
+
+.admin-perfil {
+    max-width: 63rem;
+}
+
+.admin-perfil-pestanas {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: .0625rem solid #e0e8ee;
+    margin-bottom: 1.7rem;
+    gap: .5rem;
+}
+
+.admin-perfil-pestanas button {
+    border: 0;
+    padding: .8rem 1rem;
+    background: transparent;
+    color: #5a6b7a;
+    font-weight: 700;
+}
+
+.admin-perfil-pestanas button.activo {
+    color: var(--volcan-azul);
+    border-bottom: .16rem solid var(--volcan-naranja);
+}
+
+/* La ficha reutiliza las etapas y el mapa de seguimiento de la tienda. */
+.admin-ordenes-contenido {
+    min-width: 0;
+    padding: 1rem;
+}
+.admin-detalle-orden {
+    min-width: 0;
+    padding: 1rem;
+    margin-top: 1.25rem;
+}
+.admin-detalle-orden .detalle-orden,
+.admin-detalle-orden .seguimiento-mapa-panel,
+.admin-detalle-orden .seguimiento-mapa-leaflet {
+    min-width: 0;
+    max-width: 100%;
+}
+.admin-detalle-orden .seguimiento-mapa-panel {
+    margin-top: 1.25rem;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .admin-ordenes-contenido {
+        padding: 1.5rem;
+    }
+    .admin-detalle-orden {
+        padding: 1.2rem;
+    }
+}
+
+/* El detalle aparece junto al pedido seleccionado. */
+.admin-orden-detalle-fila > td {
+    padding: .5rem 0 1.3rem;
+    border-bottom: .0625rem solid #dbe5ed;
+}
+.admin-orden-detalle-fila .admin-detalle-orden { margin-top: .25rem; }
+.admin-ordenes-acciones { display: flex; align-items: center; gap: .7rem; }
+.admin-ordenes-acciones button,
+.admin-ordenes-acciones a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-height: 2.65rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.admin-ordenes-acciones a { color: var(--volcan-azul); }
+.admin-ordenes-acciones a:hover { color: var(--volcan-naranja); text-decoration: underline; }
+.admin-orden-texto-movil { display: none; }
+.admin-estado-editar { justify-content: flex-start; }
+.admin-estado-editar label { margin: 0; }
+
+/* Las compras de teléfonos y tabletas usan filas legibles sin scroll lateral. */
+@media (max-width: 991.98px) {
+    .tabla-ordenes-scroll { overflow: visible; min-width: 0; }
+    .tabla-ordenes, .tabla-ordenes tbody { display: block; width: 100%; }
+    .tabla-ordenes thead { display: none; }
+    .tabla-ordenes .admin-orden-fila {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: .6rem .75rem;
+        padding: 1rem 0;
+        border-bottom: .0625rem solid #dbe5ed;
+    }
+    .tabla-ordenes .admin-orden-fila td {
+        padding: 0;
+        min-width: 0;
+        border: 0;
+        overflow-wrap: anywhere;
+    }
+    .admin-orden-numero { grid-column: 1; grid-row: 1; font-size: .9rem; }
+    .admin-orden-fecha { grid-column: 2; grid-row: 1; text-align: right; font-size: .88rem; }
+    .admin-orden-cliente { grid-column: 1 / -1; grid-row: 2; font-size: .85rem; }
+    .admin-orden-estado { grid-column: 1; grid-row: 3; }
+    .admin-orden-total { grid-column: 2; grid-row: 3; text-align: right; font-weight: 700; }
+    .admin-orden-celda-acciones { grid-column: 1 / -1; grid-row: 4; }
+    .admin-ordenes-acciones { gap: .65rem; width: 100%; }
+    .admin-ordenes-acciones button,
+    .admin-ordenes-acciones a {
+        flex: 1 1 0;
+        min-width: 0;
+        background: #e8f2f9;
+        padding: .65rem .35rem;
+        border-radius: .4rem;
+        font-size: .83rem;
+        color: var(--volcan-azul);
+    }
+    .admin-ordenes-acciones button:hover,
+    .admin-ordenes-acciones a:hover { background: #dcecf6; }
+    .admin-orden-texto-escritorio { display: none; }
+    .admin-orden-texto-movil { display: inline; }
+    .tabla-ordenes .admin-orden-detalle-fila { display: block; }
+    .tabla-ordenes .admin-orden-detalle-fila > td { display: block; width: 100%; }
+    .admin-orden-estado .estado-pedido { max-width: 100%; }
+    .admin-detalle-orden .seguimiento-etapas { grid-template-columns: minmax(0, 1fr); }
+    .admin-detalle-orden .seguimiento-etapa:not(.activo) { display: none; }
+    .admin-estado-editar { align-items: stretch; flex-direction: column; gap: .5rem; }
+    .admin-estado-editar select { width: 100%; }
+}
+@media (min-width: 992px) {
+    .admin-orden-detalle-fila .seguimiento-etapas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .admin-orden-detalle-fila .seguimiento-etapa:not(.activo) { display: flex; }
+}
+@media (max-width: 767.98px) {
+    .admin-ordenes-contenido { padding: 1rem; }
+    .admin-ordenes-superior { align-items: stretch; }
+    .admin-busqueda { width: 100%; }
+    .admin-busqueda input { width: 100%; min-width: 0; }
+}
+
+/* Las etapas inactivas quedan ocultas al consultar desde dispositivos pequeños. */
+@media (max-width: 991.98px) {
+    .admin-cuerpo .admin-detalle-orden .seguimiento-etapas {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .admin-cuerpo .admin-detalle-orden .seguimiento-etapa:not(.activo) {
+        display: none;
+    }
+    .admin-cuerpo .admin-detalle-orden .seguimiento-etapa.activo {
+        display: flex;
+    }
+}

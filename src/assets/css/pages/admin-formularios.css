@@ -1,0 +1,401 @@
+/* Validación y formularios de administración */
+.admin-formulario {
+    max-width: 68rem;
+}
+
+.admin-formulario-grilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.admin-campo {
+    min-width: 0;
+}
+
+.admin-campo label {
+    display: block;
+    margin-bottom: .4rem;
+    color: #253c55;
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+.admin-campo label span {
+    color: #dc3545;
+}
+
+.admin-campo input, .admin-campo select, .admin-campo textarea, .admin-herramientas input {
+    width: 100%;
+    min-height: 2.8rem;
+    border: .0625rem solid #cdd7e0;
+    border-radius: .45rem;
+    background: #fff;
+    padding: .65rem .8rem;
+    color: #1a1a1a;
+}
+
+.admin-campo textarea {
+    resize: vertical;
+}
+
+.admin-campo input:focus, .admin-campo select:focus, .admin-campo textarea:focus {
+    outline: .12rem solid #b9d6ec;
+    border-color: #004b87;
+}
+
+.admin-campo small {
+    display: block;
+    margin-top: .3rem;
+    color: #66788c;
+    font-size: .82rem;
+}
+
+.admin-error {
+    border: .0625rem solid #f3c1c6;
+    border-radius: .5rem;
+    padding: .85rem;
+    background: #fff4f5;
+    color: #af2232;
+}
+
+.admin-pie-formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin-top: 1.5rem;
+}
+
+/* La ayuda y el aviso de un mismo campo quedan juntos. */
+.admin-formulario .admin-campo small {
+    margin-top: 0.2rem;
+    line-height: 1.4;
+}
+
+.admin-formulario .admin-campo .ayuda-dominios-correo {
+    margin: 0;
+    padding: 0;
+    color: #66788c;
+    font-size: inherit;
+}
+
+/* Validaciones de administración */
+.admin-campo [aria-invalid="true"],
+.admin-formulario textarea[aria-invalid="true"] {
+    border-color: var(--volcan-rojo);
+}
+
+.admin-campo .admin-error-campo,
+.admin-formulario .admin-error-campo {
+    display: block;
+    color: var(--volcan-rojo);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.admin-formulario .admin-error {
+    padding: 0.85rem 1rem;
+    border-radius: 0.375rem;
+    border: 0;
+    background-color: #fff1f1;
+    color: #ba2631;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.admin-formulario .admin-campo textarea {
+    width: 100%;
+    resize: vertical;
+}
+
+/* Distribución de formularios en pantallas pequeñas */
+.admin-formulario {
+    width: 100%;
+    max-width: 100%;
+}
+
+.admin-campo label {
+    line-height: 1.5;
+}
+
+/* Textos de ayuda y errores del formulario */
+.admin-campo label {
+    font-size: 0.98rem;
+}
+
+.admin-campo input,
+.admin-campo select,
+.admin-campo textarea {
+    font-size: 1rem;
+}
+
+.admin-formulario .admin-error {
+    margin-bottom: 0;
+}
+
+.admin-formulario-grilla {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.admin-formulario,
+.admin-tarjeta {
+    padding: 1.1rem;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .admin-formulario-grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-formulario, .admin-tarjeta { padding: 1.4rem; }
+}
+
+/* Misma jerarquía de textos que en Login y Registro, sin bordes rojos en avisos generales. */
+.admin-formulario .admin-campo .ayuda-dominios-correo {
+    display: block;
+    margin: 0.2rem 0 0;
+    padding: 0;
+    color: #66788c;
+    font-size: 0.82rem;
+    line-height: 1.4;
+}
+
+/* Controles administrativos con la misma presentación de validación de la tienda. */
+.admin-formulario .admin-campo label {
+    color: #35485a;
+    font-weight: 700;
+    margin-bottom: .4rem;
+}
+.admin-formulario .admin-campo .admin-error-campo {
+    margin: .2rem 0 0;
+    line-height: 1.4;
+}
+.admin-formulario .admin-error {
+    margin: 1rem 0;
+    border: 0;
+    background: #fff1f1;
+    padding: .85rem 1rem;
+}
+.admin-formulario .admin-pie-formulario {
+    align-items: center;
+    margin-top: 1rem;
+}
+
+/* En teléfonos, las acciones de formulario permanecen en la misma fila. */
+@media (max-width: 767.98px) {
+    .admin-formulario .admin-pie-formulario {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem;
+        width: 100%;
+    }
+    .admin-formulario .admin-pie-formulario .boton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+    }
+    .admin-formulario .admin-pie-formulario .boton-borde-oscuro {
+        background: var(--volcan-azul);
+        border-color: var(--volcan-azul);
+        color: var(--volcan-blanco);
+    }
+    .admin-formulario .admin-pie-formulario .boton-borde-oscuro:hover,
+    .admin-formulario .admin-pie-formulario .boton-borde-oscuro:focus-visible {
+        background: var(--volcan-azul-oscuro);
+        border-color: var(--volcan-azul-oscuro);
+        color: var(--volcan-blanco);
+    }
+}
+
+/* Editor visual de publicaciones */
+.editor-blog-bloque {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border: .0625rem solid var(--volcan-borde-medio);
+    border-radius: .5rem;
+    background: var(--volcan-blanco);
+}
+
+.editor-blog-cabecera {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .75rem;
+}
+
+.editor-blog-cabecera > .admin-campo {
+    flex: 1;
+}
+
+.editor-blog-orden,
+.editor-blog-acciones {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    flex-wrap: nowrap;
+}
+
+.editor-blog-acciones {
+    margin-top: .75rem;
+}
+
+.editor-blog-acciones .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    white-space: nowrap;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.editor-blog-acciones .btn svg {
+    flex-shrink: 0;
+}
+
+.editor-blog {
+    border: .0625rem solid #cdd7e0;
+    border-radius: .45rem;
+    overflow: hidden;
+    background-color: var(--volcan-blanco);
+}
+
+.editor-blog:focus-within {
+    border-color: var(--volcan-azul);
+    box-shadow: 0 0 0 .12rem #b9d6ec;
+}
+
+.editor-blog-herramientas {
+    display: flex;
+    align-items: center;
+    gap: .2rem;
+    padding: .35rem .5rem;
+    background: var(--volcan-claro);
+    border-bottom: .0625rem solid #cdd7e0;
+    overflow-x: auto;
+}
+
+.editor-blog-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 2.1rem;
+    width: 2.1rem;
+    height: 2.1rem;
+    padding: 0;
+    border: .0625rem solid transparent;
+    border-radius: .3rem;
+    color: var(--volcan-azul-oscuro);
+    background: transparent;
+}
+
+.editor-blog-boton:hover,
+.editor-blog-boton.activo,
+.editor-blog-boton[aria-expanded="true"] {
+    background: #e5eff7;
+    border-color: #bfd2e3;
+    color: var(--volcan-azul);
+}
+
+.editor-blog-boton:focus-visible {
+    outline: .12rem solid var(--volcan-azul);
+    outline-offset: -.12rem;
+}
+
+.editor-blog-boton:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+.editor-blog-orden .editor-blog-boton {
+    border-color: #cdd7e0;
+    width: 2.8rem;
+    height: 2.8rem;
+    flex-basis: 2.8rem;
+}
+
+.editor-blog-separador {
+    flex: 0 0 .0625rem;
+    height: 1.4rem;
+    margin: 0 .15rem;
+    background: #cdd7e0;
+}
+
+.editor-blog-texto {
+    min-height: 7rem;
+    padding: .85rem 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: left;
+    color: var(--volcan-texto);
+    line-height: 1.65;
+    outline: none;
+}
+
+.editor-blog-texto:empty::before {
+    content: attr(data-placeholder);
+    color: var(--volcan-gris-claro);
+    pointer-events: none;
+}
+
+.editor-blog-texto a {
+    color: var(--volcan-azul);
+    text-decoration: underline;
+}
+
+.editor-blog-enlace {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem;
+    background: var(--volcan-claro);
+    border-bottom: .0625rem solid #cdd7e0;
+}
+
+.admin-campo .editor-blog-enlace input {
+    min-width: 0;
+    min-height: 2.1rem;
+    padding: .35rem .5rem;
+    font-size: .85rem;
+    flex: 1;
+}
+
+.editor-blog-enlace .btn {
+    white-space: nowrap;
+}
+
+.editor-blog-error {
+    padding: .45rem .75rem;
+    background: #fff1f1;
+    color: #ba2631;
+    font-size: .82rem;
+}
+
+@media (max-width: 575.98px) {
+    .editor-blog-bloque {
+        padding: .65rem;
+    }
+
+    .editor-blog-acciones {
+        gap: .35rem;
+    }
+
+    .editor-blog-acciones .btn {
+        flex: 1;
+        font-size: .74rem;
+        padding: .4rem .25rem;
+        gap: .2rem;
+    }
+
+    .editor-blog-enlace {
+        flex-wrap: wrap;
+    }
+
+    .admin-campo .editor-blog-enlace input {
+        flex-basis: 100%;
+    }
+}

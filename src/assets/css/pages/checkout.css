@@ -1,0 +1,616 @@
+/* Confirmación de compra: resumen antes del formulario en celular */
+.pagina-nueva.pagina-checkout {
+    min-height: 0;
+    padding: 1.5rem 0;
+}
+
+.pagina-checkout .ruta-navegacion {
+    padding: 0;
+    margin: 0 0 1.25rem;
+}
+
+.pagina-checkout .encabezado-nuevo {
+    margin: 0 0 1.5rem;
+}
+
+.pagina-checkout .encabezado-nuevo h1 {
+    margin: .65rem 0 .35rem;
+}
+
+.pagina-checkout .encabezado-nuevo p {
+    margin: 0;
+}
+
+.checkout-grilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'resumen' 'formulario';
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.checkout-formulario {
+    grid-area: formulario;
+    min-width: 0;
+}
+
+.checkout-resumen {
+    grid-area: resumen;
+    position: static;
+    min-width: 0;
+    align-self: start;
+    text-align: left;
+}
+
+.pagina-checkout .panel-nuevo {
+    padding: 1.15rem;
+}
+
+.pagina-checkout .panel-nuevo h2 {
+    margin: 0 0 1.1rem;
+}
+
+.pagina-checkout .checkout-campos {
+    gap: .95rem;
+    margin: 0;
+}
+
+.pagina-checkout .checkout-campos > div {
+    min-width: 0;
+}
+
+.pagina-checkout .checkout-campos input:not([type="radio"]):not([type="checkbox"]),
+.pagina-checkout .checkout-campos textarea,
+.pagina-checkout .checkout-campos select {
+    width: 100%;
+    max-width: 100%;
+}
+
+.pagina-checkout .checkout-campos textarea {
+    display: block;
+    resize: none;
+    height: 9rem;
+    min-height: 9rem;
+    max-height: 9rem;
+    overflow-y: auto;
+    padding: .8rem 1rem;
+    border: .0625rem solid #d9e0e6;
+    border-radius: .48rem;
+    color: #202e3b;
+    background: #fff;
+    font-family: inherit;
+    font-size: .95rem;
+    line-height: 1.5;
+}
+
+.pagina-checkout .checkout-ayuda {
+    color: #687987;
+    font-size: .78rem;
+    line-height: 1.4;
+    margin: .2rem 0 0;
+}
+
+.pagina-checkout .checkout-ubicacion-guardada {
+    border: .0625rem solid #dce7ee;
+    border-radius: .55rem;
+    background: #f5f9fc;
+    padding: .8rem .95rem;
+}
+
+.pagina-checkout .checkout-ubicacion-guardada p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.pagina-checkout .checkout-ubicacion-guardada .checkout-etiqueta-ubicacion {
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--volcan-azul);
+    margin-bottom: .2rem;
+}
+
+.pagina-checkout .checkout-ubicacion-guardada small {
+    display: block;
+    margin-top: .25rem;
+    color: #607487;
+    line-height: 1.45;
+}
+
+.pagina-checkout .checkout-ubicacion-guardada a,
+.pagina-checkout .checkout-item-nombre {
+    color: var(--volcan-azul);
+    text-decoration: none;
+}
+
+.pagina-checkout .checkout-ubicacion-guardada a:hover,
+.pagina-checkout .checkout-item-nombre:hover {
+    color: var(--volcan-naranja);
+    text-decoration: underline;
+}
+
+.pagina-checkout .formulario-nuevo h2.checkout-titulo-pago {
+    margin: 1rem 0 .8rem;
+    border-top: .0625rem solid #e7edf1;
+    padding-top: 1rem;
+}
+
+/* En celular y tableta se muestra cada medio de pago en una fila. */
+.pagina-checkout .eleccion-pago {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .65rem;
+}
+
+.pagina-checkout .eleccion-pago .checkout-opcion-pago {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: .65rem;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: .85rem .9rem;
+    border: .0625rem solid #dce5ea;
+    border-radius: .5rem;
+    font-size: .85rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+}
+
+.checkout-opcion-pago input,
+.checkout-opcion-pago svg {
+    flex: 0 0 auto;
+}
+
+.checkout-opcion-pago input {
+    margin: 0;
+    accent-color: var(--volcan-naranja);
+}
+
+.checkout-opcion-pago svg {
+    color: var(--volcan-azul);
+}
+
+.checkout-opcion-pago span {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: .84rem;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.pagina-checkout .checkout-obligatorio {
+    color: #d32332;
+}
+
+.pagina-checkout .checkout-campos .checkout-seleccion-direccion {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pagina-checkout .checkout-seleccion-direccion legend {
+    float: none;
+    width: auto;
+    margin: 0 0 .45rem;
+    font-size: .86rem;
+    font-weight: 600;
+}
+
+.pagina-checkout .checkout-direccion-opcion {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    margin: 0 0 .5rem;
+    padding: .65rem .75rem;
+    border: .0625rem solid #dce5ea;
+    border-radius: .5rem;
+    font-size: .84rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.pagina-checkout .checkout-direccion-opcion:last-child {
+    margin-bottom: 0;
+}
+
+.pagina-checkout .checkout-direccion-opcion input {
+    flex: 0 0 1rem;
+    width: 1rem;
+    height: 1rem;
+    max-width: 1rem;
+    margin: 0;
+    accent-color: var(--volcan-azul);
+}
+
+.pagina-checkout .checkout-direccion-opcion span {
+    min-width: 0;
+}
+
+.pagina-checkout .checkout-condiciones {
+    margin-top: 1.1rem;
+}
+
+.pagina-checkout .aceptar-checkout {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    margin: 0;
+}
+
+.pagina-checkout .aceptar-checkout input {
+    flex: 0 0 auto;
+    margin: .22rem 0 0;
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--volcan-azul);
+}
+
+.pagina-checkout .aceptar-checkout label {
+    display: block;
+    margin: 0;
+    font-size: .84rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.pagina-checkout .aceptar-checkout a {
+    color: var(--volcan-azul);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.pagina-checkout .checkout-condiciones > .error-campo-nuevo {
+    margin: .35rem 0 0;
+    padding: 0;
+    text-align: left;
+}
+
+.pagina-checkout .formulario-nuevo .error-campo-nuevo {
+    color: var(--volcan-rojo);
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.pagina-checkout .checkout-aviso-general {
+    margin: 1rem 0 0;
+}
+
+.pagina-checkout .checkout-formulario > .boton {
+    width: 100%;
+    margin: .85rem 0 0;
+    min-height: 2.85rem;
+}
+
+.checkout-item {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: .7rem;
+    padding: .85rem 0;
+    border-bottom: .0625rem solid #e8eef2;
+}
+
+.checkout-item-imagen {
+    display: inline-flex;
+    flex: 0 0 3.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: .35rem;
+}
+
+.checkout-item-imagen:focus-visible {
+    outline: .15rem solid var(--volcan-azul);
+    outline-offset: .15rem;
+}
+
+.checkout-item-imagen img {
+    display: block;
+    max-width: 100%;
+    height: 3.5rem;
+    object-fit: contain;
+}
+
+.checkout-item > div {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.checkout-item-nombre {
+    display: block;
+    font-size: .81rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.checkout-item small {
+    display: block;
+    font-size: .77rem;
+    color: #667887;
+    margin-top: .2rem;
+}
+
+.checkout-item > strong {
+    margin-left: auto;
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: .83rem;
+}
+
+.pagina-checkout .checkout-resumen .pedido-totales {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.pagina-checkout .checkout-resumen .pedido-totales > div {
+    width: 100%;
+    padding: .5rem 0;
+    justify-content: space-between;
+}
+
+.pagina-checkout .checkout-resumen .pedido-totales-final {
+    padding-top: .85rem;
+}
+
+.pagina-checkout .checkout-resumen > .checkout-nota-privacidad {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: .55rem;
+    color: #66798b;
+    font-size: .78rem;
+    line-height: 1.5;
+    margin: 1rem 0 0;
+}
+
+.checkout-nota-privacidad svg {
+    flex: 0 0 auto;
+    margin-top: .1rem;
+    color: #277d4e;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-nueva.pagina-checkout { padding: 1.5rem 0; }
+    .checkout-grilla {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, .9fr);
+        grid-template-areas: 'formulario resumen';
+        gap: 1rem;
+    }
+    .pagina-checkout .panel-nuevo { padding: 1.15rem; }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .pagina-nueva.pagina-checkout { padding: 2.5rem 0; }
+    .checkout-grilla { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.5rem; }
+    .pagina-checkout .panel-nuevo { padding: 1.5rem; }
+    .pagina-checkout .eleccion-pago { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* El resumen general no debe pegarse al error del checkbox. */
+#root .pagina-checkout form.checkout-formulario > .mensaje-estado-formulario.error.activo.checkout-aviso-general {
+    margin: 1rem 0 0;
+}
+
+/* Los dos avisos son independientes y el error empieza bajo el checkbox. */
+#root .pagina-checkout form .checkout-condiciones > .error-campo-nuevo {
+    margin: .35rem 0 0;
+    padding: 0;
+    text-align: left;
+}
+
+
+
+/* Confirmación: la ficha y las etapas son las mismas del rastreo público. */
+.pagina-confirmacion .confirmacion-encabezado {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    margin-bottom: 1.15rem;
+}
+.pagina-confirmacion .confirmacion-encabezado > svg {
+    flex: 0 0 auto;
+    color: #287a48;
+    margin-top: .2rem;
+}
+.pagina-confirmacion .confirmacion-encabezado > div { min-width: 0; }
+.pagina-confirmacion .confirmacion-encabezado h1 {
+    margin: 0 0 .3rem;
+    font-size: clamp(1.45rem, 3vw, 2rem);
+}
+.pagina-confirmacion .confirmacion-encabezado p {
+    margin: 0;
+    font-size: .92rem;
+    color: #607487;
+}
+.pagina-confirmacion .rastreo-resultado { margin: 0; }
+.pagina-confirmacion .confirmacion-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1rem;
+}
+.pagina-confirmacion .confirmacion-acciones .boton {
+    max-width: 100%;
+    font-weight: 700;
+}
+.pagina-confirmacion .confirmacion-aviso-comprobante {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: .65rem;
+    color: var(--volcan-azul-oscuro);
+    background: #eaf3fa;
+}
+.pagina-confirmacion .confirmacion-aviso-comprobante > svg { flex: 0 0 auto; margin-top: .15rem; }
+.pagina-confirmacion .confirmacion-aviso-comprobante p { margin: .3rem 0 0; color: #566c7d; font-size: .875rem; }
+.pagina-confirmacion .confirmacion-aviso-comprobante a {
+    color: var(--volcan-azul);
+    font-weight: 700;
+    text-decoration: none;
+}
+.pagina-confirmacion .confirmacion-aviso-comprobante a:hover,
+.pagina-confirmacion .confirmacion-aviso-comprobante a:focus-visible {
+    color: var(--volcan-naranja);
+    text-decoration: underline;
+}
+
+/* Confirmación: icono alineado con el título, también en tableta y escritorio. */
+.pagina-confirmacion .confirmacion-encabezado > svg {
+    align-self: flex-start;
+}
+.pagina-confirmacion .confirmacion-acciones .boton {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-confirmacion .confirmacion-acciones .boton {
+        width: auto;
+    }
+}
+
+/* Solo en celular, el encabezado de confirmación se centra como una unidad. */
+.pagina-confirmacion .confirmacion-encabezado {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.pagina-confirmacion .confirmacion-encabezado > svg {
+    align-self: center;
+    margin-top: 0;
+}
+.pagina-confirmacion .confirmacion-encabezado > div {
+    width: 100%;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-confirmacion .confirmacion-encabezado {
+        flex-direction: row;
+        align-items: flex-start;
+        text-align: left;
+    }
+    .pagina-confirmacion .confirmacion-encabezado > svg {
+        align-self: flex-start;
+        margin-top: .2rem;
+    }
+    .pagina-confirmacion .confirmacion-encabezado > div {
+        width: auto;
+    }
+}
+
+/* Página de pago fallido y consulta sin pedido. */
+#root .layout-publico:has(> .contenido-principal .pagina-pago-fallido),
+#root .layout-publico:has(> .contenido-principal .pagina-pedido-no-encontrado) {
+    min-height: 100dvh;
+}
+
+#root .contenido-principal:has(.pagina-pago-fallido),
+#root .contenido-principal:has(.pagina-pedido-no-encontrado) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+}
+
+.pagina-nueva.pagina-pago-fallido,
+.pagina-nueva.pagina-pedido-no-encontrado {
+    flex: 1 0 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.pagina-pago-fallido > .contenedor,
+.pagina-pedido-no-encontrado > .contenedor {
+    width: 100%;
+}
+
+.pago-fallido-contenido,
+.pedido-no-encontrado-contenido {
+    max-width: 50rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.pago-fallido-icono {
+    display: block;
+    margin: 0 auto .6rem;
+    color: var(--volcan-azul);
+}
+
+.pago-fallido-contenido h1,
+.pedido-no-encontrado-contenido h1 {
+    margin: 0 0 .35rem;
+}
+
+.pago-fallido-contenido p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.pago-fallido-subtitulo {
+    color: #607487;
+}
+
+.pago-fallido-contenido .pago-fallido-motivo {
+    margin-top: 1.35rem;
+}
+
+.pago-fallido-contenido .pago-fallido-informacion {
+    margin-top: 1.35rem;
+}
+
+.pago-fallido-contenido .pago-fallido-motivo + .pago-fallido-informacion {
+    margin-top: .35rem;
+}
+
+.pagina-pago-fallido .pago-fallido-volver {
+    display: inline-flex;
+    width: 100%;
+    margin: 1.5rem auto 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.pedido-no-encontrado-contenido {
+    padding: 1.5rem;
+}
+
+.pedido-no-encontrado-contenido a {
+    color: var(--volcan-naranja);
+    font-weight: 700;
+    text-decoration: none;
+    text-underline-offset: .2rem;
+}
+
+.pedido-no-encontrado-contenido a:hover,
+.pedido-no-encontrado-contenido a:focus-visible {
+    color: var(--volcan-azul);
+    text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+    .pagina-pago-fallido .pago-fallido-volver {
+        width: auto;
+    }
+}
+
+/* Evita dividir el encabezado del pedido en pantallas pequeñas. */
+.pedido-no-encontrado-contenido h1 {
+    font-size: clamp(1.2rem, 5.1vw, 2.5rem);
+    white-space: nowrap;
+    letter-spacing: -.02em;
+}
