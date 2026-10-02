@@ -1,0 +1,106 @@
+/* Pantallas de acceso y registro */
+.pantalla-autenticacion {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+    background-color: var(--volcan-claro);
+    color: var(--volcan-texto);
+}
+
+.pantalla-autenticacion .navegacion-superior {
+    width: 100%;
+    max-width: 100rem;
+    padding: 1.5rem 1.25rem 0;
+}
+
+.pantalla-autenticacion .enlace-regresar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--volcan-azul);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.pantalla-autenticacion .enlace-regresar:hover {
+    color: var(--volcan-naranja);
+}
+
+.pantalla-autenticacion .escena-tarjeta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 100rem;
+    padding: 2rem 1.25rem 3rem;
+}
+
+.pantalla-autenticacion .cabecera-tarjeta {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.pantalla-autenticacion .logo-empresa {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: 4.5rem;
+    max-width: 15rem;
+    margin: 0 auto 1.25rem;
+}
+
+.pantalla-autenticacion .titulo-acceso {
+    margin-bottom: 0.4rem;
+    color: var(--volcan-azul);
+    font-size: 1.8rem;
+    line-height: 1.3;
+}
+
+.pantalla-autenticacion .subtitulo-acceso {
+    margin-bottom: 0;
+    color: var(--volcan-gris);
+    font-size: 1.05rem;
+}
+
+/* Pie de página de acceso y registro */
+.pantalla-autenticacion .pie-autenticacion {
+    width: 100%;
+    margin-top: auto;
+    padding-top: 1rem;
+    text-align: center;
+}
+
+.pantalla-autenticacion .texto-copyright {
+    margin: 0;
+    padding: 1rem;
+    color: var(--volcan-gris-claro);
+    font-size: 0.9rem;
+}
+
+.pantalla-autenticacion .banda-degradada-inferior {
+    width: 100%;
+    height: 0.55rem;
+    background: linear-gradient(90deg, var(--volcan-azul), var(--volcan-naranja));
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pantalla-autenticacion .escena-tarjeta {
+        padding: 2.5rem 1.5rem 4rem;
+    }
+    .pantalla-autenticacion .titulo-acceso {
+        font-size: 2rem;
+    }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .pantalla-autenticacion .navegacion-superior {
+        padding-top: 2rem;
+    }
+}

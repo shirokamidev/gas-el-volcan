@@ -1,0 +1,148 @@
+/* Listados, filtros y acciones administrativas */
+.admin-herramientas {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+
+.admin-herramientas label {
+    font-weight: 600;
+}
+
+.admin-herramientas input {
+    flex: 1;
+    min-width: 10rem;
+    max-width: 25rem;
+}
+
+.admin-herramientas .boton {
+    white-space: nowrap;
+}
+
+.admin-tabla-desplazable {
+    overflow-x: auto;
+}
+
+.admin-tabla {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 46rem;
+    font-size: .82rem;
+}
+
+.admin-tabla th {
+    background: #e8f0f7;
+    text-align: left;
+    white-space: nowrap;
+    color: #003865;
+    font-weight: 700;
+}
+
+.admin-tabla td, .admin-tabla th {
+    padding: .95rem .75rem;
+    border-bottom: .0625rem solid #e9edf2;
+}
+
+.admin-tabla tbody tr:hover {
+    background: #f8fafc;
+}
+
+.admin-acciones {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}
+
+.admin-acciones button {
+    border: none;
+    background: none;
+    color: #d93040;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.admin-sin-salto {
+    white-space: nowrap;
+}
+
+/* Acciones de productos */
+.admin-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+}
+
+.admin-acciones a, .admin-acciones button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.4rem;
+    min-height: 2.4rem;
+    border-radius: 0.3rem;
+    background: transparent;
+    text-decoration: none;
+}
+
+.admin-acciones button {
+    color: var(--volcan-rojo);
+}
+
+.admin-acciones a {
+    color: var(--volcan-azul);
+}
+
+/* Botones de administración */
+.admin-acciones {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 2.65rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: max-content;
+    margin: 0 auto;
+}
+
+.admin-acciones > a,
+.admin-acciones > button {
+    width: 2.65rem;
+    height: 2.65rem;
+    min-width: 2.65rem;
+    min-height: 2.65rem;
+    padding: 0;
+    text-decoration: none;
+}
+
+.admin-acciones > :first-child {
+    color: var(--volcan-azul);
+}
+
+.admin-acciones > :last-child {
+    color: var(--volcan-rojo);
+}
+
+.admin-acciones > a:hover,
+.admin-acciones > button:hover {
+    background: #e9f2f8;
+}
+
+.admin-rol {
+    text-transform: capitalize;
+}
+
+.admin-tabla th:last-child,
+.admin-tabla td:last-child {
+    text-align: center;
+}
+
+.admin-tabla {
+    font-size: 0.92rem;
+}
+
+/* Textos de tablas */
+.admin-tabla {
+    font-size: 1rem;
+}

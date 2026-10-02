@@ -1,0 +1,497 @@
+/* Campos y formularios */
+.formulario-generico {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.grupo-input {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-campo,
+.caja-input-flex {
+    width: 100%;
+    border: 0.0625rem solid var(--volcan-borde-oscuro);
+    border-radius: 0.4rem;
+    background-color: var(--volcan-blanco);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-campo {
+    padding: 0.9rem 1.2rem;
+    font-size: 1rem;
+    color: var(--volcan-texto);
+    font-family: inherit;
+    outline: none;
+}
+
+.input-campo:focus,
+.caja-input-flex:focus-within {
+    border-color: var(--volcan-azul);
+    box-shadow: 0 0 0 0.2rem rgba(0, 75, 135, 0.1);
+}
+
+.input-campo::placeholder,
+.input-limpio::placeholder {
+    color: var(--volcan-gris-claro);
+}
+
+.caja-input-flex {
+    display: flex;
+    align-items: center;
+    padding: 0 0.8rem;
+    overflow: hidden;
+}
+
+.input-limpio {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 0.9rem 0.5rem;
+    font-size: 1rem;
+    color: var(--volcan-texto);
+    font-family: inherit;
+}
+
+.icono-izquierdo {
+    color: var(--volcan-azul);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.icono-derecho {
+    color: var(--volcan-gris-claro);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icono-toggle-password {
+    border: none;
+    background: transparent;
+    padding: 0.25rem;
+    font: inherit;
+}
+
+.icono-derecho:hover,
+.icono-derecho:focus-visible {
+    color: var(--volcan-azul);
+}
+
+.texto-ayuda {
+    font-size: 0.85rem;
+    color: var(--volcan-gris-claro);
+    margin-top: 0.4rem;
+    padding-left: 0.2rem;
+    line-height: 1.3;
+    text-align: left;
+}
+
+.select-campo {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1.1em;
+    padding-right: 2.2rem;
+}
+
+.divisor-formulario {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.8rem 0;
+    color: var(--volcan-gris-claro);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.divisor-formulario::before,
+.divisor-formulario::after {
+    content: "";
+    flex: 1;
+    border-bottom: 0.0625rem solid var(--volcan-borde-medio);
+}
+
+.divisor-formulario::before {
+    margin-right: 1rem;
+}
+
+.divisor-formulario::after {
+    margin-left: 1rem;
+}
+
+/* Avisos del formulario */
+.mensaje-error-input {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 0.3rem;
+    text-align: left;
+    display: none;
+}
+
+.mensaje-error-input.activo,
+.mensaje-estado-formulario.activo {
+    display: block;
+}
+
+.mensaje-estado-formulario {
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.82rem;
+    margin: 0;
+    display: none;
+}
+
+.mensaje-estado-formulario.exito {
+    color: var(--volcan-azul);
+    background-color: #eaf5ff;
+}
+
+.mensaje-estado-formulario.error {
+    color: #ba2631;
+    background-color: #fff1f1;
+}
+
+/* Campos de texto extensos */
+textarea {
+    resize: none;
+}
+
+/* Estados de validación compartidos */
+.mensaje-estado-formulario.activo {
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 0.4rem;
+    text-align: left;
+    line-height: 1.45;
+}
+
+.input-campo.campo-invalido,
+.caja-input-flex.campo-invalido,
+.form-grupo .campo-invalido {
+    border-color: var(--volcan-rojo);
+}
+
+/* Avisos de formularios y cuenta */
+.mensaje-error-rectangulo {
+    display: block;
+    margin: 0.75rem 0;
+    padding: 0.75rem 1rem;
+    background-color: #fff1f1;
+    border: 0;
+    border-radius: 0.4rem;
+    color: #ac2230;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* Campos con errores de validación */
+:where(.form-control, .input-campo, textarea, .formulario-nuevo input, .admin-campo input,
+       .perfil-formulario input, .seguridad-formulario input, .buscador-footer input):is(.is-invalid, .campo-invalido, .campo-con-error, [aria-invalid="true"]):not([type="checkbox"]):not([type="radio"]):not([type="password"]) {
+    border-color: var(--volcan-rojo);
+    padding-right: 2.65rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1.1rem;
+}
+
+:where(select, .form-select):is(.is-invalid, .campo-invalido, .campo-con-error, [aria-invalid="true"]),
+:where(input, textarea):is(.is-invalid, .campo-invalido, .campo-con-error, [aria-invalid="true"]) {
+    border-color: var(--volcan-rojo);
+}
+
+:where(select, .form-select):is(.is-invalid, .campo-invalido, [aria-invalid="true"]) {
+    padding-right: 4.25rem;
+}
+
+:where(.caja-input-flex, .input-campo):is(.campo-con-error, .campo-invalido) {
+    border-color: var(--volcan-rojo);
+}
+
+/* Icono de alerta en la parte superior de los campos de mensaje */
+textarea:is(.is-invalid, .campo-invalido, .campo-con-error, [aria-invalid="true"]):not([type="checkbox"]):not([type="radio"]):not([type="password"]) {
+    background-position: right 0.8rem top 0.8rem;
+}
+
+/* Contraseñas sin control de visibilidad */
+.formulario-nuevo input[type="password"][aria-invalid="true"],
+.admin-campo input[type="password"][aria-invalid="true"] {
+    padding-right: 2.65rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1.1rem;
+}
+
+/* Aviso junto al selector sin ocultar su flecha */
+.admin-campo select[aria-invalid="true"],
+.formulario-nuevo select[aria-invalid="true"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 2.15rem center;
+    background-size: 1.1rem;
+}
+
+/* Avisos de error compartidos: mismos tamaños, sin cubrir la flecha del select */
+#root form :is(input, textarea):is([aria-invalid="true"], .is-invalid, .campo-invalido, .campo-con-error):not([type="checkbox"]):not([type="radio"]):not([type="password"]) {
+    border-color: var(--volcan-rojo);
+    padding-right: 2.65rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1.1rem;
+}
+
+#root form textarea:is([aria-invalid="true"], .is-invalid, .campo-invalido, .campo-con-error) {
+    background-position: right 0.8rem top 0.8rem;
+}
+
+#root form select:is([aria-invalid="true"], .is-invalid, .campo-invalido, .campo-con-error) {
+    appearance: none;
+    border-color: var(--volcan-rojo);
+    padding-right: 4.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat;
+    background-position: right 2.15rem center, right 0.8rem center;
+    background-size: 1.1rem, 1.1rem;
+}
+
+.caja-input-flex .icono-alerta-password {
+    flex-shrink: 0;
+    color: var(--volcan-rojo);
+    margin-inline: 0.3rem;
+}
+
+/* Al salir del formulario, se ocultan sus errores sin borrar los campos. */
+#root form.avisos-validacion-ocultos :is([role="alert"], .invalid-feedback, .mensaje-error-input.activo, .mensaje-cupon.error, .admin-error-campo, .error-nuevo, .error-campo-nuevo, .mensaje-error-rectangulo) {
+    display: none;
+}
+
+#root form.avisos-validacion-ocultos :is(input, select, textarea)[aria-invalid="true"],
+#root form.avisos-validacion-ocultos :is(input, select, textarea).is-invalid,
+#root form.avisos-validacion-ocultos :is(input, select, textarea).campo-invalido,
+#root form.avisos-validacion-ocultos :is(input, select, textarea).campo-con-error {
+    border-color: var(--volcan-borde-oscuro);
+    background-image: none;
+}
+
+#root form.avisos-validacion-ocultos :is(.caja-input-flex, .input-campo).campo-con-error,
+#root form.avisos-validacion-ocultos :is(.caja-input-flex, .input-campo).campo-invalido {
+    border-color: var(--volcan-borde-oscuro);
+}
+
+/* El selector mantiene su flecha incluso cuando el error se ha cerrado. */
+#root form.avisos-validacion-ocultos select[aria-invalid="true"],
+#root form.avisos-validacion-ocultos select.is-invalid,
+#root form.avisos-validacion-ocultos select.campo-invalido {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1.1rem;
+}
+
+#root form.avisos-validacion-ocultos .icono-alerta-password {
+    display: none;
+}
+
+/* El aviso, borde e icono se cierran juntos aunque una utilidad mantenga display: block. */
+#root form.avisos-validacion-ocultos :is(
+    [role="alert"], .invalid-feedback, .mensaje-error-input.activo,
+    .mensaje-estado-formulario.error, .mensaje-cupon.error,
+    .admin-error-campo, .error-nuevo, .error-campo-nuevo,
+    .mensaje-error-rectangulo, .mensaje-formulario-nuevo
+) {
+    visibility: hidden;
+    position: absolute;
+    width: 0;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+#root form.avisos-validacion-ocultos :is(
+    input, textarea, select
+):is([aria-invalid="true"], .is-invalid, .campo-invalido, .campo-con-error) {
+    border-color: var(--volcan-borde-oscuro);
+    box-shadow: none;
+    background-image: none;
+}
+
+#root form.avisos-validacion-ocultos :is(
+    .caja-input-flex, .input-campo
+):is(.campo-invalido, .campo-con-error) {
+    border-color: var(--volcan-borde-oscuro);
+    box-shadow: none;
+}
+
+#root form.avisos-validacion-ocultos .icono-alerta-password {
+    visibility: hidden;
+}
+
+/* Los select conservan su flecha normal al cerrarse la validación. */
+#root form.avisos-validacion-ocultos select:is(
+    [aria-invalid="true"], .is-invalid, .campo-invalido, .campo-con-error
+) {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1.1rem;
+}
+
+/* La especificidad incluye los mismos filtros usados por los iconos de error. */
+#root form.avisos-validacion-ocultos :is(input, textarea):is(
+    [aria-invalid="true"], .is-invalid, .campo-invalido, .campo-con-error
+):not([type="checkbox"]):not([type="radio"]):not([type="password"]) {
+    border-color: var(--volcan-borde-oscuro);
+    box-shadow: none;
+    background-image: none;
+}
+
+#root form.avisos-validacion-ocultos input[type="password"]:is(
+    [aria-invalid="true"], .is-invalid, .campo-invalido, .campo-con-error
+) {
+    border-color: var(--volcan-borde-oscuro);
+    box-shadow: none;
+    background-image: none;
+}
+
+/* El campo con ojo ya recibe su alerta desde CampoPassword.
+   Al revelar el texto no debe sumar el icono de fondo compartido. */
+#root form .caja-input-flex .input-limpio:is(
+    [aria-invalid="true"], .is-invalid, .campo-invalido, .campo-con-error
+) {
+    border: 0;
+    background-image: none;
+    box-shadow: none;
+    padding-right: 0.6rem;
+}
+
+/* El campo que contiene el ojo usa únicamente la alerta de CampoPassword. */
+#root form .caja-input-flex.campo-con-error input.input-limpio[aria-invalid="true"] {
+    border: 0;
+    box-shadow: none;
+    background-image: none;
+    padding-right: 0.6rem;
+}
+
+/* Los resúmenes adoptan la misma apariencia discreta de autenticación. */
+#root form :is(.admin-error, .mensaje-error-rectangulo, .mensaje-estado-formulario.error.activo) {
+    border: 0;
+    border-radius: 0.4rem;
+    background-color: #fff1f1;
+    color: #ba2631;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.45;
+    padding: 0.8rem 1rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Las ayudas y los errores se agrupan junto al control en todos los formularios. */
+#root form :is(.admin-campo, .form-grupo, .cuenta-campo) :is(.texto-ayuda, .ayuda-dominios-correo, .admin-error-campo, .error-nuevo, .error-campo-nuevo, .invalid-feedback) {
+    margin-top: 0.2rem;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+#root form :is(.admin-campo, .form-grupo, .cuenta-campo) :is(.admin-error-campo, .error-nuevo, .error-campo-nuevo, .invalid-feedback) {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--volcan-rojo);
+}
+
+#root form :is(.admin-campo, .form-grupo, .cuenta-campo) {
+    min-width: 0;
+}
+
+/* Selección de fotografía de perfil y ayuda del archivo */
+.formulario-nuevo .campo-fotografia-perfil {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: .85rem;
+    margin-bottom: 1rem;
+    min-width: 0;
+}
+
+.perfil-imagen-acciones {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.perfil-imagen-acciones .perfil-fotografia {
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    flex: 0 0 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #eff4f8;
+    color: var(--volcan-azul);
+}
+
+.perfil-imagen-controles {
+    min-width: 0;
+    width: 100%;
+}
+
+.formulario-nuevo .perfil-imagen-controles .perfil-quitar-fotografia {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: .65rem 0 0;
+    background: var(--volcan-rojo);
+    color: var(--volcan-blanco);
+    border: 0;
+    padding: .65rem 1rem;
+    border-radius: .4rem;
+    font-size: .85rem;
+}
+
+.formulario-nuevo .perfil-imagen-controles .perfil-quitar-fotografia:hover {
+    background: #ba2631;
+    color: var(--volcan-blanco);
+}
+
+.formulario-nuevo .campo-fotografia-perfil input[type="file"] {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 2.5rem;
+    padding: .45rem .6rem;
+}
+
+.campo-fotografia-perfil .imagen-ayuda {
+    display: block;
+    margin: .5rem 0;
+    color: var(--volcan-gris);
+}
+
+.formulario-perfil > .boton {
+    width: 100%;
+}
+
+@media (min-width: 768px) {
+    .formulario-nuevo .campo-fotografia-perfil {
+        grid-template-columns: 5rem minmax(0, 1fr);
+        gap: 1rem;
+    }
+    .formulario-perfil .formulario-grilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

@@ -1,0 +1,62 @@
+/* Bandeja de mensajes y detalle de contacto */
+.admin-contactos .admin-contactos-filtro {
+    width: auto;
+    max-width: 100%;
+}
+
+.admin-contactos-detalle {
+    padding: 1rem;
+    text-align: left;
+}
+
+.admin-contactos-detalle h2,
+.admin-contactos-detalle h3 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.admin-contactos-texto {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.admin-contactos-detalle form {
+    max-width: 720px;
+}
+
+@media (max-width: 767px) {
+    .admin-contactos .admin-contactos-filtro {
+        width: 100%;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .admin-contactos-nombre {
+        grid-column: 1 / -1;
+        font-weight: 700;
+        white-space: normal;
+    }
+
+    .admin-contactos-fecha {
+        text-align: right;
+    }
+
+    .admin-contactos-estado {
+        grid-column: 1 / -1;
+    }
+
+    .admin-contactos .admin-orden-celda-acciones {
+        grid-row: auto;
+    }
+}
+
+/* Separación de los avisos administrativos */
+.admin-contactos > .mensaje-estado-formulario.activo {
+    margin: .75rem 0 1rem;
+    padding: .85rem 1rem;
+}
+
+.admin-contactos > .mensaje-estado-formulario.exito.activo {
+    background-color: #eaf5ee;
+    color: #246239;
+}

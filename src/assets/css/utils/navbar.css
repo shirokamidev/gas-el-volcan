@@ -1,0 +1,309 @@
+/* Navegación de la tienda */
+.barra-navegacion {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem;
+    align-items: center;
+    width: 100%;
+    min-height: var(--alto-navegacion);
+}
+
+.barra-navegacion .boton-menu-movil {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    border: 0;
+    box-shadow: none;
+    padding: 0.3rem;
+}
+
+.barra-navegacion .enlace-logo {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.logo-navegacion {
+    display: block;
+    max-width: min(12rem, 100%);
+    max-height: 3.75rem;
+    object-fit: contain;
+}
+
+/* Menú de navegación en pantallas pequeñas */
+.navegacion-publica .menu-movil-centrado:not(.show):not(.collapsing) {
+    display: none;
+}
+
+.navegacion-publica .menu-movil-centrado.show {
+    display: flex;
+}
+
+.navegacion-publica .menu-movil-centrado {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 2000;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    width: 100%;
+    height: calc(100dvh - var(--alto-navegacion));
+    overflow-y: auto;
+    padding: 0.7rem 1.25rem;
+    border-top: 0.0625rem solid var(--volcan-borde-medio);
+    background: var(--volcan-blanco);
+}
+
+.navegacion-publica .enlaces-navegacion {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    width: 100%;
+}
+
+.navegacion-publica .enlaces-navegacion .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 0.2rem 0;
+    color: var(--volcan-oscuro);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: normal;
+    transition: color 0.2s ease;
+}
+
+.navegacion-publica .enlaces-navegacion .nav-link:hover,
+.navegacion-publica .enlaces-navegacion .nav-link.active {
+    color: var(--volcan-naranja);
+}
+
+.navegacion-publica .menu-enlaces-cuenta {
+    flex: 0 0 auto;
+    margin-top: 0.35rem;
+    padding-top: 0.65rem;
+    border-top: 0.0625rem solid var(--volcan-borde-medio);
+}
+
+/* Accesos de cuenta según el espacio disponible */
+.navegacion-publica .cuenta-solo-escritorio {
+    display: none;
+}
+
+.navegacion-publica .menu-enlaces-principales {
+    flex: 0 0 auto;
+}
+
+.navegacion-publica .cuenta-movil-saludo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--volcan-azul);
+    font-weight: 700;
+}
+
+.navegacion-publica .nav-carrito,
+.navegacion-publica .enlace-rastreo {
+    gap: 0.4rem;
+}
+
+.navegacion-publica .dropdown-sucursal-custom .dropdown-toggle::after {
+    display: none;
+}
+
+.navegacion-publica .dropdown-sucursal-custom .dropdown-menu {
+    min-width: 14rem;
+    padding: 0.25rem 0;
+    border-radius: 0.5rem;
+}
+
+.navegacion-publica .dropdown-sucursal-custom .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.navegacion-publica .dropdown-sucursal-custom .dropdown-item:hover {
+    color: var(--volcan-naranja);
+    background: var(--volcan-claro);
+}
+
+.navegacion-publica .cuenta-nav-identidad {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    max-width: 13rem;
+    color: var(--volcan-azul-oscuro);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+.navegacion-publica .cuenta-nav-icono {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.3rem;
+    height: 2.3rem;
+    border-radius: 50%;
+    background: var(--volcan-azul);
+    color: var(--volcan-blanco);
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .navegacion-publica .menu-movil-centrado {
+        padding-right: 2rem;
+        padding-left: 2rem;
+    }
+    .logo-navegacion {
+        max-width: 12rem;
+    }
+}
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .navegacion-publica:not(.escritorio-amplio) .menu-movil-centrado {
+        height: calc(100dvh - var(--alto-navegacion) - 2rem);
+    }
+    .navegacion-publica.escritorio-amplio .barra-navegacion .boton-menu-movil {
+        display: none;
+    }
+    .navegacion-publica.escritorio-amplio .barra-navegacion {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(0.35rem, 0.7vw, 0.9rem);
+        min-height: 5.9rem;
+    }
+    .navegacion-publica.escritorio-amplio .barra-navegacion .enlace-logo {
+        grid-column: auto;
+        grid-row: auto;
+        flex: 0 0 auto;
+        justify-content: flex-start;
+    }
+    .navegacion-publica.escritorio-amplio .logo-navegacion {
+        width: clamp(7rem, 12vw, 12rem);
+    }
+    .navegacion-publica.escritorio-amplio .menu-movil-centrado,
+    .navegacion-publica.escritorio-amplio .menu-movil-centrado:not(.show):not(.collapsing) {
+        display: flex;
+        position: static;
+        flex: 1 1 auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        justify-content: flex-end;
+        column-gap: clamp(0.35rem, 0.8vw, 1rem);
+        row-gap: 0.35rem;
+        min-width: 0;
+        height: auto;
+        overflow: visible;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+    .navegacion-publica.escritorio-amplio .enlaces-navegacion {
+        flex-direction: row;
+        align-items: center;
+        gap: 0.65rem;
+        width: auto;
+    }
+    .navegacion-publica.escritorio-amplio .menu-enlaces-principales {
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: 0.35rem clamp(0.28rem, 0.65vw, 0.7rem);
+        min-width: 0;
+    }
+    .navegacion-publica.escritorio-amplio .menu-enlaces-cuenta {
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 0.4rem 0.65rem;
+        margin-top: 0;
+        padding: 0;
+        border: 0;
+    }
+    .navegacion-publica.escritorio-amplio .enlaces-navegacion .nav-link {
+        padding: 0.3rem 0;
+        white-space: nowrap;
+    }
+    .navegacion-publica.escritorio-amplio .dropdown-sucursal-custom {
+        display: flex;
+        align-items: center;
+    }
+    .navegacion-publica.escritorio-amplio .menu-enlaces-principales .nav-link {
+        font-size: clamp(0.73rem, 1.05vw, 1.04rem);
+    }
+    .navegacion-publica.escritorio-amplio .menu-enlaces-cuenta .nav-link {
+        font-size: clamp(0.78rem, 0.95vw, 1rem);
+    }
+    .navegacion-publica.escritorio-amplio .cuenta-solo-escritorio {
+        display: flex;
+    }
+    .navegacion-publica.escritorio-amplio .cuenta-solo-movil {
+        display: none;
+    }
+    .navegacion-publica.escritorio-amplio .barra-cuenta-boton {
+        width: clamp(8rem, 13vw, 11.5rem);
+        font-size: clamp(0.72rem, 0.94vw, 0.94rem);
+    }
+    .navegacion-publica.escritorio-amplio .nav-carrito {
+        gap: 0.3rem;
+    }
+}
+
+/* Acceso a la cuenta */
+.navegacion-publica .dropdown-sucursal-custom .dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.navegacion-publica .barra-cuenta-boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 11.5rem;
+    min-height: 2.75rem;
+    color: var(--volcan-blanco);
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.navegacion-publica .dropdown-sucursal-custom .dropdown-toggle:hover .barra-cuenta-boton,
+.navegacion-publica .dropdown-sucursal-custom .dropdown-toggle:focus-visible .barra-cuenta-boton {
+    color: var(--volcan-blanco);
+    background: var(--volcan-texto);
+}
+
+.navegacion-publica .dropdown-sucursal-custom .dropdown-menu {
+    min-width: 11.5rem;
+    border-color: var(--volcan-borde-medio);
+}
+
+.navegacion-publica .dropdown-sucursal-custom .dropdown-item {
+    color: var(--volcan-oscuro);
+    white-space: nowrap;
+}
+
+/* Tamaño de los enlaces y del acceso a la cuenta */
+.navegacion-publica .barra-cuenta-boton {
+    font-size: 0.94rem;
+}

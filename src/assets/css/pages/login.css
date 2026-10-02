@@ -1,0 +1,63 @@
+/* Formulario de inicio de sesión */
+.pantalla-autenticacion .tarjeta-ingreso {
+    width: 100%;
+    max-width: 32rem;
+    padding: 2.2rem 1.4rem;
+    border-radius: 0.8rem;
+    background-color: var(--volcan-blanco);
+    box-shadow: 0 0.8rem 2.5rem rgba(0, 0, 0, 0.08);
+}
+
+.pantalla-autenticacion .tarjeta-ingreso .formulario-generico {
+    gap: 1rem;
+}
+
+.pantalla-autenticacion .tarjeta-ingreso .mensaje-estado-formulario.activo {
+    margin-bottom: 0;
+}
+
+/* Enlaces secundarios de control */
+.pantalla-autenticacion .enlace-recuperar {
+    align-self: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--volcan-naranja);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+}
+
+.pantalla-autenticacion .enlace-recuperar:hover {
+    text-decoration: underline;
+}
+
+.pantalla-autenticacion .divisor-formulario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 1.7rem 0 1.2rem;
+    color: var(--volcan-gris);
+    font-size: 0.95rem;
+    text-align: center;
+}
+
+.pantalla-autenticacion .tarjeta-ingreso .boton-oscuro {
+    border-radius: 0.4rem;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pantalla-autenticacion .tarjeta-ingreso {
+        padding: 3.5rem;
+    }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .pantalla-autenticacion .tarjeta-ingreso {
+        max-width: 34rem;
+    }
+}

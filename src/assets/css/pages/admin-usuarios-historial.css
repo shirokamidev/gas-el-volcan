@@ -1,0 +1,7 @@
+/* Historial de compras */
+.admin-acciones a,
+.admin-ordenes-acciones a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}

@@ -1,0 +1,28 @@
+/* Clases comunes */
+.fw-bold {
+    font-weight: 700;
+}
+
+.relativo {
+    position: relative;
+}
+
+.texto-blanco {
+    color: var(--volcan-blanco);
+}
+
+.texto-peligro {
+    color: var(--volcan-rojo);
+}
+
+.texto-naranja {
+    color: var(--volcan-naranja);
+}
+
+.texto-bloque {
+    display: block;
+}
+
+.bg-volcan-oscuro {
+    background-color: var(--volcan-oscuro);
+}

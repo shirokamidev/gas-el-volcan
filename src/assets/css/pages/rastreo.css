@@ -1,0 +1,82 @@
+/* Validaciones específicas del formulario de rastreo. */
+.pagina-rastreo { width: 100%; }
+
+.rastreo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.rastreo-campo .error-nuevo {
+    display: block;
+    margin: 0;
+    line-height: 1.35;
+}
+
+.rastreo-campo input[aria-invalid="true"],
+.formulario-nuevo input[aria-invalid="true"],
+.formulario-nuevo select[aria-invalid="true"] {
+    border-color: var(--volcan-rojo);
+}
+
+/* Mismo aviso sin contorno utilizado en inicio de sesión y registro. */
+.rastreo-error-general {
+    margin: 0;
+    padding: 0.75rem 1rem;
+    background: #fff1f1;
+    border: 0;
+    border-radius: 0.4rem;
+    color: #ba2631;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-weight: 600;
+}
+
+.rastreo-formulario form { gap: 1rem; }
+.rastreo-formulario label { margin-top: 0; }
+.rastreo-formulario .boton { margin-top: 0; }
+
+/* El formulario aprovecha el ancho real en teléfonos pequeños sin añadir breakpoints. */
+.pagina-rastreo .contenedor {
+    min-width: 0;
+}
+.pagina-rastreo .rastreo-distribucion,
+.pagina-rastreo .rastreo-formulario,
+.pagina-rastreo .rastreo-formulario form,
+.pagina-rastreo .rastreo-campo {
+    min-width: 0;
+    max-width: 100%;
+}
+.pagina-rastreo .rastreo-formulario {
+    padding: 1rem;
+}
+.pagina-rastreo .rastreo-campo input {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.pagina-rastreo .rastreo-error-general {
+    min-width: 0;
+    max-width: 100%;
+    padding: .7rem .8rem;
+    overflow-wrap: break-word;
+    word-break: normal;
+    text-align: left;
+    font-size: .82rem;
+}
+.pagina-rastreo .rastreo-formulario .boton {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-rastreo .rastreo-formulario { padding: 1.5rem; }
+    .pagina-rastreo .rastreo-error-general { font-size: .875rem; }
+}
+
+/* Señalización de campos requeridos, igual que en Registro. */
+.pagina-rastreo .rastreo-obligatorio {
+    color: var(--volcan-rojo);
+}

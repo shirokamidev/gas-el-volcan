@@ -1,0 +1,37 @@
+/* Reportes para imprimir */
+.admin-cifras-reportes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-ordenes-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    align-items: center;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .admin-cifras-reportes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .admin-cifras-reportes {
+        grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    }
+}
+
+/* Estilos de impresión */
+@media print {
+    .admin-lateral,
+    .admin-reporte-acciones {
+        display: none;
+    }
+    .admin-cuerpo {
+        width: 100%;
+        padding: 0;
+    }
+}

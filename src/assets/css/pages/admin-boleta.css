@@ -1,0 +1,86 @@
+/* Comprobante administrativo con la misma distribución de Mi Cuenta. */
+.admin-boleta {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(1rem, 2.6vw, 2rem);
+}
+.admin-boleta-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.admin-boleta-impresion { min-width: 0; }
+.admin-boleta-encabezado {
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: .0625rem solid #dbe5ed;
+}
+.admin-boleta-encabezado h2 {
+    margin: 0 0 .35rem;
+    font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+    color: var(--volcan-azul-oscuro);
+}
+.admin-boleta-encabezado strong { display: block; font-weight: 700; }
+.admin-boleta-encabezado p { margin: .35rem 0 0; color: #61778a; }
+.admin-boleta-detalles { display: grid; gap: .55rem; margin-bottom: 1.5rem; }
+.admin-boleta-detalles p { margin: 0; overflow-wrap: anywhere; }
+.admin-boleta-productos { display: grid; }
+.admin-boleta-producto {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .8rem;
+    padding: .85rem 0;
+    border-bottom: .0625rem solid #dbe5ed;
+}
+.admin-boleta-producto span { min-width: 0; overflow-wrap: anywhere; }
+.admin-boleta-producto strong { white-space: nowrap; }
+.admin-boleta-totales { margin: 1rem 0 0 auto; max-width: 25rem; }
+.admin-boleta-totales p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: .7rem 0;
+}
+.admin-boleta-totales p:last-child {
+    color: var(--volcan-azul-oscuro);
+    font-weight: 700;
+    border-top: .0625rem solid #cfdde7;
+}
+@media (max-width: 767.98px) {
+    .admin-boleta-acciones { gap: .65rem; }
+    .admin-boleta-acciones > * {
+        flex: 1 1 0;
+        min-width: 0;
+        justify-content: center;
+    }
+}
+@page { size: A4; margin: 12mm; }
+@media print {
+    html, body, #root, .admin-distribucion, .admin-cuerpo {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+        background: #fff;
+    }
+    .admin-lateral, .admin-cabecera, .admin-boleta-acciones { display: none; }
+    .admin-distribucion, .admin-cuerpo {
+        display: block;
+        padding: 0;
+        margin: 0;
+    }
+    .admin-boleta {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+    }
+    .admin-boleta-encabezado, .admin-boleta-producto,
+    .admin-boleta-totales p { break-inside: avoid; }
+    .admin-boleta-impresion { font-size: 10pt; }
+}

@@ -1,0 +1,93 @@
+/* La página 404 ocupa el alto visible sin cabecera ni footer. */
+.pagina-nueva.pagina-no-encontrada {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: clamp(0.35rem, 1.6dvh, 1.25rem) 0;
+}
+
+.pagina-no-encontrada .contenedor {
+    width: 100%;
+    min-width: 0;
+}
+
+.error-404 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.3rem, 1.4dvh, 0.85rem);
+    max-width: 43rem;
+    margin: 0 auto;
+    padding: 0 0.25rem;
+    text-align: center;
+}
+
+.logo-error-404 {
+    display: block;
+    width: min(13rem, 58vw, 25dvh);
+    margin: 0;
+}
+
+.logo-error-404 img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.error-404 .etiqueta-capsula {
+    padding: 0.3rem 0.65rem;
+    font-size: clamp(0.6rem, 1.5dvh, 0.72rem);
+}
+
+.error-404-numero {
+    color: var(--volcan-azul);
+    font-weight: 700;
+    font-size: clamp(4rem, 16dvh, 9rem);
+    line-height: 0.98;
+    letter-spacing: 0;
+}
+
+.pagina-no-encontrada .error-404 h1 {
+    max-width: 26rem;
+    margin: 0;
+    font-size: clamp(1.35rem, 4dvh, 2.5rem);
+    line-height: 1.15;
+}
+
+.pagina-no-encontrada .error-404 p {
+    max-width: 30rem;
+    margin: 0;
+    color: #627484;
+    font-size: clamp(0.8rem, 2dvh, 1rem);
+    line-height: 1.5;
+}
+
+.error-404-acciones {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.3rem, 1dvh, 0.65rem);
+    width: 100%;
+    margin: 0;
+}
+
+.pagina-no-encontrada .error-404-acciones .boton {
+    min-height: 2.3rem;
+    width: min(100%, 16rem);
+    padding: clamp(0.35rem, 1dvh, 0.7rem) 0.9rem;
+    font-size: clamp(0.72rem, 1.7dvh, 0.95rem);
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .error-404-acciones {
+        flex-direction: row;
+    }
+    .pagina-no-encontrada .error-404-acciones .boton {
+        width: auto;
+    }
+}
