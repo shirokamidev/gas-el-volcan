@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, renderHook, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import Footer from './Footer'
@@ -12,11 +12,15 @@ beforeEach(() => {
     sesion.actualizarPerfil.mockReset()
 })
 
+afterEach(() => {
+    vi.unstubAllGlobals()
+})
+
 describe('Preferencias de novedades guardadas en el perfil local', () => {
     // Correcta: El usuario debe activar las novedades con el correo de su cuenta
     it('Correcta: Valida el correo y guarda la preferencia del usuario autenticado', async () => {
         vi.stubGlobal('alert', vi.fn())
-        render(<MemoryRouter><Footer /></MemoryRouter>)
+        const { rerender } = render(<MemoryRouter><Footer /></MemoryRouter>)
         expect(screen.queryByRole('link', { name: 'Consultar sucursales' })).not.toBeInTheDocument()
         expect(screen.queryByRole('link', { name: 'Ofertas' })).not.toBeInTheDocument()
         expect(screen.getByRole('link', { name: 'Rastrear pedido' })).toHaveAttribute('href', '/rastreo')
@@ -40,6 +44,7 @@ describe('Preferencias de novedades guardadas en el perfil local', () => {
         expect(sesion.actualizarPerfil).not.toHaveBeenCalled()
         sesion.usuarioActual = { correo: 'elena.rojas@gmail.com' }
         sesion.actualizarPerfil.mockResolvedValue({ exito: true })
+        rerender(<MemoryRouter><Footer /></MemoryRouter>)
         fireEvent.click(screen.getByRole('button', { name: 'Suscríbete' }))
         await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('futura actualización'))
         expect(window.alert).not.toHaveBeenCalled()
