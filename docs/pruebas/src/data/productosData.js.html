@@ -1,0 +1,142 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Code coverage report for src/data/productosData.js</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../prettify.css" />
+    <link rel="stylesheet" href="../../base.css" />
+    <link rel="shortcut icon" type="image/x-icon" href="../../favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+    
+<body>
+<div class='wrapper'>
+    <div class='pad1'>
+        <h1><a href="../../index.html">All files</a> / <a href="index.html">src/data</a> productosData.js</h1>
+        <div class='clearfix'>
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Statements</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Branches</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Functions</span>
+                <span class='fraction'>0/0</span>
+            </div>
+        
+            
+            <div class='fl pad1y space-right2'>
+                <span class="strong">100% </span>
+                <span class="quiet">Lines</span>
+                <span class='fraction'>1/1</span>
+            </div>
+        
+            
+        </div>
+        <p class="quiet">
+            Press <em>n</em> or <em>j</em> to go to the next uncovered block, <em>b</em>, <em>p</em> or <em>k</em> for the previous block.
+        </p>
+        <template id="filterTemplate">
+            <div class="quiet">
+                Filter:
+                <input type="search" id="fileSearch">
+            </div>
+        </template>
+    </div>
+    <div class='status-line high'></div>
+    <pre><table class="coverage">
+<tr><td class="line-count quiet"><a name='L1'></a><a href='#L1'>1</a>
+<a name='L2'></a><a href='#L2'>2</a>
+<a name='L3'></a><a href='#L3'>3</a>
+<a name='L4'></a><a href='#L4'>4</a>
+<a name='L5'></a><a href='#L5'>5</a>
+<a name='L6'></a><a href='#L6'>6</a>
+<a name='L7'></a><a href='#L7'>7</a>
+<a name='L8'></a><a href='#L8'>8</a>
+<a name='L9'></a><a href='#L9'>9</a>
+<a name='L10'></a><a href='#L10'>10</a>
+<a name='L11'></a><a href='#L11'>11</a>
+<a name='L12'></a><a href='#L12'>12</a>
+<a name='L13'></a><a href='#L13'>13</a>
+<a name='L14'></a><a href='#L14'>14</a>
+<a name='L15'></a><a href='#L15'>15</a>
+<a name='L16'></a><a href='#L16'>16</a>
+<a name='L17'></a><a href='#L17'>17</a>
+<a name='L18'></a><a href='#L18'>18</a>
+<a name='L19'></a><a href='#L19'>19</a>
+<a name='L20'></a><a href='#L20'>20</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">32x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// Productos del catálogo
+const productosData = [
+    { id: 1, codigo: "CL001", nombre: "Cilindro GLP 5 kg", categoria: "cilindros", descripcion: "Cilindro de gas licuado de petróleo 5 kg. Para uso residencial (cocina, calefacción pequeña).", precioResidencial: 6500, precioComercial: 6000, stock: 80, stockCritico: 18, imagen: "/images/productos/cilindros/cilindro-5kg.svg" },
+    { id: 2, codigo: "CL002", nombre: "Cilindro GLP 11 kg", categoria: "cilindros", descripcion: "Cilindro estándar doméstico. El más utilizado en hogares chilenos. Compatible con reguladores estándar.", precioResidencial: 12000, precioComercial: 11000, stock: 200, stockCritico: 35, imagen: "/images/productos/cilindros/cilindro-11kg.svg" },
+    { id: 3, codigo: "CL003", nombre: "Cilindro GLP 15 kg", categoria: "cilindros", descripcion: "Cilindro de mayor capacidad para hogares de alto consumo o locales pequeños.", precioResidencial: 16000, precioComercial: 14500, stock: 90, stockCritico: 20, imagen: "/images/productos/cilindros/cilindro-15kg.svg" },
+    { id: 4, codigo: "CL004", nombre: "Cilindro GLP 45 kg", categoria: "cilindros", descripcion: "Cilindro industrial. Uso comercial: restaurantes, talleres, calefacción de locales.", precioResidencial: 45000, precioComercial: 40000, stock: 30, stockCritico: 12, imagen: "/images/productos/cilindros/cilindro-45kg.svg" },
+    { id: 5, codigo: "RG001", nombre: "Regulador doméstico estándar", categoria: "reguladores", descripcion: "Regulador de 1 etapa para cilindros 5, 11 y 15 kg. Presión de salida 28 mbar.", precioResidencial: 8990, precioComercial: 8200, stock: 45, stockCritico: 10, imagen: "/images/productos/reguladores/regulador-estandar.svg" },
+    { id: 6, codigo: "RG002", nombre: "Regulador de alta presión", categoria: "reguladores", descripcion: "Regulador para cocinas industriales o equipos de mayor consumo. Presión regulable.", precioResidencial: 18990, precioComercial: 17000, stock: 12, stockCritico: 15, imagen: "/images/productos/reguladores/regulador-alta-presion.svg" },
+    { id: 7, codigo: "RG003", nombre: "Regulador dual (2 salidas)", categoria: "reguladores", descripcion: "Permite conectar dos artefactos simultáneamente al mismo cilindro.", precioResidencial: 14990, precioComercial: 13500, stock: 18, stockCritico: 20, imagen: "/images/productos/reguladores/regulador-dual.svg" },
+    { id: 8, codigo: "MG001", nombre: "Manguera gas 1.5 m", categoria: "mangueras", descripcion: "Manguera flexible homologada. Diámetro interior 9mm. Compatible con reguladores estándar.", precioResidencial: 3990, precioComercial: 3500, stock: 80, stockCritico: 18, imagen: "/images/productos/mangueras/manguera-1-5m.svg" },
+    { id: 9, codigo: "MG002", nombre: "Manguera gas 3 m", categoria: "mangueras", descripcion: "Manguera larga para instalaciones donde el artefacto está alejado del cilindro.", precioResidencial: 6990, precioComercial: 6200, stock: 50, stockCritico: 12, imagen: "/images/productos/mangueras/manguera-3m.svg" },
+    { id: 10, codigo: "MG003", nombre: "Abrazadera metálica", categoria: "mangueras", descripcion: "Abrazadera de acero para asegurar la conexión manguera-regulador y manguera-artefacto.", precioResidencial: 990, precioComercial: 800, stock: 200, stockCritico: 30, imagen: "/images/productos/mangueras/abrazadera.svg" },
+    { id: 11, codigo: "MG004", nombre: "Kit conexión completo (regulador + manguera 1.5m + abrazaderas)", categoria: "mangueras", descripcion: "Todo lo necesario para instalar un cilindro nuevo.", precioResidencial: 12990, precioComercial: 11500, stock: 25, stockCritico: 12, imagen: "/images/productos/mangueras/kit-conexion.svg" },
+    { id: 12, codigo: "AC001", nombre: "Carro porta cilindro 11/15 kg", categoria: "accesorios", descripcion: "Carro metálico con ruedas para transportar cilindros dentro del hogar con seguridad.", precioResidencial: 12990, precioComercial: 11000, stock: 20, stockCritico: 20, imagen: "/images/productos/accesorios/carro-cilindro.svg" },
+    { id: 13, codigo: "AC002", nombre: "Tapa protectora para válvula", categoria: "accesorios", descripcion: "Tapa de plástico ABS para proteger la válvula del cilindro durante el transporte.", precioResidencial: 1490, precioComercial: 1200, stock: 60, stockCritico: 15, imagen: "/images/productos/accesorios/tapa-valvula.svg" },
+    { id: 14, codigo: "AC003", nombre: "Detector de gas a batería", categoria: "accesorios", descripcion: "Sensor electroquímico. Alarma sonora y visual ante fuga de gas GLP o metano.", precioResidencial: 19990, precioComercial: 17000, stock: 8, stockCritico: 10, imagen: "/images/productos/accesorios/detector-gas.svg" }
+]
+&nbsp;
+export default productosData
+&nbsp;</pre></td></tr></table></pre>
+
+                <div class='push'></div><!-- for sticky footer -->
+            </div><!-- /wrapper -->
+            <div class='footer quiet pad2 space-top1 center small'>
+                Code coverage generated by
+                <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
+                at 2026-12-16T12:40:17.018Z
+            </div>
+        <script src="../../prettify.js"></script>
+        <script>
+            window.onload = function () {
+                prettyPrint();
+            };
+        </script>
+        <script src="../../sorter.js"></script>
+        <script src="../../block-navigation.js"></script>
+    </body>
+</html>
+    

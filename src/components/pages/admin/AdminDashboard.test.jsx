@@ -14,7 +14,8 @@ vi.mock('../../../context/OrdenesContext', () => ({
         ordenes: datos.ordenes
     })
 }))
-vi.mock('../../../services/almacenamientoDatos', () => ({
+vi.mock('../../../services/almacenamientoDatos', async importarOriginal => ({
+    ...await importarOriginal(),
     cargarUsuarios: () => [{
         id: 1
     }],
