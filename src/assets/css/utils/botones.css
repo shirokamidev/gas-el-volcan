@@ -1,0 +1,144 @@
+/* Estilos de botones generales */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.5rem;
+    border: 0;
+    border-radius: 0.3125rem;
+    font-family: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.boton-redondeado {
+    border-radius: 3.125rem;
+}
+
+.boton-bloque {
+    width: 100%;
+}
+
+.boton-naranja {
+    background-color: var(--volcan-naranja);
+    color: var(--volcan-blanco);
+}
+
+.boton-naranja:hover {
+    background-color: var(--volcan-naranja-oscuro);
+    color: var(--volcan-blanco);
+}
+
+.boton-blanco {
+    background-color: var(--volcan-blanco);
+    color: var(--volcan-oscuro);
+}
+
+.boton-blanco:hover {
+    background-color: var(--volcan-borde-claro);
+    color: var(--volcan-oscuro);
+}
+
+.boton-oscuro {
+    padding: 0.6rem 1.1rem;
+    border-radius: 3.125rem;
+    background-color: var(--volcan-oscuro);
+    color: var(--volcan-blanco);
+}
+
+.boton-oscuro:hover {
+    background-color: var(--volcan-texto);
+    color: var(--volcan-blanco);
+}
+
+.boton-borde-oscuro {
+    border: 0.125rem solid var(--volcan-oscuro);
+    background: transparent;
+    color: var(--volcan-oscuro);
+}
+
+.boton-borde-oscuro:hover {
+    background-color: var(--volcan-oscuro);
+    color: var(--volcan-blanco);
+}
+
+.boton-borde-blanco {
+    border: 0.125rem solid var(--volcan-blanco);
+    background: transparent;
+    color: var(--volcan-blanco);
+}
+
+.boton-borde-blanco:hover {
+    background-color: var(--volcan-blanco);
+    color: var(--volcan-oscuro);
+}
+
+.boton:focus-visible,
+.btn-restar:focus-visible,
+.btn-sumar:focus-visible {
+    outline: 0.1875rem solid var(--volcan-azul-oscuro);
+    outline-offset: 0.125rem;
+}
+
+/* Clases de uso compartido */
+.boton-azul {
+    background: var(--volcan-azul);
+    border: .0625rem solid var(--volcan-azul);
+    color: #fff;
+}
+
+.boton-azul:hover {
+    background: var(--volcan-azul-oscuro);
+    color: #fff;
+}
+
+/* Botones de compra */
+.pagina-productos .boton,
+.pagina-detalle-producto .boton,
+.pagina-ofertas .boton {
+    min-height: 2.8rem;
+    font-weight: 700;
+}
+
+/* Botones de compra */
+.contenido-principal button,
+.contenido-principal a.boton,
+.contenido-principal label.boton {
+    text-transform: uppercase;
+}
+
+.contenido-principal .control-cantidad-carrito button,
+.contenido-principal .control-cantidad button,
+.contenido-principal .item-categoria,
+.contenido-principal .restablecer-filtros,
+.contenido-principal .restablecer-filtros-blog,
+.contenido-principal .btn-atras {
+    text-transform: none;
+}
+
+/* Botón de suscripción del pie de página */
+.pie-pagina .buscador-footer .boton {
+    text-transform: none;
+}
+
+/* Botones de las herramientas del catálogo */
+.contenido-principal .pagina-productos button,
+.contenido-principal .pagina-productos a.boton {
+    text-transform: uppercase;
+}
+
+.contenido-principal .pagina-productos .item-categoria,
+.contenido-principal .pagina-productos .restablecer-filtros {
+    text-transform: none;
+}
+
+/* Formato de los controles de cantidad */
+.pagina-carrito .control-cantidad-carrito button,
+.pagina-productos .control-cantidad button,
+.pagina-detalle-producto .control-cantidad button {
+    text-transform: none;
+    font-weight: 400;
+}

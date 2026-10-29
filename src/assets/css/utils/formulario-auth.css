@@ -1,0 +1,153 @@
+/* Campos y mensajes de error */
+.pantalla-autenticacion .formulario-generico {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    width: 100%;
+}
+
+.pantalla-autenticacion .grupo-input {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    min-width: 0;
+    width: 100%;
+}
+
+.pantalla-autenticacion .label-campo {
+    color: var(--volcan-texto);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.pantalla-autenticacion .label-accesible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.pantalla-autenticacion .input-campo,
+.pantalla-autenticacion .input-limpio {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0.8rem 1rem;
+    border: 0.0625rem solid #d1d1d1;
+    border-radius: 0.35rem;
+    background-color: var(--volcan-blanco);
+    color: var(--volcan-texto);
+    font-family: inherit;
+    font-size: 0.98rem;
+}
+
+.pantalla-autenticacion .input-campo:focus,
+.pantalla-autenticacion .input-limpio:focus {
+    outline: none;
+    border-color: var(--volcan-azul);
+    box-shadow: 0 0 0 0.15rem rgba(0, 75, 135, 0.12);
+}
+
+.pantalla-autenticacion .input-campo.campo-con-error,
+.pantalla-autenticacion .caja-input-flex.campo-con-error {
+    border-color: var(--volcan-rojo);
+}
+
+.pantalla-autenticacion .texto-ayuda {
+    color: var(--volcan-gris-claro);
+    font-size: 0.82rem;
+    line-height: 1.4;
+    margin-top: 0.2rem;
+    padding-left: 0;
+}
+
+.pantalla-autenticacion .mensaje-error-input {
+    display: block;
+    color: var(--volcan-rojo);
+    font-size: 0.83rem;
+    line-height: 1.4;
+    margin-top: 0.2rem;
+}
+
+.pantalla-autenticacion .asterisco {
+    color: var(--volcan-rojo);
+}
+
+.pantalla-autenticacion .caja-input-flex {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0 0.7rem;
+    border: 0.0625rem solid #d1d1d1;
+    border-radius: 0.35rem;
+    background-color: var(--volcan-blanco);
+}
+
+.pantalla-autenticacion .caja-input-flex:focus-within {
+    border-color: var(--volcan-azul);
+    box-shadow: 0 0 0 0.15rem rgba(0, 75, 135, 0.12);
+}
+
+.pantalla-autenticacion .caja-input-flex .input-limpio {
+    flex: 1 1 auto;
+    border: 0;
+    padding: 0.75rem 0.6rem;
+    box-shadow: none;
+}
+
+.pantalla-autenticacion .icono-izquierdo {
+    flex-shrink: 0;
+    color: var(--volcan-gris);
+}
+
+.pantalla-autenticacion .icono-toggle-password {
+    flex-shrink: 0;
+    padding: 0.5rem 0.2rem;
+    border: 0;
+    background: transparent;
+    color: var(--volcan-azul);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pantalla-autenticacion .icono-toggle-password:hover {
+    color: var(--volcan-naranja);
+}
+
+.pantalla-autenticacion .mensaje-estado-formulario {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-radius: 0.35rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+.pantalla-autenticacion .mensaje-estado-formulario.error {
+    background: #fff3f3;
+    color: #aa2634;
+}
+
+.pantalla-autenticacion .mensaje-estado-formulario.exito {
+    background: #eff8f1;
+    color: #216738;
+}
+
+.pantalla-autenticacion .boton-grande {
+    padding: 0.9rem 1.4rem;
+    border-radius: 0.4rem;
+    font-size: 1rem;
+}
+
+.pantalla-autenticacion .aviso-autenticacion {
+    margin: 1rem 0 0;
+    color: var(--volcan-gris);
+    font-size: 0.8rem;
+    text-align: center;
+    line-height: 1.45;
+}

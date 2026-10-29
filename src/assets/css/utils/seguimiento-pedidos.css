@@ -1,0 +1,722 @@
+/* Seguimiento y mapa de pedidos */
+.rastreo-portada {
+    text-align: center;
+    max-width: 48rem;
+    margin: 1rem auto 2.2rem;
+}
+
+.rastreo-portada h1 {
+    margin: 1rem 0 .7rem;
+}
+
+.rastreo-portada p {
+    color: #607385;
+}
+
+.rastreo-distribucion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: start;
+}
+
+.rastreo-formulario {
+    padding: clamp(1.3rem, 4vw, 2.5rem);
+}
+
+.rastreo-formulario-titulo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+}
+
+.rastreo-formulario-titulo svg {
+    color: var(--volcan-naranja);
+    flex-shrink: 0;
+}
+
+.rastreo-formulario-titulo h2 {
+    margin: 0 0 .25rem;
+}
+
+.rastreo-formulario-titulo p {
+    color: #7a8893;
+    font-size: .85rem;
+    margin: 0;
+}
+
+.rastreo-formulario form {
+    display: grid;
+    gap: .65rem;
+}
+
+.rastreo-formulario label {
+    font-size: .85rem;
+    font-weight: 700;
+    margin-top: .5rem;
+}
+
+.rastreo-formulario .boton {
+    margin-top: 1rem;
+}
+
+.rastreo-ejemplo {
+    display: flex;
+    gap: .6rem;
+    color: #657585;
+    border-top: .0625rem solid #e8edf1;
+    padding-top: 1.4rem;
+    font-size: .8rem;
+    margin: 1.4rem 0 0;
+}
+
+.rastreo-ejemplo svg {
+    flex-shrink: 0;
+    color: var(--volcan-azul);
+}
+
+.rastreo-lateral {
+    border-radius: .9rem;
+    padding: 1.6rem;
+    background: #e9f2f8;
+}
+
+.rastreo-beneficio {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: .65rem;
+    padding: 1rem 0;
+    border-bottom: .0625rem solid #d2e1ec;
+}
+
+.rastreo-beneficio:last-child {
+    border: 0;
+}
+
+.rastreo-beneficio span {
+    grid-row: 1;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--volcan-naranja);
+}
+
+.rastreo-beneficio strong {
+    color: var(--volcan-azul-oscuro);
+    min-width: 0;
+}
+
+.rastreo-beneficio p {
+    grid-column: 1 / -1;
+    min-width: 0;
+    color: #5f6f7b;
+    margin: .4rem 0 0;
+    font-size: .85rem;
+    line-height: 1.55;
+    text-align: justify;
+    text-align-last: left;
+    text-wrap: pretty;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+}
+
+.rastreo-resultado {
+    margin-top: 1.7rem;
+}
+
+.detalle-orden-encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .8rem;
+    padding-bottom: 1.3rem;
+    border-bottom: .0625rem solid #e9edf1;
+}
+
+.detalle-orden-encabezado h2 {
+    margin: .2rem 0;
+}
+
+.detalle-orden-encabezado small {
+    color: #6e8192;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+}
+
+.detalle-orden-encabezado span:not(.estado-pedido) {
+    color: #66798a;
+}
+
+.estado-pedido {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    white-space: nowrap;
+    padding: .38rem .8rem;
+    border-radius: 2rem;
+    font-size: .79rem;
+    font-weight: 700;
+    background: #e9f1f8;
+    color: #004b87;
+}
+
+.estado-pedido--camino {
+    background: #fff0e6;
+    color: #9b4915;
+}
+
+.estado-pedido--entregado {
+    background: #e7f5ea;
+    color: #22653b;
+}
+
+.estado-pedido--cancelado {
+    background: #f9e5e8;
+    color: #a32038;
+}
+
+.detalle-orden-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem 0;
+}
+
+.detalle-orden-grid strong {
+    font-size: .83rem;
+    color: var(--volcan-azul-oscuro);
+}
+
+.detalle-orden-grid p {
+    margin: .3rem 0;
+    color: #677687;
+}
+
+.detalle-orden h3 {
+    margin: 1.15rem 0 .9rem;
+}
+
+.detalle-orden-items {
+    border: .0625rem solid #e7edf1;
+    border-radius: .6rem;
+    overflow: hidden;
+}
+
+.detalle-orden-items > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: .0625rem solid #e7edf1;
+    font-size: .85rem;
+}
+
+.detalle-orden-items > div:last-child {
+    border: 0;
+}
+
+.pedido-totales {
+    max-width: 28rem;
+    margin: 1.5rem 0 2rem auto;
+}
+
+.pedido-totales > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: .55rem 0;
+    font-size: .89rem;
+}
+
+.pedido-totales-final {
+    border-top: .0625rem solid #d1dbe3;
+    margin-top: .6rem;
+    padding-top: 1rem;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--volcan-azul-oscuro);
+}
+
+.seguimiento-mapa-panel {
+    margin-top: 1.5rem;
+    border: .0625rem solid #e0e9f0;
+    border-radius: .9rem;
+    overflow: hidden;
+}
+
+.seguimiento-mapa-cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.3rem;
+    background: #f3f8fb;
+}
+
+.seguimiento-mapa-cabecera h3 {
+    margin: .7rem 0 .2rem;
+}
+
+.seguimiento-mapa-cabecera p {
+    margin: 0;
+    color: #67798b;
+    font-size: .81rem;
+}
+
+.seguimiento-paso {
+    background: #fff;
+    color: var(--volcan-azul);
+    font-size: .76rem;
+    font-weight: 700;
+    padding: .4rem .8rem;
+    border-radius: 1rem;
+    white-space: nowrap;
+}
+
+.seguimiento-mapa-leaflet {
+    overflow: hidden;
+    position: relative;
+    z-index: 0;
+    height: 21rem;
+    background: #e4edf4;
+}
+
+.mapa-pedido {
+    width: 100%;
+    height: 100%;
+}
+
+.icono-camion-leaflet {
+    background: transparent;
+    border: 0;
+}
+
+.camion-marcador {
+    display: grid;
+    place-items: center;
+    width: 2.85rem;
+    height: 2.85rem;
+    border: .15rem solid #fff;
+    border-radius: 50%;
+    background: var(--volcan-naranja);
+    box-shadow: 0 .2rem .8rem rgba(0, 43, 83, .25);
+    font-size: 1.1rem;
+}
+
+.seguimiento-leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem 1.2rem;
+    padding: 1rem 1.3rem;
+    font-size: .74rem;
+    color: #566d7f;
+    border-bottom: .0625rem solid #e8edf1;
+}
+
+.seguimiento-leyenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+}
+
+.seguimiento-etapas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    padding: 1rem;
+}
+
+.seguimiento-etapa {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .76rem;
+    border: .0625rem solid #e1e9f0;
+    border-radius: .45rem;
+    background: #fff;
+    padding: .6rem;
+    text-align: left;
+    color: #536a7f;
+}
+
+.seguimiento-etapa.activo {
+    border-color: var(--volcan-naranja);
+    background: #fff4ec;
+    color: var(--volcan-azul-oscuro);
+    font-weight: 700;
+}
+
+.seguimiento-etapa-punto {
+    border-radius: 50%;
+    background: #e6edf2;
+    width: 1.45rem;
+    height: 1.45rem;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.seguimiento-etapa.activo .seguimiento-etapa-punto {
+    background: var(--volcan-naranja);
+    color: #fff;
+}
+
+/* En celular el estado actual ocupa toda la fila, sin etapas anteriores ni futuras. */
+.pagina-rastreo .seguimiento-etapas {
+    grid-template-columns: minmax(0, 1fr);
+}
+.pagina-rastreo .seguimiento-etapa:not(.activo) {
+    display: none;
+}
+
+.seguimiento-mapa-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .6rem;
+    padding: .3rem 1rem 1rem;
+}
+
+.seguimiento-aclaracion {
+    color: #788997;
+    padding: 0 1rem 1rem;
+    font-size: .76rem;
+    margin: 0;
+}
+
+.detalle-orden-enlace {
+    margin-top: 1rem;
+}
+
+.seguimiento-mapa-leaflet { height: 17rem; }
+.seguimiento-mapa-acciones .boton { flex: 1; }
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .rastreo-distribucion {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .detalle-orden-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .seguimiento-etapas {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .pagina-rastreo .seguimiento-etapas {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .pagina-rastreo .seguimiento-etapa:not(.activo) {
+        display: flex;
+    }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .rastreo-distribucion {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr);
+    }
+    .rastreo-formulario { order: -1; }
+    .rastreo-beneficio p { grid-column: 2; }
+}
+
+/* Estado de entrega y movimiento del marcador */
+.seguimiento-estado-general {
+    margin-top: 1.5rem;
+}
+
+.seguimiento-estado-general h3 {
+    margin-bottom: 0.75rem;
+}
+
+.seguimiento-estado-general .seguimiento-etapas {
+    list-style: none;
+    margin: 0;
+}
+
+.seguimiento-estado-general .seguimiento-etapa {
+    cursor: default;
+}
+
+.seguimiento-estado-general .seguimiento-etapa.completado {
+    color: var(--volcan-azul);
+    border-color: #bfd3e3;
+}
+
+.seguimiento-espera, .seguimiento-entregado {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--volcan-claro);
+    border-left: 0.25rem solid var(--volcan-naranja);
+    color: var(--volcan-oscuro);
+}
+
+.camion-marcador {
+    color: var(--volcan-blanco);
+}
+
+.seguimiento-mapa-panel {
+    margin-top: 1.5rem;
+}
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .seguimiento-mapa-leaflet { height: 22rem; }
+    .seguimiento-mapa-acciones .boton { flex: initial; }
+}
+
+/* Estados y enlaces del rastreo, sin alterar los enlaces administrativos. */
+.seguimiento-aviso-estado {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding: 1rem 1.15rem;
+    border-radius: 0.65rem;
+    color: var(--volcan-azul);
+    background: #edf5fa;
+}
+
+/* El icono sigue el inicio del título, no el centro del mensaje. */
+.seguimiento-aviso-estado > svg {
+    flex-shrink: 0;
+    margin-top: .125rem;
+}
+.seguimiento-aviso-estado strong { display: block; margin-bottom: 0.2rem; }
+.seguimiento-aviso-estado p { margin: 0; color: #566c7d; font-size: 0.875rem; line-height: 1.5; }
+.seguimiento-aviso-estado--entregado { color: #22653b; background: #eaf6ee; }
+
+.pagina-rastreo .detalle-orden-enlace { margin: 1.15rem 0 0; }
+.pagina-rastreo .detalle-orden-enlace :is(a, button) {
+    color: var(--volcan-azul);
+    font-weight: 700;
+    text-decoration: none;
+    text-underline-offset: 0.2rem;
+}
+.pagina-rastreo .detalle-orden-enlace :is(a, button):hover,
+.pagina-rastreo .detalle-orden-enlace :is(a, button):focus-visible {
+    color: var(--volcan-naranja);
+    text-decoration: underline;
+}
+
+.seguimiento-mapa-panel { margin-top: 1rem; }
+.seguimiento-progreso { display: block; width: 100%; height: 0.45rem; margin-top: 0.85rem; appearance: none; border: 0; border-radius: 1rem; overflow: hidden; }
+.seguimiento-progreso::-webkit-progress-bar { background: #d3e6f2; }
+.seguimiento-progreso::-webkit-progress-value { background: var(--volcan-naranja); }
+.seguimiento-progreso::-moz-progress-bar { background: var(--volcan-naranja); }
+
+/* Separaciones del detalle de rastreo, ajustadas solo para la vista pública. */
+.pagina-rastreo .pedido-totales { margin-bottom: 1.1rem; }
+.pagina-rastreo .seguimiento-estado-general { margin-top: 1rem; }
+.pagina-rastreo .seguimiento-estado-general h3 { margin: 0 0 0.85rem; }
+.pagina-rastreo .seguimiento-etapas { padding: 0; gap: 0.65rem; }
+.pagina-rastreo .detalle-orden-grid { padding: 1.25rem 0; }
+.pagina-rastreo .detalle-orden h3 { margin-top: 1rem; }
+
+/* Acción local de rastreo, sin navegación completa. */
+.pagina-rastreo .detalle-orden-enlace button {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    text-transform: none;
+}
+
+/* Datos del vehículo dentro de la cabecera del mapa. */
+.seguimiento-mapa-cabecera .seguimiento-identificacion-vehiculo {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+    color: var(--volcan-azul-oscuro);
+    font-size: 0.82rem;
+}
+.seguimiento-identificacion-vehiculo svg { color: var(--volcan-naranja); }
+
+/* Aviso informativo solo para el cliente que consulta un pedido recibido. */
+.pagina-rastreo .seguimiento-aviso-comprobante {
+    margin-top: 0.85rem;
+    border-radius: 0.65rem;
+    padding: 1rem 1.15rem;
+    background: #f4f8fb;
+    color: var(--volcan-azul-oscuro);
+}
+.pagina-rastreo .seguimiento-aviso-comprobante p {
+    margin: 0.3rem 0 0;
+    color: #566c7d;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+.pagina-rastreo .seguimiento-aviso-comprobante a {
+    font-weight: 700;
+    color: var(--volcan-azul);
+    text-decoration: none;
+}
+.pagina-rastreo .seguimiento-aviso-comprobante a:hover,
+.pagina-rastreo .seguimiento-aviso-comprobante a:focus-visible {
+    color: var(--volcan-naranja);
+    text-decoration: underline;
+}
+
+/* Solo rastreo: el alto depende del contenido, sin el mínimo general de 72vh. */
+.pagina-nueva.pagina-rastreo {
+    min-height: 0;
+    padding: 1.5rem 0;
+}
+.pagina-rastreo .rastreo-portada {
+    margin: 0 auto 1.5rem;
+}
+.pagina-rastreo .rastreo-portada h1 {
+    margin: 0 0 .65rem;
+}
+.pagina-rastreo .rastreo-distribucion {
+    gap: 1.25rem;
+}
+.pagina-rastreo .rastreo-lateral {
+    padding: 1.1rem;
+}
+.pagina-rastreo .rastreo-beneficio:first-child { padding-top: 0; }
+.pagina-rastreo .rastreo-beneficio:last-child { padding-bottom: 0; }
+.pagina-rastreo .rastreo-resultado { margin-top: 1.5rem; }
+
+/* El comprobante queda a la vista de quien consulta, sin alterar el panel administrativo. */
+.pagina-rastreo .seguimiento-aviso-comprobante {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    margin-top: 1.1rem;
+    padding: 1rem;
+    background: #eaf3fa;
+}
+.pagina-rastreo .seguimiento-aviso-comprobante > svg {
+    color: var(--volcan-naranja);
+    flex-shrink: 0;
+}
+.pagina-rastreo .seguimiento-aviso-comprobante strong {
+    display: block;
+    color: var(--volcan-azul-oscuro);
+}
+.pagina-rastreo .seguimiento-aviso-comprobante p {
+    margin: .35rem 0 0;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-nueva.pagina-rastreo { padding: 2rem 0; }
+    .pagina-rastreo .rastreo-lateral { padding: 1.5rem; }
+    .pagina-rastreo .rastreo-beneficio p { grid-column: 1 / -1; }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .pagina-nueva.pagina-rastreo { padding: 3rem 0; }
+    .pagina-rastreo .rastreo-beneficio p { grid-column: 2; }
+}
+
+/* Cabecera y mapa: ninguna columna puede empujar contenido fuera de la ficha. */
+.pagina-rastreo .rastreo-resultado,
+.pagina-rastreo .detalle-orden,
+.pagina-rastreo .seguimiento-mapa-panel,
+.pagina-rastreo .seguimiento-mapa-cabecera,
+.pagina-rastreo .seguimiento-mapa-leaflet {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+.pagina-rastreo .seguimiento-mapa-cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .8rem;
+    padding: 1rem;
+}
+.pagina-rastreo .seguimiento-mapa-cabecera > div {
+    width: 100%;
+    min-width: 0;
+}
+.pagina-rastreo .seguimiento-mapa-cabecera h3 {
+    overflow-wrap: break-word;
+}
+.pagina-rastreo .seguimiento-mapa-cabecera .seguimiento-identificacion-vehiculo {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    gap: .35rem;
+}
+.pagina-rastreo .seguimiento-identificacion-vehiculo span {
+    min-width: 0;
+}
+.pagina-rastreo .seguimiento-identificacion-vehiculo svg {
+    flex-shrink: 0;
+}
+.pagina-rastreo .seguimiento-identificacion-vehiculo strong {
+    white-space: nowrap;
+}
+.pagina-rastreo .seguimiento-paso {
+    display: block;
+    align-self: center;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.45;
+    margin: 0 auto;
+}
+.pagina-rastreo .seguimiento-progreso {
+    margin-top: 0;
+}
+.pagina-rastreo .mapa-pedido,
+.pagina-rastreo .mapa-pedido.leaflet-container {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+}
+.pagina-rastreo .seguimiento-leyenda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .35rem;
+    padding: .85rem .65rem;
+    font-size: .67rem;
+}
+.pagina-rastreo .seguimiento-leyenda span {
+    min-width: 0;
+    justify-content: center;
+    gap: .3rem;
+    text-align: center;
+    white-space: nowrap;
+}
+.pagina-rastreo .seguimiento-leyenda svg { flex-shrink: 0; }
+.pagina-rastreo .detalle-orden-enlace {
+    text-align: center;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-rastreo .seguimiento-mapa-cabecera {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 1.3rem;
+    }
+    .pagina-rastreo .seguimiento-mapa-cabecera > div {
+        width: auto;
+        flex: 1 1 16rem;
+    }
+    .pagina-rastreo .seguimiento-leyenda {
+        display: flex;
+        justify-content: flex-start;
+        gap: 1.2rem;
+        padding: 1rem 1.3rem;
+        font-size: .74rem;
+    }
+    .pagina-rastreo .detalle-orden-enlace { text-align: left; }
+}

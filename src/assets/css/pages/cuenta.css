@@ -1,0 +1,781 @@
+/* Menú de cuenta, datos, seguridad, direcciones y pedidos */
+.cuenta-bienvenida {
+    padding: .25rem 0 1.7rem;
+}
+
+.cuenta-bienvenida h1 {
+    margin: 0;
+}
+
+.cuenta-bienvenida p {
+    margin: .5rem 0 0;
+    color: #647789;
+}
+
+.cuenta-distribucion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: start;
+}
+
+.cuenta-menu {
+    background: #eef2f5;
+    padding: 1.25rem;
+    border-radius: .9rem;
+}
+
+.cuenta-menu h2 {
+    padding: .2rem .55rem .7rem;
+    margin: 0;
+    font-size: .96rem;
+    color: #28384a;
+}
+
+.cuenta-menu-separador {
+    border-top: .0625rem solid #ccd8e1;
+    margin-top: 1rem;
+    padding-top: 1.3rem;
+}
+
+.cuenta-menu-enlace {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    color: #435468;
+    text-decoration: none;
+    border-radius: .45rem;
+    padding: .7rem .8rem;
+    font-size: .83rem;
+    font-weight: 600;
+}
+
+.cuenta-menu-enlace svg {
+    flex-shrink: 0;
+}
+
+.cuenta-menu-enlace:hover {
+    background: #dce9f1;
+    color: var(--volcan-azul);
+}
+
+.cuenta-menu-enlace.activo {
+    color: #fff;
+    background: var(--volcan-azul);
+}
+
+.cuenta-contenido {
+    padding: clamp(1.1rem, 3vw, 2rem);
+}
+
+.cuenta-titulo {
+    margin-bottom: 1.7rem;
+}
+
+.cuenta-titulo h1 {
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    margin: 0 0 .5rem;
+}
+
+.cuenta-titulo p {
+    margin: 0;
+    color: #607485;
+    font-size: .88rem;
+}
+
+.cuenta-formulario-contrasena {
+    display: flex;
+    flex-direction: column;
+    max-width: 30rem;
+    gap: .6rem;
+}
+
+.cuenta-formulario-contrasena label {
+    margin-top: .35rem;
+}
+
+.cuenta-eliminar {
+    border-top: .0625rem solid #e1e7ec;
+    margin-top: 2rem;
+    padding-top: 1.3rem;
+}
+
+.cuenta-eliminar h2 {
+    color: #b52a39;
+}
+
+.cuenta-eliminar p {
+    font-size: .83rem;
+    color: #66798a;
+}
+
+.cuenta-eliminar form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .7rem;
+    max-width: 30rem;
+}
+
+.cuenta-eliminar input {
+    width: 100%;
+}
+
+.direcciones-lista {
+    display: grid;
+    gap: .8rem;
+    margin-bottom: 1.7rem;
+}
+
+.direccion-guardada {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: 1rem;
+    background: #f5f8fa;
+    border: .0625rem solid #dce7ee;
+    border-radius: .5rem;
+}
+
+.direccion-guardada p {
+    margin: .25rem 0 0;
+    font-size: .78rem;
+    color: #6b7a87;
+}
+
+.direccion-guardada button {
+    background: transparent;
+    color: #b52a39;
+    border: 0;
+    text-decoration: underline;
+}
+
+.cuenta-seccion > h2 {
+    margin-bottom: 1rem;
+}
+
+.preferencia-correo {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    padding: 1rem;
+    border: .0625rem solid #dee7ed;
+    border-radius: .6rem;
+    margin-bottom: 1rem;
+}
+
+.preferencia-correo input {
+    margin-top: .3rem;
+}
+
+.cuenta-pedido {
+    padding: 1rem 0;
+    border-bottom: .0625rem solid #dce4ea;
+}
+
+.cuenta-pedido-resumen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.4rem;
+}
+
+.cuenta-pedido-resumen > strong:first-child {
+    color: var(--volcan-azul);
+}
+
+.cuenta-pedido-resumen > span {
+    font-size: .82rem;
+}
+
+.cuenta-pedido-resumen button {
+    border: 0;
+    color: var(--volcan-azul);
+    background: #e9f2f8;
+    border-radius: .4rem;
+    padding: .5rem .8rem;
+    font-weight: 700;
+}
+
+.cuenta-pedido .detalle-orden {
+    padding: 1.4rem 0;
+}
+
+.cuenta-vacia {
+    background: #f3f7fb;
+    border-radius: .7rem;
+    padding: 1.8rem;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .cuenta-distribucion {
+        grid-template-columns: 15rem minmax(0, 1fr);
+    }
+    .cuenta-menu {
+        position: sticky;
+        top: 6rem;
+    }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .cuenta-distribucion {
+        grid-template-columns: 18rem minmax(0, 1fr);
+    }
+}
+
+/* Ancho del historial de pedidos */
+.cuenta-contenido,
+.cuenta-seccion,
+.cuenta-pedidos,
+.cuenta-pedido,
+.cuenta-pedido .detalle-orden {
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+}
+.cuenta-pedido-resumen {
+    width: 100%;
+    justify-content: space-between;
+}
+.cuenta-campo {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+.cuenta-campo input,
+.cuenta-campo select {
+    width: 100%;
+}
+.cuenta-campo .error-nuevo,
+.formulario-direccion .error-nuevo {
+    display: block;
+    margin: 0.2rem 0 0.55rem;
+}
+.formulario-direccion label span {
+    color: var(--volcan-rojo);
+}
+.direccion-guardada-informacion,
+.direccion-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.direccion-guardada-informacion > svg {
+    flex: 0 0 auto;
+    color: var(--volcan-azul);
+}
+.direccion-guardada-informacion strong {
+    color: var(--volcan-azul-oscuro);
+}
+.direccion-acciones button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.45rem;
+    text-decoration: none;
+    color: var(--volcan-azul);
+    font-weight: 700;
+}
+.direccion-acciones .direccion-eliminar {
+    color: var(--volcan-rojo);
+}
+.formulario-direccion {
+    margin-top: 1.5rem;
+}
+.formulario-direccion h2 {
+    margin: 0;
+}
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .cuenta-distribucion-pedidos {
+        grid-template-columns: 15rem minmax(0, 1fr);
+    }
+}
+
+/* Acciones del historial */
+.cuenta-pedido-resumen {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: center;
+}
+
+.cuenta-pedido-resumen > * {
+    min-width: 0;
+}
+
+.cuenta-pedido-resumen button {
+    min-width: 10.5rem;
+    justify-self: start;
+    text-align: center;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .cuenta-pedido-resumen {
+        grid-template-columns: minmax(8rem, 1.6fr) minmax(7rem, 1fr) minmax(7rem, 1fr) minmax(6rem, .75fr) minmax(10.5rem, 1fr);
+    }
+
+    .cuenta-pedido-resumen button {
+        justify-self: end;
+    }
+}
+
+/* Dirección de despacho */
+.cuenta-menu-enlace {
+    font-size: 0.95rem;
+}
+
+.cuenta-menu h2 {
+    font-size: 1.05rem;
+}
+
+.cuenta-formulario-contrasena .mensaje-error-rectangulo,
+.cuenta-seccion .mensaje-error-rectangulo {
+    width: 100%;
+    margin-bottom: 0.7rem;
+}
+
+/* Espacios del menú y ancho constante de las secciones */
+.cuenta-menu h2.cuenta-menu-separador {
+    border-top: .0625rem solid #ccd8e1;
+    margin: 1rem 0 .35rem;
+    padding: 1rem .55rem .35rem;
+}
+.cuenta-menu-separador + .cuenta-menu-enlace {
+    margin-top: .35rem;
+}
+.cuenta-distribucion-pedidos,
+.cuenta-distribucion {
+    align-items: start;
+}
+.cuenta-pedido-resumen {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: .85rem;
+    padding: .35rem 0;
+}
+.cuenta-pedido-resumen > strong:first-child {
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+.cuenta-pedido-resumen > span {
+    font-size: .93rem;
+    text-align: center;
+}
+.cuenta-pedido-resumen > strong:not(:first-child) {
+    text-align: center;
+}
+.cuenta-pedido-resumen .estado-pedido {
+    justify-content: center;
+}
+.cuenta-pedido-resumen .cuenta-pedido-acciones {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: .65rem;
+}
+.cuenta-pedido-resumen .cuenta-pedido-acciones button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 2.8rem;
+    min-width: 0;
+    height: 2.6rem;
+    padding: .4rem;
+    color: var(--volcan-azul);
+    background: #e9f2f8;
+    border: .0625rem solid #d5e4ef;
+}
+.cuenta-pedido-acciones button:hover,
+.cuenta-pedido-acciones button[aria-expanded="true"] {
+    color: var(--volcan-blanco);
+    background: var(--volcan-azul);
+}
+.cuenta-pedido .detalle-orden {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    border: .0625rem solid #dee8ef;
+    border-radius: .65rem;
+}
+.cuenta-mensaje-exito {
+    display: block;
+    padding: .85rem 1rem;
+    margin: .7rem 0 1rem;
+    background: #e7f5ea;
+    border: none;
+    border-radius: .4rem;
+    color: #22653b;
+    font-weight: 700;
+}
+.cuenta-formulario-contrasena .cuenta-mensaje-exito,
+.cuenta-eliminar .cuenta-mensaje-exito {
+    width: 100%;
+}
+.cuenta-campo .asterisco-obligatorio {
+    color: var(--volcan-rojo);
+}
+.cuenta-ayuda-campo {
+    display: block;
+    margin: .15rem 0 .1rem;
+    font-size: .78rem;
+    color: #66798a;
+    line-height: 1.4;
+}
+.cuenta-ayuda-campo a {
+    color: var(--volcan-azul);
+    font-weight: 700;
+    text-decoration: none;
+}
+.cuenta-ayuda-campo a:hover {
+    color: var(--volcan-naranja);
+    text-decoration: underline;
+}
+.cuenta-eliminar form {
+    align-items: stretch;
+    max-width: 30rem;
+}
+.cuenta-eliminar .cuenta-campo { width: 100%; }
+.cuenta-eliminar .boton { align-self: flex-start; }
+.cuenta-comprobante {
+    border: .0625rem solid #dde8f0;
+    border-radius: .65rem;
+    background: #f9fbfd;
+    padding: 1.25rem;
+    margin: 1rem 0 .2rem;
+}
+.cuenta-comprobante-cabecera { border-bottom: .0625rem solid #dde8f0; padding-bottom: .8rem; }
+.cuenta-comprobante-cabecera h3 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.cuenta-comprobante-cabecera p { margin: .25rem 0 0; }
+.cuenta-comprobante-datos { padding: .7rem 0; }
+.cuenta-comprobante-datos p { margin: .4rem 0; }
+.cuenta-comprobante-items > div { display: flex; justify-content: space-between; gap: 1rem; padding: .65rem 0; border-bottom: .0625rem solid #dde8f0; }
+.cuenta-comprobante-items span { min-width: 0; }
+.cuenta-comprobante-totales { margin: 1rem 0 0 auto; max-width: 23rem; }
+.cuenta-comprobante-totales p { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; }
+.cuenta-comprobante-totales p:last-child { color: var(--volcan-azul); font-weight: 700; border-top: .0625rem solid #dde8f0; padding-top: .65rem; }
+.cuenta-comprobante-nota { color: #61758a; margin: .8rem 0 0; font-size: .8rem; }
+@media (min-width: 768px) {
+    .cuenta-distribucion,
+    .cuenta-distribucion-pedidos { grid-template-columns: 15rem minmax(0, 1fr); }
+    .cuenta-pedido-resumen { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); }
+    .cuenta-pedido-resumen .cuenta-pedido-acciones { grid-column: 1 / -1; }
+}
+@media (min-width: 992px) {
+    .cuenta-distribucion,
+    .cuenta-distribucion-pedidos { grid-template-columns: 15rem minmax(0, 1fr); }
+    .cuenta-pedido-resumen { grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, .8fr) auto; }
+    .cuenta-pedido-resumen .cuenta-pedido-acciones { grid-column: auto; }
+}
+
+/* Ajustes de la cuenta y de las compras */
+.cuenta-distribucion,
+.cuenta-contenido,
+.cuenta-menu,
+.cuenta-seccion { min-width: 0; }
+.cuenta-menu-enlace { font-size: .9rem; line-height: 1.45; }
+.cuenta-menu h2.cuenta-menu-separador { margin-top: 1rem; padding-top: 1rem; padding-bottom: .65rem; }
+.cuenta-menu-separador + .cuenta-menu-enlace { margin-top: .25rem; }
+.cuenta-seccion .cuenta-mensaje-exito,
+.cuenta-seccion .mensaje-error-rectangulo { margin: 1rem 0; }
+.cuenta-seccion form > .cuenta-mensaje-exito,
+.cuenta-seccion form > .mensaje-error-rectangulo { margin: 1rem 0; }
+.cuenta-formulario-contrasena { gap: .75rem; }
+.cuenta-formulario-contrasena .cuenta-campo { gap: .35rem; }
+.cuenta-formulario-contrasena .cuenta-campo .error-nuevo { margin: .15rem 0 0; }
+.cuenta-formulario-contrasena > .mensaje-error-rectangulo { margin: .6rem 0; }
+.cuenta-formulario-contrasena > .boton { margin-top: .25rem; }
+.cuenta-eliminar { margin-top: 1.5rem; padding-top: 1.5rem; }
+.cuenta-eliminar form { gap: .75rem; }
+.cuenta-eliminar input::placeholder { color: #8c9aa6; opacity: 1; }
+.cuenta-pedido-resumen > strong:first-child { overflow-wrap: normal; word-break: normal; }
+.cuenta-pedido-resumen .cuenta-pedido-acciones button { gap: .4rem; }
+.cuenta-accion-texto { font-size: .82rem; font-weight: 700; }
+.cuenta-pedido .detalle-orden { max-width: 100%; overflow: hidden; }
+.cuenta-pedido .seguimiento-etapas { grid-template-columns: minmax(0, 1fr); padding: 0; gap: .65rem; }
+.cuenta-pedido .seguimiento-etapa:not(.activo) { display: none; }
+.cuenta-pedido .seguimiento-aviso-estado { align-items: flex-start; }
+.cuenta-pedido .seguimiento-mapa-panel,
+.cuenta-pedido .seguimiento-mapa-cabecera,
+.cuenta-pedido .seguimiento-mapa-leaflet { width: 100%; min-width: 0; max-width: 100%; }
+.cuenta-pedido .seguimiento-mapa-cabecera { flex-direction: column; align-items: stretch; gap: .8rem; padding: 1rem; }
+.cuenta-pedido .seguimiento-mapa-cabecera > div { width: 100%; min-width: 0; }
+.cuenta-pedido .seguimiento-paso { display: block; margin: 0 auto; max-width: 100%; text-align: center; white-space: normal; }
+.cuenta-pedido .seguimiento-leyenda { justify-content: space-between; flex-wrap: wrap; gap: .4rem; padding: .85rem; }
+.cuenta-pedido .seguimiento-leyenda span { min-width: 0; }
+.cuenta-comprobante-encabezado-fila { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.cuenta-comprobante-encabezado-fila h3 { margin: 0; }
+.cuenta-comprobante-imprimir { display: none; align-items: center; justify-content: center; gap: .4rem; }
+.cuenta-pedido-resumen .cuenta-pedido-acciones { display: flex; width: 100%; gap: .65rem; }
+.cuenta-pedido-resumen .cuenta-pedido-acciones button { flex: 1 1 0; min-width: 0; width: auto; }
+.cuenta-pedido-resumen > strong:first-child { grid-column: 1 / -1; white-space: nowrap; font-size: .83rem; }
+.cuenta-pedido-resumen { gap: .7rem; }
+/* Adaptabilidad para tabletas */
+@media (min-width: 768px) {
+    .cuenta-distribucion,
+    .cuenta-distribucion-pedidos { grid-template-columns: 16rem minmax(0, 1fr); }
+    .cuenta-menu-enlace { padding: .7rem .55rem; }
+    .cuenta-pedido .seguimiento-etapas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cuenta-pedido .seguimiento-etapa:not(.activo) { display: flex; }
+    .cuenta-pedido .seguimiento-mapa-cabecera { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .cuenta-pedido .seguimiento-mapa-cabecera > div { width: auto; flex: 1 1 15rem; }
+    .cuenta-accion-texto { display: none; }
+    .cuenta-pedido-resumen > strong:first-child { grid-column: auto; }
+    .cuenta-pedido-resumen .cuenta-pedido-acciones { width: auto; }
+    .cuenta-pedido-resumen .cuenta-pedido-acciones button { width: 2.8rem; flex: 0 0 2.8rem; }
+}
+/* Adaptabilidad para escritorio */
+@media (min-width: 992px) {
+    .cuenta-distribucion,
+    .cuenta-distribucion-pedidos { grid-template-columns: 17rem minmax(0, 1fr); }
+    .cuenta-comprobante-imprimir { display: inline-flex; }
+}
+/* Presentación de la cuenta y espacio bajo el pie */
+.pagina-nueva.pagina-cuenta {
+    min-height: 0;
+    padding: 1.5rem 0;
+}
+
+/* Los mensajes dejan el mismo espacio arriba y abajo. */
+.pagina-cuenta .cuenta-seccion .mensaje-error-rectangulo,
+.pagina-cuenta .cuenta-seccion .cuenta-mensaje-exito {
+    margin: 1rem 0;
+}
+
+.pagina-cuenta .formulario-direccion .campo-ancho:last-child .mensaje-error-rectangulo {
+    margin: 0 0 1rem;
+}
+
+.pagina-cuenta .cuenta-eliminar .cuenta-campo label,
+.pagina-cuenta .cuenta-formulario-contrasena .cuenta-campo label {
+    color: #35485a;
+    font-weight: 700;
+    font-size: .95rem;
+}
+
+/* En teléfonos la cabecera y las acciones se acomodan al ancho disponible. */
+.cuenta-pedido-resumen {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: .7rem .45rem;
+}
+.cuenta-pedido-resumen > strong:first-child {
+    grid-column: 1;
+    font-size: clamp(.66rem, 2.75vw, .86rem);
+    white-space: nowrap;
+    letter-spacing: -.015em;
+}
+.cuenta-pedido-resumen > span {
+    font-size: .82rem;
+    text-align: right;
+}
+.cuenta-pedido-resumen .cuenta-pedido-acciones {
+    grid-column: 1 / -1;
+}
+.pagina-cuenta .cuenta-comprobante .cuenta-comprobante-imprimir {
+    display: none;
+}
+
+.direccion-acciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    width: 100%;
+}
+.direccion-acciones button {
+    justify-content: center;
+    min-width: 0;
+}
+
+ .cuenta-bienvenida { text-align: center; }
+.cuenta-bienvenida h1 { font-size: clamp(1.55rem, 7vw, 2rem); }
+.pagina-cuenta .cuenta-eliminar .boton-rojo-nuevo {
+    width: 100%;
+    align-self: stretch;
+}
+
+/* Distribución de cuenta en tabletas */
+@media (min-width: 768px) {
+    .cuenta-bienvenida { text-align: left; }
+    .cuenta-bienvenida h1 { font-size: clamp(1.8rem, 4vw, 2.75rem); }
+    .pagina-cuenta .cuenta-eliminar .boton-rojo-nuevo {
+        width: auto;
+        align-self: flex-start;
+    }
+    .cuenta-pedido-resumen {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, .9fr) minmax(0, 1fr);
+    }
+    .cuenta-pedido-resumen > strong:first-child {
+        font-size: .9rem;
+    }
+    .cuenta-pedido-resumen > span { text-align: center; }
+    .direccion-acciones {
+        display: flex;
+        width: auto;
+        gap: .75rem;
+    }
+}
+
+/* Distribución de cuenta en escritorio */
+@media (min-width: 992px) {
+    .cuenta-pedido-resumen {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, .8fr) auto;
+    }
+    .cuenta-pedido-resumen > strong:first-child { font-size: .93rem; }
+    .cuenta-pedido .seguimiento-leyenda {
+        justify-content: flex-start;
+        align-items: center;
+        flex-wrap: nowrap;
+        gap: 1.2rem;
+    }
+    .cuenta-pedido .seguimiento-leyenda span {
+        white-space: nowrap;
+    }
+    .pagina-cuenta .cuenta-comprobante .cuenta-comprobante-imprimir {
+        display: inline-flex;
+    }
+}
+
+/* Hoja imprimible del comprobante abierto */
+@media print {
+    @page { size: A4; margin: 12mm; }
+    html, body { height: auto; min-height: 0; margin: 0; padding: 0; }
+    body:has(.pagina-cuenta .cuenta-comprobante) #root {
+        position: fixed;
+        inset: 0;
+        height: 0;
+        min-height: 0;
+        overflow: visible;
+    }
+    body:has(.pagina-cuenta .cuenta-comprobante) * {
+        visibility: hidden;
+    }
+    body:has(.pagina-cuenta .cuenta-comprobante) .pagina-cuenta .cuenta-comprobante,
+    body:has(.pagina-cuenta .cuenta-comprobante) .pagina-cuenta .cuenta-comprobante * {
+        visibility: visible;
+    }
+    .pagina-cuenta .cuenta-comprobante {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        max-width: 100%;
+        max-height: 260mm;
+        margin: 0;
+        padding: 0;
+        break-inside: avoid;
+        background: #fff;
+        box-shadow: none;
+        border: 0;
+        color: #111;
+    }
+    body:has(.pagina-cuenta .cuenta-comprobante) .pagina-cuenta .cuenta-comprobante-imprimir {
+        visibility: hidden;
+        display: none;
+    }
+}
+
+/* La selección de novedades aprovecha el ancho del panel. */
+.pagina-cuenta .cuenta-seccion .preferencia-correo,
+.pagina-cuenta .cuenta-seccion:has(.preferencia-correo) form {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+.pagina-cuenta .preferencia-correo span {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+/* Historial: dos datos por fila en teléfono y tableta. */
+.cuenta-pedido-resumen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .75rem .65rem;
+}
+.cuenta-pedido-resumen > strong:first-child {
+    grid-column: 1;
+    font-size: .93rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+.cuenta-pedido-resumen > span { text-align: right; font-size: .9rem; }
+.cuenta-pedido-resumen .estado-pedido { justify-self: start; }
+.cuenta-pedido-resumen > strong:not(:first-child) { justify-self: end; }
+.cuenta-pedido-resumen .cuenta-pedido-acciones { grid-column: 1 / -1; }
+.cuenta-menu-enlace.activo { outline-offset: -2px; }
+
+/* Las acciones de dirección siguen juntas en teléfono y tableta. */
+@media (max-width: 991.98px) {
+    .direccion-acciones {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .6rem;
+        width: 100%;
+    }
+    .direccion-acciones button { justify-content: center; }
+    .cuenta-pedido-resumen {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .cuenta-pedido-resumen > strong:first-child { grid-column: 1; }
+    .cuenta-pedido-resumen .cuenta-pedido-acciones {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: .6rem;
+    }
+    .cuenta-pedido-resumen .cuenta-pedido-acciones button {
+        width: 100%;
+        min-width: 0;
+        flex: none;
+    }
+    .cuenta-accion-texto { display: inline; }
+    /* En teléfono y tableta solo se presenta la etapa actual. */
+    .cuenta-pedido .seguimiento-etapas { grid-template-columns: minmax(0, 1fr); }
+    .cuenta-pedido .seguimiento-etapa:not(.activo) { display: none; }
+}
+
+/* En escritorio todo el resumen vuelve a una sola línea. */
+@media (min-width: 992px) {
+    .cuenta-pedido-resumen {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, .75fr) minmax(0, 1fr) minmax(0, .7fr) 6.2rem;
+        gap: .7rem;
+    }
+    .cuenta-pedido-resumen > strong:first-child { grid-column: 1; }
+    .cuenta-pedido-resumen .cuenta-pedido-acciones {
+        grid-column: 5;
+        width: auto;
+        justify-content: flex-end;
+        gap: .35rem;
+    }
+    .cuenta-pedido-resumen .estado-pedido { justify-self: stretch; }
+    .cuenta-pedido .seguimiento-etapas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cuenta-pedido .seguimiento-etapa:not(.activo) { display: flex; }
+    .cuenta-pedido-resumen .cuenta-pedido-acciones { display: flex; }
+    .cuenta-pedido-resumen .cuenta-pedido-acciones button { width: 2.8rem; flex: 0 0 2.8rem; }
+    .cuenta-accion-texto { display: none; }
+    .direccion-acciones { display: flex; width: auto; }
+}
+
+/* La cuenta se desplaza junto con la página y permite llegar al footer. */
+@media (min-width: 768px) {
+    .pagina-cuenta .cuenta-menu,
+    .pagina-cuenta .cuenta-contenido {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+}
+
+/* Fotografía predeterminada del perfil */
+.cuenta-fotografia-vacia {
+    width: 96px;
+    height: 96px;
+    flex: 0 0 96px;
+}

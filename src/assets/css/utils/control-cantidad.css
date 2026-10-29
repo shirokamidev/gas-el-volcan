@@ -1,0 +1,57 @@
+/* Control de cantidad de productos */
+.control-cantidad {
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    width: 100%;
+    height: 2.55rem;
+    border: 0.0625rem solid var(--volcan-borde-medio);
+    border-radius: 0.3125rem;
+}
+
+.btn-restar,
+.btn-sumar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    border: 0;
+    background-color: var(--volcan-claro);
+    color: var(--volcan-oscuro);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-restar:hover,
+.btn-sumar:hover {
+    background-color: var(--volcan-borde-claro);
+}
+
+.btn-restar:disabled,
+.btn-sumar:disabled {
+    color: var(--volcan-gris-claro);
+    cursor: not-allowed;
+}
+
+.input-cantidad {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    border-right: 0.0625rem solid var(--volcan-borde-medio);
+    border-left: 0.0625rem solid var(--volcan-borde-medio);
+    color: var(--volcan-texto);
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    pointer-events: none;
+    appearance: textfield;
+}
+
+.input-cantidad::-webkit-outer-spin-button,
+.input-cantidad::-webkit-inner-spin-button {
+    margin: 0;
+    appearance: none;
+}

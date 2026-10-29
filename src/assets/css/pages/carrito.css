@@ -1,0 +1,1052 @@
+/* Carrito de compras */
+.seccion-fondo-gris {
+    background-color: var(--volcan-claro);
+    padding: 2rem 0;
+    min-height: 0;
+}
+
+.titulo-carrito {
+    color: var(--volcan-oscuro);
+    font-size: 1.6rem;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Estructura general */
+.layout-carrito {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+}
+
+.columna-productos-carrito {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+}
+
+.lista-productos-carrito {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+/* Tarjeta individual de selección */
+.item-carrito {
+    display: grid;
+    align-items: center;
+    gap: 0.75rem 0.5rem;
+    background-color: var(--volcan-blanco);
+    border: 0.0625rem solid var(--volcan-borde-medio);
+    border-radius: 0.625rem;
+    padding: 1.25rem 0.75rem;
+    box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.04);
+    width: 100%;
+    position: relative;
+    grid-template-columns: 4.5rem minmax(0, 1fr) 2.75rem;
+    grid-template-rows: auto auto;
+}
+
+.item-carrito:hover {
+    z-index: 10;
+}
+
+.item-imagen {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: visible;
+    border-radius: 0.4rem;
+    position: relative;
+    z-index: 1;
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.img-producto-carrito {
+    height: 5rem;
+    width: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease-out;
+}
+
+.item-imagen:hover .img-producto-carrito {
+    transform: scale(1.05);
+}
+
+.item-detalles-texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    grid-column: 2;
+    grid-row: 1;
+    padding: 0;
+}
+
+.pagina-carrito .item-categoria {
+    color: var(--volcan-naranja);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.2rem;
+}
+
+.item-nombre {
+    color: var(--volcan-azul);
+    font-size: 1rem;
+    font-weight: 700;
+    white-space: normal;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+/* Precio y controles del producto */
+.item-compra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+}
+
+.item-precios {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.precio-principal {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--volcan-oscuro);
+    line-height: 1.1;
+}
+
+.precio-secundario {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--volcan-gris-claro);
+    margin-top: 0;
+}
+
+.precio-tachado {
+    text-decoration: line-through;
+    color: var(--volcan-gris-claro);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.precio-con-descuento {
+    color: var(--volcan-oscuro);
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+/* Controles de cantidad y stock */
+.item-controles-stock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+/* Entradas y controles interactivos del carrito */
+.control-cantidad-carrito {
+    display: grid;
+    grid-template-columns: 2rem 1fr 2rem;
+    align-items: center;
+    border: 0.0625rem solid var(--volcan-borde-medio);
+    border-radius: 0.3125rem;
+    overflow: hidden;
+    height: 2.2rem;
+    width: 6.5rem;
+    background-color: var(--volcan-claro);
+}
+
+.control-cantidad-carrito button {
+    background-color: transparent;
+    border: none;
+    width: 100%;
+    height: 100%;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--volcan-oscuro);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.2s ease;
+}
+
+.control-cantidad-carrito button:hover {
+    background-color: var(--volcan-borde-claro);
+}
+
+.control-cantidad-carrito input {
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-left: 0.0625rem solid var(--volcan-borde-medio);
+    border-right: 0.0625rem solid var(--volcan-borde-medio);
+    border-radius: 0;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--volcan-oscuro);
+    background-color: var(--volcan-blanco);
+    outline: none;
+}
+
+.control-cantidad-carrito input::-webkit-outer-spin-button,
+.control-cantidad-carrito input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.texto-stock {
+    font-size: 0.64rem;
+    color: var(--volcan-gris);
+    font-weight: 600;
+    text-align: center;
+    width: 100%;
+    display: block;
+}
+
+.texto-stock.texto-peligro {
+    color: var(--volcan-rojo);
+}
+
+.item-acciones {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    grid-column: 3;
+    grid-row: 1;
+    border-left: 0.0625rem solid var(--volcan-borde-claro);
+    padding: 0 0 0 0.5rem;
+    min-height: 2.5rem;
+}
+
+.btn-eliminar-item {
+    background: none;
+    border: none;
+    color: var(--volcan-rojo);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.3rem;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-eliminar-item:hover {
+    background-color: #fff5f5;
+    color: #a71d2a;
+}
+
+.acciones-globales-carrito {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.acciones-globales-carrito[hidden] {
+    display: none;
+}
+
+.btn-vaciar-carrito {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    border: 0.125rem solid var(--volcan-rojo);
+    color: var(--volcan-rojo);
+    padding: 0.7rem 1.5rem;
+    border-radius: 2rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-vaciar-carrito:hover {
+    background-color: var(--volcan-rojo);
+    color: var(--volcan-blanco);
+}
+
+/* Resumen y finalización de compra */
+.resumen-compra-carrito {
+    background-color: var(--volcan-blanco);
+    border: 0.0625rem solid var(--volcan-borde-medio);
+    border-radius: 0.625rem;
+    padding: 2rem;
+    box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.04);
+    width: 100%;
+    flex-shrink: 0;
+    align-self: flex-start;
+}
+
+.resumen-caja {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.resumen-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.resumen-total h2 {
+    font-size: 1.25rem;
+    color: var(--volcan-oscuro);
+    font-weight: 700;
+}
+
+.resumen-total .monto-total {
+    font-weight: 700;
+    font-size: 1.8rem;
+    color: var(--volcan-oscuro);
+}
+
+.divisor-resumen {
+    border: 0;
+    border-top: 0.0625rem solid var(--volcan-borde-medio);
+}
+
+/* Cupón y validación */
+.seccion-cupon {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.seccion-cupon label {
+    font-size: 0.9rem;
+    color: var(--volcan-gris);
+    font-weight: 600;
+}
+
+.input-grupo-cupon {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: auto;
+    width: 100%;
+}
+
+.input-grupo-cupon input {
+    flex: 1;
+    min-height: 3rem;
+    min-width: 0;
+    border: 0.0625rem solid var(--volcan-borde-oscuro);
+    border-radius: 0.3125rem;
+    background-color: var(--volcan-blanco);
+    padding: 0 1rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.btn-aplicar-cupon {
+    min-height: 3rem;
+    background-color: var(--volcan-naranja);
+    color: var(--volcan-blanco);
+    border: none;
+    padding: 0 1.25rem;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border-radius: 0.3125rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.mensaje-cupon {
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    display: none;
+}
+
+.mensaje-cupon.activo {
+    display: block;
+}
+
+.mensaje-cupon.exito {
+    color: var(--volcan-azul);
+}
+
+.mensaje-cupon.error {
+    color: var(--volcan-rojo);
+}
+
+.mensaje-carrito-vacio {
+    display: flex;
+    justify-content: center;
+    padding: 3rem;
+    width: 100%;
+}
+
+.mensaje-carrito-vacio p {
+    font-weight: 600;
+    color: var(--volcan-gris);
+}
+
+.boton-continuar {
+    background-color: var(--volcan-naranja);
+    color: var(--volcan-blanco);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.9rem;
+    border-radius: 0.3125rem;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    width: 100%;
+    border: none;
+}
+
+.enlace-seguir-comprando {
+    text-align: center;
+    color: var(--volcan-azul);
+    text-decoration: underline;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-top: 0.5rem;
+    display: block;
+    transition: color 0.2s ease;
+}
+
+.enlace-seguir-comprando:hover,
+.enlace-seguir-comprando:focus-visible {
+    color: var(--volcan-oscuro);
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .seccion-fondo-gris {
+        padding: 4rem 0;
+    }
+    .input-grupo-cupon {
+        flex-direction: row;
+        gap: 0;
+        border: 0.0625rem solid var(--volcan-borde-oscuro);
+        border-radius: 0.3125rem;
+        overflow: hidden;
+        background-color: var(--volcan-blanco);
+    }
+    .input-grupo-cupon input,
+    .btn-aplicar-cupon {
+        border: none;
+        border-radius: 0;
+    }
+    .titulo-carrito {
+        font-size: 2rem;
+        text-align: unset;
+    }
+    .item-carrito {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        grid-template-columns: unset;
+        grid-template-rows: unset;
+    }
+    .item-imagen {
+        width: 5.5rem;
+        grid-column: unset;
+        grid-row: unset;
+    }
+    .img-producto-carrito {
+        height: 6.5rem;
+    }
+    .item-detalles-texto {
+        flex: 1 1 9rem;
+        padding: 0;
+    }
+    .item-compra {
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    .item-nombre {
+        font-size: 1.05rem;
+        white-space: normal;
+        overflow: visible;
+    }
+    .item-precios {
+        justify-content: center;
+        padding: 0 0.5rem;
+    }
+    .precio-principal {
+        font-size: 1.4rem;
+    }
+    .precio-secundario {
+        font-size: 0.9rem;
+        margin-top: 0.2rem;
+    }
+    .control-cantidad-carrito {
+        grid-template-columns: 2.2rem 1fr 2.2rem;
+        height: 2.6rem;
+        width: 7.5rem;
+    }
+    .control-cantidad-carrito button {
+        font-size: 1.4rem;
+    }
+    .control-cantidad-carrito input {
+        font-size: 1.15rem;
+    }
+    .texto-stock {
+        font-size: 0.85rem;
+    }
+    .item-acciones {
+        align-items: center;
+        justify-content: center;
+        border-left: 0.0625rem solid var(--volcan-borde-claro);
+        padding: 0 0 0 0.75rem;
+        min-height: 2.6rem;
+    }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .layout-carrito {
+        flex-direction: row;
+        gap: 2.5rem;
+    }
+    .resumen-compra-carrito {
+        width: 24rem;
+    }
+    .item-detalles-texto {
+        min-width: 9rem;
+    }
+}
+
+/* Interacción del botón de eliminación del carrito */
+.btn-eliminar-item svg {
+    pointer-events: none;
+}
+
+/* Detalle y resumen de compra */
+.pagina-carrito .item-carrito {
+    grid-template-columns: 5rem minmax(0, 1fr) 2rem;
+}
+
+.pagina-carrito .item-compra {
+    flex-wrap: wrap;
+}
+
+.pagina-carrito .item-nombre {
+    font-size: 1.05rem;
+}
+
+.pagina-carrito .item-detalles-texto > p {
+    color: var(--volcan-gris);
+    font-size: 0.76rem;
+}
+
+.pagina-carrito .item-acciones {
+    align-self: stretch;
+    min-height: 100%;
+}
+
+.pagina-carrito .item-detalles-texto {
+    justify-content: center;
+}
+
+.pagina-carrito .btn-eliminar-item {
+    border: none;
+    background: transparent;
+    color: var(--volcan-rojo);
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.pagina-carrito .control-cantidad-carrito {
+    display: grid;
+    grid-template-columns: 2rem minmax(1.5rem, 1fr) 2rem;
+    gap: 0;
+    overflow: hidden;
+    border: 0.0625rem solid var(--volcan-borde-medio);
+    border-radius: 0.3125rem;
+    background-color: var(--volcan-blanco);
+}
+
+.pagina-carrito .control-cantidad-carrito button {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background-color: var(--volcan-claro);
+    color: var(--volcan-oscuro);
+}
+
+.pagina-carrito .control-cantidad-carrito button:disabled,
+.pagina-carrito .control-cantidad-carrito button:disabled:hover {
+    background-color: var(--volcan-claro);
+    color: var(--volcan-gris-claro);
+    cursor: not-allowed;
+}
+
+.pagina-carrito .control-cantidad-carrito output {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-width: 1.5rem;
+    border-left: 0.0625rem solid var(--volcan-borde-medio);
+    border-right: 0.0625rem solid var(--volcan-borde-medio);
+    color: var(--volcan-oscuro);
+    font-weight: 700;
+}
+
+.pagina-carrito .item-controles-stock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .35rem;
+}
+
+.pagina-carrito .acciones-carrito {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    margin-top: 1.4rem;
+}
+
+.pagina-carrito .resumen-carrito {
+    background: white;
+    border: .0625rem solid var(--volcan-borde-medio);
+    border-radius: .7rem;
+    padding: 1.5rem;
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.04);
+}
+
+.pagina-carrito .resumen-carrito h2 {
+    font-size: 1.4rem;
+    color: var(--volcan-azul);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.pagina-carrito .resumen-fila {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .8rem 0;
+}
+
+.pagina-carrito .resumen-total {
+    border-top: .0625rem solid var(--volcan-borde-medio);
+    font-size: 1.3rem;
+    color: var(--volcan-oscuro);
+    margin-top: 1rem;
+}
+
+.pagina-carrito .cupon-fila {
+    display: flex;
+    gap: .4rem;
+}
+
+.pagina-carrito .cupon-campo {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.65rem;
+    min-width: 0;
+}
+
+.pagina-carrito .cupon-fila input {
+    min-width: 0;
+    width: 100%;
+    border: .0625rem solid var(--volcan-borde-medio);
+    padding: .7rem;
+    border-radius: .3rem;
+}
+
+.pagina-carrito .resumen-carrito form label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: .6rem;
+}
+
+.pagina-carrito .resumen-aclaracion {
+    color: var(--volcan-gris);
+    font-size: .8rem;
+    margin-top: 1rem;
+}
+
+.pagina-carrito .mensaje-cupon {
+    font-size: .82rem;
+    margin-top: .6rem;
+    color: var(--volcan-azul);
+}
+
+.pagina-carrito .estado-carrito-vacio {
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+    border-radius: 0.7rem;
+    background-color: var(--volcan-blanco);
+    text-align: center;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-carrito .item-carrito {
+        grid-template-columns: 7rem minmax(0, 1fr) minmax(12rem, auto) 2rem;
+        grid-template-rows: 1fr;
+    }
+    .pagina-carrito .item-imagen {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .pagina-carrito .item-detalles-texto {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .pagina-carrito .item-compra {
+        grid-column: 3;
+        grid-row: 1;
+    }
+    .pagina-carrito .btn-eliminar-item {
+        grid-column: 4;
+        grid-row: 1;
+    }
+}
+
+/* Precio comercial y total del carrito */
+.pagina-carrito .precio-comercial-carrito {
+    color: var(--volcan-gris);
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.pagina-carrito .precio-comercial-carrito strong,
+.pagina-carrito .resumen-total strong {
+    font-weight: 700;
+}
+
+/* Descuentos y eliminación de productos */
+.pagina-carrito .btn-eliminar-item {
+    color: var(--volcan-rojo);
+}
+
+.pagina-carrito .acciones-carrito button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    color: var(--volcan-rojo);
+    border-color: var(--volcan-rojo);
+}
+
+.pagina-carrito .descuento-en-carrito {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    color: var(--volcan-azul);
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.pagina-carrito .descuento-en-carrito del {
+    color: var(--volcan-gris);
+    font-weight: 400;
+}
+
+.pagina-carrito .cupon-fila #codigo-cupon[aria-invalid="true"] {
+    padding-right: 2.65rem;
+    border-color: var(--volcan-rojo);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 1.1rem;
+}
+
+/* Mensajes de validación del cupón */
+.pagina-carrito .mensaje-cupon.activo {
+    margin: 0.65rem 0 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.pagina-carrito .mensaje-cupon.error {
+    color: var(--volcan-rojo);
+}
+
+.pagina-carrito .mensaje-cupon.exito {
+    color: #16723c;
+}
+
+/* Botones principales del carrito */
+.pagina-carrito .acciones-carrito {
+    justify-content: center;
+    margin: 1.35rem 0 0;
+}
+
+.pagina-carrito .carrito-seguir-comprando {
+    display: block;
+    width: fit-content;
+    margin: 1rem auto 0;
+    color: var(--volcan-azul);
+    font-weight: 700;
+    text-decoration: none;
+    text-underline-offset: 0.2rem;
+}
+
+.pagina-carrito .carrito-seguir-comprando:hover,
+.pagina-carrito .carrito-seguir-comprando:focus-visible {
+    color: var(--volcan-naranja);
+    text-decoration: underline;
+}
+
+/* El botón de vaciado conserva el fondo sólido incluso sin pasar el cursor */
+.pagina-carrito .acciones-carrito .boton-vaciar-carrito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 0.125rem solid #e53245;
+    border-radius: 2rem;
+    background-color: #e53245;
+    color: var(--volcan-blanco);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pagina-carrito .acciones-carrito .boton-vaciar-carrito:hover,
+.pagina-carrito .acciones-carrito .boton-vaciar-carrito:focus-visible {
+    background-color: #bd1d2f;
+    border-color: #bd1d2f;
+    color: var(--volcan-blanco);
+}
+
+.pagina-carrito .btn-eliminar-item:hover,
+.pagina-carrito .btn-eliminar-item:focus-visible {
+    background-color: var(--volcan-rojo);
+    color: var(--volcan-blanco);
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-carrito .btn-eliminar-item {
+        border-left: 0.0625rem solid var(--volcan-borde-medio);
+        border-radius: 0;
+        padding-left: 0.75rem;
+        min-height: 2.5rem;
+    }
+}
+
+/* Icono para eliminar productos */
+.pagina-carrito .item-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    padding-left: 0.65rem;
+    border-left: 0.0625rem solid var(--volcan-borde-medio);
+    min-height: 2.5rem;
+}
+
+.pagina-carrito .btn-eliminar-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    color: var(--volcan-rojo);
+    background-color: transparent;
+    border: 0;
+    border-radius: 0.3rem;
+}
+
+.pagina-carrito .btn-eliminar-item:hover,
+.pagina-carrito .btn-eliminar-item:focus-visible {
+    background-color: #fff5f5;
+    color: #a71d2a;
+}
+
+.pagina-carrito .cupon-fila {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+}
+
+.pagina-carrito .cupon-fila .boton {
+    align-self: stretch;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-carrito .cupon-fila {
+        flex-direction: row;
+        gap: 0.5rem;
+    }
+
+    .pagina-carrito .cupon-fila .boton {
+        align-self: flex-start;
+    }
+
+    .pagina-carrito .item-acciones {
+        grid-column: 4;
+        grid-row: 1;
+    }
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-carrito .item-carrito {
+        display: grid;
+        grid-template-columns: 6rem minmax(0, 1fr) minmax(12rem, auto) 3.5rem;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .pagina-carrito .item-compra {
+        grid-column: 3;
+        grid-row: 1;
+        flex-wrap: wrap;
+    }
+
+    .pagina-carrito .item-acciones {
+        grid-column: 4;
+        grid-row: 1;
+    }
+}
+
+/* Separaciones equilibradas entre el título, el contenido y el pie */
+.pagina-carrito .titulo-carrito {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.pagina-carrito .estado-carrito-vacio > :last-child {
+    margin-bottom: 0;
+}
+
+/* Carrito vacío: aprovechar el alto disponible sin crear espacio blanco bajo el footer. */
+#root .layout-publico:has(> .contenido-principal > .pagina-carrito .estado-carrito-vacio) {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+#root .contenido-principal:has(> .pagina-carrito .estado-carrito-vacio) {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+}
+
+.pagina-carrito:has(.estado-carrito-vacio) {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.pagina-carrito:has(.estado-carrito-vacio) > .contenedor {
+    width: 100%;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-carrito:has(.estado-carrito-vacio) { padding: 2.5rem 0; }
+}
+
+/* Mensaje debajo del campo de cupón, antes de Aplicar. */
+.pagina-carrito .cupon-campo {
+    gap: .45rem;
+}
+
+.pagina-carrito .cupon-campo .mensaje-cupon.activo {
+    margin: 0;
+}
+
+/* Centrar la cantidad y la disponibilidad en la misma columna */
+.pagina-carrito .item-controles-stock {
+    align-items: center;
+    text-align: center;
+}
+.pagina-carrito .texto-stock {
+    text-align: center;
+    max-width: 100%;
+}
+
+/* Precio, cantidad y stock alineados en las tarjetas grandes */
+@media (min-width: 992px) {
+    .pagina-carrito .item-carrito { grid-template-columns: 6rem minmax(0, 1fr) minmax(15rem, auto) 3.5rem; }
+    .pagina-carrito .item-compra { flex-wrap: nowrap; justify-content: flex-end; align-items: center; gap: 1rem; }
+    .pagina-carrito .item-precios { flex: 0 0 auto; }
+    .pagina-carrito .item-controles-stock { align-items: center; flex: 0 0 auto; }
+    .pagina-carrito .texto-stock { white-space: nowrap; }
+}
+
+
+/* Cantidad y disponibilidad forman una columna estable junto al precio. */
+@media (min-width: 992px) {
+    .pagina-carrito .item-carrito {
+        grid-template-columns: 5.5rem minmax(0, 1fr) minmax(16rem, auto) 2.8rem;
+        gap: .75rem;
+    }
+    .pagina-carrito .item-compra {
+        display: grid;
+        grid-template-columns: minmax(7.5rem, 1fr) 9rem;
+        column-gap: .9rem;
+        justify-content: end;
+        align-items: center;
+        width: 100%;
+    }
+    .pagina-carrito .item-precios {
+        min-width: 0;
+        justify-self: end;
+        text-align: left;
+    }
+    .pagina-carrito .item-controles-stock {
+        min-width: 0;
+        width: 9rem;
+        justify-self: center;
+        align-items: center;
+        text-align: center;
+    }
+    .pagina-carrito .control-cantidad-carrito { margin-inline: auto; }
+    .pagina-carrito .item-acciones { justify-self: center; }
+}

@@ -1,0 +1,513 @@
+/* Portada del catálogo */
+.pagina-productos .hero-catalogo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 20rem;
+    padding: 2.5rem 1.25rem;
+    background: var(--volcan-degradado-hero);
+    text-align: center;
+}
+
+.pagina-productos .hero-catalogo-contenido {
+    width: 100%;
+    max-width: 100rem;
+}
+
+.pagina-productos .hero-catalogo-contenido h1 {
+    margin-bottom: 0.8rem;
+    color: var(--volcan-blanco);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-shadow: var(--volcan-sombra-hero);
+}
+
+.pagina-productos .bajada-hero {
+    max-width: 37.5rem;
+    margin: 0 auto;
+    color: var(--volcan-blanco);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-shadow: var(--volcan-sombra-hero);
+}
+
+/* Contenido principal */
+.pagina-productos .seccion-catalogo-fondo {
+    min-height: 60vh;
+    padding: 3rem 0;
+    background-color: var(--volcan-claro);
+}
+
+.pagina-productos .contenedor-catalogo-principal {
+    position: relative;
+    width: 100%;
+    max-width: 100rem;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+.pagina-productos .layout-catalogo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    align-items: start;
+}
+
+/* Menú de filtrado lateral y panel inferior móvil */
+.pagina-productos .columna-filtros {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    z-index: 4000;
+    width: 100%;
+    max-height: 85vh;
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    padding: 2rem 1.5rem;
+    border: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    background-color: var(--volcan-blanco);
+    box-shadow: 0 0 1.25rem rgba(0, 0, 0, 0.15);
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.pagina-productos .columna-filtros.abierto {
+    transform: translateY(0);
+}
+
+.pagina-productos .overlay-filtros {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 3999;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    visibility: hidden;
+    cursor: pointer;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.pagina-productos .overlay-filtros.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pagina-productos .cabecera-filtros-movil {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.pagina-productos .titulo-filtros-movil {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--volcan-oscuro);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.pagina-productos .boton-cerrar-filtros {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--volcan-gris-claro);
+    cursor: pointer;
+}
+
+.pagina-productos .boton-cerrar-filtros:hover {
+    color: var(--volcan-oscuro);
+}
+
+.pagina-productos .bloque-filtro {
+    display: flex;
+    flex-direction: column;
+}
+
+.pagina-productos .titulo-filtro {
+    margin-bottom: 1.5rem;
+    color: var(--volcan-oscuro);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.pagina-productos .lista-categorias {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-productos .lista-categorias li {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pagina-productos .item-categoria {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--volcan-gris);
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+    font-weight: 400;
+    transition: color 0.35s ease;
+}
+
+.pagina-productos .item-categoria:hover,
+.pagina-productos .item-categoria:focus-visible,
+.pagina-productos .item-categoria.activo {
+    color: var(--volcan-naranja);
+}
+
+.pagina-productos .item-categoria.activo {
+    font-weight: 700;
+}
+
+.pagina-productos .acciones-filtros-movil {
+    display: flex;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 0.0625rem solid var(--volcan-borde-claro);
+}
+
+.pagina-productos .boton-mostrar {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 0.4rem;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Área de resultados y herramientas de productos */
+.pagina-productos .columna-productos {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
+
+.pagina-productos .herramientas-catalogo {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    scroll-margin-top: 8.5rem;
+}
+
+.pagina-productos .herramientas-acciones {
+    display: flex;
+    align-items: stretch;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.pagina-productos .boton-pildora-filtros {
+    display: inline-flex;
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+    border: 0.0625rem solid var(--volcan-borde-oscuro);
+    border-radius: 0.3125rem;
+    background-color: var(--volcan-blanco);
+    color: var(--volcan-oscuro);
+    cursor: pointer;
+}
+
+.pagina-productos .boton-pildora-filtros:hover {
+    border-color: var(--volcan-azul);
+    color: var(--volcan-azul);
+}
+
+.pagina-productos .grupo-busqueda {
+    display: grid;
+    flex: 1 1 auto;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.6rem;
+    row-gap: 0.7rem;
+    width: 100%;
+    min-width: 0;
+}
+
+.pagina-productos .input-busqueda {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    border: 0.0625rem solid var(--volcan-borde-medio);
+    border-radius: 0.3125rem;
+    background-color: var(--volcan-blanco);
+    color: var(--volcan-texto);
+    font-family: inherit;
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.pagina-productos .input-busqueda:focus {
+    border-color: var(--volcan-naranja);
+}
+
+.pagina-productos .boton-buscador-accion {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 0.3125rem;
+    font-size: 0.95rem;
+}
+
+.pagina-productos .boton-imprimir {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border: 0;
+    border-radius: 0.3125rem;
+    background-color: var(--volcan-azul);
+    color: var(--volcan-blanco);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.pagina-productos .boton-imprimir:hover {
+    background-color: var(--volcan-azul-oscuro);
+    color: var(--volcan-blanco);
+}
+
+.pagina-productos .barra-resultados {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.pagina-productos .texto-resultados {
+    flex: 1 1 100%;
+    margin: 0;
+    color: var(--volcan-gris);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.pagina-productos .restablecer-filtros {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--volcan-naranja);
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.pagina-productos .restablecer-filtros:hover,
+.pagina-productos .restablecer-filtros:focus-visible {
+    color: var(--volcan-azul);
+}
+
+.pagina-productos .mensaje-vacio-catalogo {
+    width: 100%;
+    padding: 3rem 1.5rem;
+    border: 0.0625rem dashed var(--volcan-borde-medio);
+    border-radius: 0.5rem;
+    background-color: var(--volcan-blanco);
+    color: var(--volcan-gris);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Textos y distribución del catálogo */
+.pagina-productos .grilla-productos-catalogo > * {
+    min-width: 0;
+}
+
+.pagina-productos .producto-nombre,
+.pagina-productos .producto-detalle {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pagina-productos .hero-catalogo {
+        min-height: 28rem;
+        padding: 3rem 1.25rem;
+    }
+    .pagina-productos .hero-catalogo-contenido h1 {
+        font-size: 2.8rem;
+    }
+    .pagina-productos .bajada-hero {
+        font-size: 1.15rem;
+    }
+    .pagina-productos .herramientas-catalogo {
+        flex-direction: row;
+        align-items: stretch;
+    }
+    .pagina-productos .herramientas-acciones {
+        flex: 1 1 auto;
+    }
+    .pagina-productos .barra-resultados {
+        flex-wrap: nowrap;
+    }
+    .pagina-productos .texto-resultados {
+        flex: 0 1 auto;
+        text-align: left;
+    }
+    .pagina-productos .restablecer-filtros {
+        margin-left: auto;
+        white-space: nowrap;
+    }
+    .pagina-productos .columna-filtros {
+        padding: 2rem 2.5rem;
+    }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .pagina-productos .hero-catalogo-contenido h1 {
+        font-size: 3.5rem;
+    }
+    .pagina-productos .seccion-catalogo-fondo {
+        padding: 4rem 0;
+    }
+    .pagina-productos .contenedor-catalogo-principal {
+        padding: 0 2rem;
+    }
+    .pagina-productos .layout-catalogo {
+        grid-template-columns: 17.5rem minmax(0, 1fr);
+        gap: 2rem;
+    }
+    .pagina-productos .columna-filtros {
+        position: static;
+        z-index: auto;
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+        padding: 1.5rem;
+        border: 0.0625rem solid var(--volcan-borde-medio);
+        border-radius: 0.5rem;
+        box-shadow: none;
+        transform: none;
+        transition: none;
+    }
+    .pagina-productos .overlay-filtros,
+    .pagina-productos .cabecera-filtros-movil,
+    .pagina-productos .acciones-filtros-movil,
+    .pagina-productos .boton-pildora-filtros {
+        display: none;
+    }
+    .pagina-productos .item-categoria {
+        font-size: 0.98rem;
+        white-space: normal;
+    }
+    .pagina-productos .herramientas-catalogo {
+        gap: 1.25rem;
+        scroll-margin-top: 12.3rem;
+    }
+    .pagina-productos .herramientas-acciones {
+        gap: 0;
+    }
+    .pagina-productos .boton-imprimir {
+        display: inline-flex;
+        flex: 0 0 auto;
+    }
+    .pagina-productos .grupo-busqueda {
+        display: flex;
+        gap: 0;
+    }
+    .pagina-productos .texto-resultados {
+        flex: 0 1 auto;
+    }
+    .pagina-productos .input-busqueda {
+        flex: 1 1 auto;
+        border-radius: 0.3125rem 0 0 0.3125rem;
+        font-size: 1rem;
+    }
+    .pagina-productos .boton-buscador-accion {
+        flex: 0 0 auto;
+        width: auto;
+        border-radius: 0 0.3125rem 0.3125rem 0;
+    }
+}
+
+/* Nombres de categorías */
+.pagina-productos .lista-categorias .item-categoria {
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .pagina-productos .columna-filtros {
+        padding: 1.6rem;
+    }
+    .pagina-productos .layout-catalogo {
+        grid-template-columns: 17.5rem minmax(0, 1fr);
+    }
+}
+
+/* Etiquetas de productos */
+.pagina-productos .tarjeta-producto .producto-categoria {
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* Colores de los enlaces */
+.pagina-productos .restablecer-filtros {
+    color: var(--volcan-naranja);
+}
+
+.pagina-productos .restablecer-filtros:hover,
+.pagina-productos .restablecer-filtros:focus-visible {
+    color: var(--volcan-azul);
+    text-decoration: underline;
+}
+
+/* Aviso de una categoría retirada, dentro del listado de resultados. */
+.catalogo-aviso-categoria {
+    margin: 0 0 1rem;
+    padding: .7rem 1rem;
+    background: #fff7eb;
+    border-radius: .4rem;
+    color: #78410e;
+    font-size: .9rem;
+    line-height: 1.5;
+}

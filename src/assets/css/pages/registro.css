@@ -1,0 +1,189 @@
+/* Formulario de registro */
+.pantalla-autenticacion .tarjeta-registro {
+    width: 100%;
+    max-width: 52rem;
+    padding: 2rem 1.25rem;
+    border-radius: 0.8rem;
+    background-color: var(--volcan-blanco);
+    box-shadow: 0 0.8rem 2.5rem rgba(0, 0, 0, 0.08);
+}
+
+/* Datos del formulario */
+.pantalla-autenticacion .seccion-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.pantalla-autenticacion .espaciado-seccion {
+    margin-top: 0.3rem;
+}
+
+.pantalla-autenticacion .titulo-legend {
+    width: 100%;
+    margin-bottom: 0;
+    padding-bottom: 0.6rem;
+    color: var(--volcan-azul);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.pantalla-autenticacion .linea-separadora {
+    width: 100%;
+    height: 0.0625rem;
+    margin-bottom: 1.25rem;
+    background-color: #f0f0f0;
+}
+
+.pantalla-autenticacion .texto-obligatorio {
+    margin-bottom: 0.5rem;
+    color: var(--volcan-gris);
+    font-size: 0.95rem;
+    text-align: justify;
+}
+
+.pantalla-autenticacion .texto-intro-registro {
+    margin-bottom: 1rem;
+    color: var(--volcan-gris);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.pantalla-autenticacion .grilla-formulario {
+    row-gap: 0;
+}
+
+.pantalla-autenticacion .grilla-formulario > div {
+    min-width: 0;
+}
+
+/* Los avisos aparecen junto al campo y no crean separaciones duplicadas. */
+.pantalla-autenticacion .tarjeta-registro .mensaje-estado-formulario.activo {
+    margin-bottom: 0;
+}
+
+/* Términos y privacidad */
+.pantalla-autenticacion .caja-informacion {
+    width: 100%;
+    margin-top: 0.25rem;
+    padding: 1rem 1.25rem;
+    overflow: hidden;
+    border: 0.0625rem solid #c2dbf4;
+    border-radius: 0.5rem;
+    background-color: #f4f8fc;
+}
+
+.pantalla-autenticacion .titulo-info {
+    margin-bottom: 0.4rem;
+    color: var(--volcan-azul);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.pantalla-autenticacion .texto-info {
+    margin: 0;
+    color: var(--volcan-texto);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.pantalla-autenticacion .grupo-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.pantalla-autenticacion .grupo-checkbox input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0.15rem 0 0;
+    cursor: pointer;
+}
+
+.pantalla-autenticacion .grupo-checkbox label {
+    color: #555555;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    text-align: justify;
+}
+
+.pantalla-autenticacion .grupo-checkbox a {
+    color: var(--volcan-azul);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pantalla-autenticacion .grupo-checkbox a:hover {
+    color: var(--volcan-naranja);
+}
+
+/* Casilla y error forman una unidad y no heredan el espacio entre secciones. */
+.pantalla-autenticacion .grupo-terminos-registro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.pantalla-autenticacion .grupo-terminos-registro .grupo-checkbox {
+    margin-top: 0;
+}
+
+.pantalla-autenticacion .grupo-terminos-registro .mensaje-error-input {
+    margin: 0;
+}
+
+/* Botones del formulario */
+.pantalla-autenticacion .acciones-registro {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 1rem;
+    margin-top: 0.25rem;
+}
+
+.pantalla-autenticacion .enlace-volver-login {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    color: var(--volcan-oscuro);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.pantalla-autenticacion .enlace-volver-login:hover {
+    color: var(--volcan-naranja);
+}
+
+.pantalla-autenticacion .acciones-registro .boton {
+    width: 100%;
+}
+
+/* Adaptabilidad para dispositivos medianos (Tabletas) */
+@media (min-width: 768px) {
+    .pantalla-autenticacion .tarjeta-registro {
+        padding: 3rem;
+    }
+    .pantalla-autenticacion .acciones-registro {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .pantalla-autenticacion .acciones-registro .boton {
+        width: 15rem;
+    }
+}
+
+/* Adaptabilidad para pantallas grandes (Escritorio) */
+@media (min-width: 992px) {
+    .pantalla-autenticacion .tarjeta-registro {
+        padding: 3.5rem 4rem;
+    }
+}

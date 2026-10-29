@@ -21,6 +21,7 @@
 - 🧪 [Validación Funcional con Live Server](#pruebas)
 - 🛡️ [Alcance Técnico y Consideraciones](#alcance)
 - 🌿 [Flujo de Trabajo y Versionado](#versionado)
+- ⚛️ [Versión 2.0.0 — React, persistencia y pruebas](#version-200)
 
 ---
 
@@ -471,5 +472,170 @@ Los mensajes de commit utilizan la estructura `tipo(alcance): descripción`, par
 
 ---
 
-**Gas El Volcán · Grupo 3**  
+**Gas El Volcán · Grupo 3**
 **Tecnologías:** HTML5 · CSS3 · JavaScript nativo · LocalStorage · Git/GitHub
+---
+
+<a id="version-200"></a>
+# ⚛️ Gas El Volcán — Versión 2.0.0
+
+![](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black) ![](https://img.shields.io/badge/Vite-8-646CFF?style=flat&logo=vite&logoColor=white) ![](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=flat&logo=bootstrap&logoColor=white) ![](https://img.shields.io/badge/Vitest-5-6E9F18?style=flat&logo=vitest&logoColor=white)
+
+La versión 2.0.0 migra la tienda y el Backoffice desde documentos HTML independientes hacia una aplicación React de página única. Mantiene la identidad de Gas El Volcán y amplía la navegación, la administración, el flujo de pedidos y las pruebas automatizadas. La sección anterior documenta la versión 1.0.0, disponible mediante su etiqueta.
+
+## 📑 Contenidos de la versión 2.0.0
+
+- [Tecnologías y requisitos](#tecnologias-200)
+- [Arquitectura frontend](#arquitectura-200)
+- [Navegación y funcionalidades](#navegacion-200)
+- [Estado, validaciones y persistencia](#persistencia-200)
+- [Instalación y ejecución](#ejecucion-200)
+- [Pruebas y cobertura](#pruebas-200)
+- [Alcance técnico y versionado](#alcance-200)
+
+<a id="tecnologias-200"></a>
+## 🛠️ Tecnologías y requisitos
+
+| Tecnología | Función |
+| :--- | :--- |
+| React 19 | Componentes, propiedades y estado |
+| Vite 8 | Servidor de desarrollo y compilación |
+| React Router 7 | Navegación y rutas protegidas de interfaz |
+| Bootstrap 5.3 y React Bootstrap | Estructuras y componentes adaptables |
+| CSS y Montserrat | Identidad visual y estilos particulares |
+| Leaflet y React Leaflet | Mapas de sucursales y seguimiento |
+| Lucide React | Iconografía |
+| Vitest 5, jsdom y Testing Library | Pruebas de lógica e interfaz |
+| Coverage V8 | Medición de cobertura |
+| Oxlint | Análisis estático |
+
+Utilizar Node.js 24.15.0 o superior dentro de la rama 24 LTS, o una versión compatible con los requisitos de `package-lock.json` (por ejemplo Node.js 22.22.2 o posterior dentro de la rama 22). Se recomienda instalar con `npm ci` para conservar las versiones fijadas.
+
+<a id="arquitectura-200"></a>
+## 🏗️ Arquitectura y organización de archivos
+
+![Arquitectura frontend](docs/diagramas/arquitectura-react.png)
+
+```text
+gas-el-volcan/
+├── public/                   # Imágenes disponibles por URL pública
+├── src/
+│   ├── assets/               # CSS, fuentes y recursos importados
+│   ├── components/
+│   │   ├── atoms/
+│   │   ├── molecules/
+│   │   ├── organisms/
+│   │   ├── pages/
+│   │   └── templates/
+│   ├── containers/           # Coordinación de vistas y operaciones
+│   ├── context/              # Estado compartido
+│   ├── data/                 # Datos iniciales locales
+│   ├── hooks/                # Comportamiento reutilizable
+│   ├── services/             # Persistencia y operaciones locales
+│   ├── utils/                # Validaciones y cálculos
+│   ├── App.jsx
+│   ├── Routes.jsx
+│   ├── main.jsx
+│   └── setupTests.js
+├── docs/                     # Diagramas y documentación técnica
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
+
+`main.jsx` monta React y carga Bootstrap y los estilos generales. `App.jsx` reúne ProductosProvider, CarritoProvider, AuthProvider y OrdenesProvider con BrowserRouter. `Routes.jsx` define los destinos y el control de acceso. Las páginas y contenedores coordinan las vistas, mientras que los componentes reciben propiedades y notifican acciones. Atomic Design organiza botones, campos, formularios y estructuras compartidas sin imponer una única jerarquía de estado.
+
+<a id="navegacion-200"></a>
+## 🧭 Navegación y funcionalidades
+
+![Flujo de navegación](docs/diagramas/flujo-navegacion.png)
+
+| Área | Rutas y operaciones principales |
+| :--- | :--- |
+| Tienda | `/`, `/productos`, `/producto/:id`, `/ofertas`, `/carrito` |
+| Compra | `/checkout`, `/pedido-confirmado/:numero`, `/pago-fallido` |
+| Contenidos | `/nosotros`, `/sucursales`, `/blogs`, `/blogs/:id`, `/contacto`, `/legales` |
+| Cuenta | `/login`, `/registro`, `/mi-cuenta/:seccion`, `/rastreo` |
+| Inventario | `/admin/productos`, `/admin/productos/nuevo`, `/admin/productos/editar/:id`, `/admin/productos/criticos`, `/admin/categorias` |
+| Usuarios | `/admin/usuarios`, `/admin/usuarios/nuevo`, `/admin/usuarios/editar/:id`, `/admin/usuarios/historial/:id` |
+| Gestión | `/admin`, `/admin/pedidos`, `/admin/pedidos/:numero/boleta`, `/admin/blogs`, `/admin/contactos`, `/admin/reportes`, `/admin/perfil` |
+
+La tienda permite filtrar productos, administrar cantidades, aplicar cupones y preparar pedidos. La compra incorpora validación de datos y resultados simulados. El Backoffice incluye operaciones CRUD, inventario crítico, categorías, usuarios, pedidos, contenidos y contactos. Las rutas de cliente y administrador verifican el estado de sesión y el rol en el navegador. La vista de página no encontrada atiende rutas desconocidas.
+
+<a id="persistencia-200"></a>
+## 🧠 Gestión de estado, validaciones y persistencia
+
+![Persistencia local](docs/diagramas/persistencia-local.png)
+
+`useState`, `useCallback`, `useMemo` y los contextos permiten actualizar los datos compartidos sin recargar toda la página. `ProductosContext` comprueba el stock y los precios antes de persistir el inventario, valida códigos duplicados y permite guardar o eliminar productos. Los servicios de almacenamiento leen los datos iniciales de JavaScript cuando no existe información local.
+
+| Datos | Almacenamiento |
+| :--- | :--- |
+| Inventario | `productosVolcan` |
+| Usuarios | `usuariosVolcan` |
+| Carrito | `carritoVolcan` |
+| Pedidos | `ordenesVolcan` |
+| Categorías | `categoriasVolcan` |
+| Contactos | `contactosVolcan` |
+| Blogs | `contenidoBlogsVolcan` |
+| Sesión de pestaña | `accesoUsuarioVolcan` en `sessionStorage` |
+
+Los módulos de validación comprueban datos personales, autenticación, formularios administrativos, contacto, checkout y pedidos. La persistencia se limita al navegador. Las cuentas y claves incluidas en el código son datos de demostración, no mecanismos de autenticación de producción. No utilizar datos personales reales ni contraseñas reutilizadas en la aplicación.
+
+<a id="ejecucion-200"></a>
+## 🚀 Instalación y ejecución local
+
+Desde la raíz del proyecto en la terminal de Visual Studio Code:
+
+```powershell
+npm ci
+npm run dev
+```
+
+Abrir la URL indicada por Vite. El puerto predeterminado es 5173 si está disponible. Para comprobar una compilación de distribución:
+
+```powershell
+npm run build
+npm run preview
+```
+
+La carpeta `dist/` contiene los archivos compilados. Para servir rutas de React Router desde un servidor estático se requiere que las rutas de la aplicación puedan resolver a `index.html`.
+
+<a id="pruebas-200"></a>
+## 🧪 Pruebas automatizadas y cobertura
+
+![Estrategia de pruebas](docs/diagramas/estrategia-pruebas.png)
+
+El entorno utiliza Vitest, jsdom, React Testing Library, user-event y las aserciones de jest-dom. Los archivos de prueba acompañan los módulos probados. `vite.config.js` configura el entorno DOM y la cobertura V8, y `src/setupTests.js` incorpora las aserciones específicas de interfaz.
+
+```powershell
+npm run lint
+npm run test:run
+npm run test:coverage -- --coverage.reporter=text --coverage.reporter=html --coverage.reportsDirectory=docs/pruebas
+npm run build
+```
+
+La suite de la versión 2.0.0 comprende 126 archivos de prueba y 258 casos. El informe HTML de cobertura se genera con Coverage V8 y se conserva en `docs/pruebas/` junto con sus recursos de navegación. Permite revisar la cobertura de instrucciones, ramas, funciones y líneas por archivo y directorio. Los porcentajes corresponden a la ejecución registrada en el informe, no a una estimación.
+
+**[Consultar informe HTML de cobertura](docs/pruebas/index.html)**
+
+Para visualizar el informe localmente desde PowerShell:
+
+```powershell
+Start-Process ".\docs\pruebas\index.html"
+```
+
+La carpeta de salida predeterminada `coverage/` no se versiona. El informe conservado en `docs/pruebas/` corresponde a esta versión.
+
+Consultar [inventario de pruebas](docs/pruebas.md) y [comprobación funcional](docs/verificacion.md) para reproducir el proceso y revisar el alcance por módulo.
+
+<a id="alcance-200"></a>
+## 🛡️ Alcance técnico y versionado
+
+El sistema de esta versión funciona sin backend ni base de datos remota. La autenticación, los permisos, los pagos y los pedidos son simulaciones locales. No representan un servicio financiero ni un mecanismo de seguridad de servidor. El almacenamiento puede borrarse desde las herramientas del navegador y no se sincroniza entre dispositivos.
+
+El código de la versión 1.0.0 permanece disponible mediante su etiqueta Git. La versión 2.0.0 se publica desde una rama `release/v2.0.0` hacia `main` y se sincroniza con `develop`. Los diagramas incluyen sus fuentes DOT para edición.
+
+**Gas El Volcán · Grupo 3**
+**Tecnologías:** React · Vite · Bootstrap · LocalStorage · Vitest · Git/GitHub
