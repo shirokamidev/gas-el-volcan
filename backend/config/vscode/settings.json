@@ -1,0 +1,9 @@
+{
+    "java.debug.settings.console": "integratedTerminal",
+    "boot-java.live-information.automatic-connection.on": true,
+    "boot-java.live-information.fetch-data.max-retries": 15,
+    "boot-java.live-information.fetch-data.retry-delay-in-seconds": 5,
+    "files.associations": {
+        "*.sql": "sql"
+    }
+}
