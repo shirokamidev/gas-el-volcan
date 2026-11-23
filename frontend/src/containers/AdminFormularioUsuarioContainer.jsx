@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { cargarUsuarios, guardarArreglo } from '../services/almacenamientoDatos'
+import { cargarUsuarios, guardarUsuario } from '../services/almacenamientoDatos'
 import { validarUsuarioAdmin } from '../utils/validacionesAdmin'
 import { normalizarRut } from '../utils/validacionesPedidos'
 import AdminFormularioUsuario from '../components/organisms/AdminFormularioUsuario'
@@ -35,7 +35,7 @@ function AdminFormularioUsuarioContainer({ edicion = false }) {
         setErrorGeneral('')
     }
 
-    function guardar(evento) {
+    async function guardar(evento) {
         evento.preventDefault()
         const resultado = validarUsuarioAdmin(datos, edicion, rutInicial)
         setErrores(resultado)
@@ -68,15 +68,10 @@ function AdminFormularioUsuarioContainer({ edicion = false }) {
             if ('password' in seleccionado) usuario.password = seleccionado.password
         }
 
-        let actualizados = [...usuarios, usuario]
-        if (edicion) {
-            actualizados = usuarios.map(item => {
-                if (item.id === identificador) return usuario
-                return item
-            })
-        }
-        if (!guardarArreglo('usuariosVolcan', actualizados)) {
-            setErrorGeneral('No fue posible guardar el usuario en este navegador.')
+        try {
+            await guardarUsuario(usuario, edicion)
+        } catch (error) {
+            setErrorGeneral(error.message)
             return
         }
         navegar('/admin/usuarios')

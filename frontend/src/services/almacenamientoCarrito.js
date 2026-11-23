@@ -1,24 +1,24 @@
-// Recupera el carrito guardado y mantiene las comprobaciones existentes
-export function cargarCarrito() {
-    try {
-        const carritoGuardado = localStorage.getItem('carritoVolcan')
-        if (carritoGuardado) {
-            const dataParseada = JSON.parse(carritoGuardado)
-            if (Array.isArray(dataParseada)) {
-                return dataParseada.filter(item => item && Number.isSafeInteger(item.cantidad) && item.cantidad > 0 && Number.isFinite(Number(item.precioResidencial)) && Number(item.precioResidencial) > 0)
-            }
-        }
-    } catch (error) {
-        console.warn('No se pudo cargar el carrito desde localStorage:', error)
-    }
-    return []
+import { solicitar } from './api'
+
+let carritoInicial = []
+
+// Recupera el carrito desde la API REST
+export async function iniciarCarrito() {
+    carritoInicial = await solicitar('/carritos')
 }
 
-// Guarda el carrito con la misma clave utilizada en el navegador
-export function guardarCarrito(carrito) {
-    try {
-        localStorage.setItem('carritoVolcan', JSON.stringify(carrito))
-    } catch (error) {
-        console.warn('No se pudo guardar el carrito en localStorage:', error)
-    }
+// Entrega los productos del carrito en memoria
+export function cargarCarrito() {
+    return [...carritoInicial]
+}
+
+// Actualiza las cantidades del carrito en el servidor
+export async function guardarCarrito(carrito) {
+    carritoInicial = await solicitar('/carritos', 'PUT', carrito.map(item => ({ id: item.id, cantidad: item.cantidad })))
+    return carritoInicial
+}
+
+// Limpia el carrito de memoria sin eliminar el identificador persistido
+export function limpiarCarritoServidor() {
+    carritoInicial = []
 }

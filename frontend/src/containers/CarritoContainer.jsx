@@ -4,6 +4,8 @@ import { useAuth } from '../hooks/useAuth'
 import { useCarrito } from '../context/CarritoContext'
 import CarritoContenido from '../components/organisms/CarritoContenido'
 import { obtenerLimiteCritico } from '../services/almacenamientoDatos'
+import { validarCupon } from '../utils/validarCupon'
+import { codigoCupon } from '../services/ventaApi'
 
 // Cálculo del total y acciones del carrito
 function CarritoContainer() {
@@ -52,18 +54,9 @@ function CarritoContainer() {
 
     function aplicarCupon(evento) {
         evento.preventDefault()
-        if (!cupon.trim()) {
-            setDescuento(0)
-            setMensajeCupon('Cupón inválido.')
-            return
-        }
-        if (cupon.trim().toUpperCase() === 'VOLCAN15') {
-            setDescuento(15)
-            setMensajeCupon('Cupón del 15% aplicado.')
-            return
-        }
-        setDescuento(0)
-        setMensajeCupon('Cupón inválido.')
+        const resultado = validarCupon(cupon)
+        setDescuento(resultado.descuento * 100)
+        setMensajeCupon(resultado.mensaje)
     }
 
     function vaciar() {
@@ -75,11 +68,15 @@ function CarritoContainer() {
             setMensajeCupon('Revisa las cantidades y los precios antes de continuar.')
             return
         }
+        let cuponAplicado = ''
+        if (descuento > 0) {
+            cuponAplicado = codigoCupon
+        }
         if (!usuarioActual) {
-            navigate('/login', { state: { mensaje: 'Inicia sesión para confirmar tu pedido.', destino: '/checkout', cuponAplicado: descuento } })
+            navigate('/login', { state: { mensaje: 'Inicia sesión para confirmar tu pedido.', destino: '/checkout', cuponAplicado } })
             return
         }
-        navigate('/checkout', { state: { cuponAplicado: descuento } })
+        navigate('/checkout', { state: { cuponAplicado } })
     }
 
     return (

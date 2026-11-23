@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { cargarContenidoBlogs } from '../services/gestionBlogs'
+import blogsData from '../services/blogsApi'
 import { normalizarTexto } from '../utils/normalizarTexto'
 import BlogListado from '../components/organisms/BlogListado'
 
 // Controla la búsqueda y los filtros sin modificar los datos originales
 function BlogsContainer() {
-    const [blogsData] = useState(() => cargarContenidoBlogs().blogs)
     const [parametros] = useSearchParams()
     const [busqueda, setBusqueda] = useState('')
     const [categoria, setCategoria] = useState(parametros.get('categoria') || 'todos')

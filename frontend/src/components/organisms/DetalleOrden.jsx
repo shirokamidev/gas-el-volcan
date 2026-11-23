@@ -5,12 +5,13 @@ import EtiquetaEstado from '../atoms/EtiquetaEstado'
 import ResumenPedido from '../molecules/ResumenPedido'
 import MapaPedido from './MapaPedido'
 import { formatearPrecio } from '../../utils/formatearPrecio'
-import { etapasDespacho } from '../../data/recorridosData'
+import { etapasDespacho } from '../../services/recorridosApi'
 
 // Presenta la información del pedido sin modificar su estado desde la vista pública
 function DetalleOrden({ orden, mostrarMapa = true, mostrarEnlace = true, onConsultarOtro, mostrarAvisoComprobante = false }) {
-    let productos = []
-    if (Array.isArray(orden.productos)) productos = orden.productos.filter(Boolean)
+    let productosVisibles = []
+    if (Array.isArray(orden.productos)) productosVisibles = orden.productos.filter(Boolean)
+
     return <div className="detalle-orden">
         <div className="detalle-orden-encabezado">
             <div><small>NÚMERO DE PEDIDO</small><h2>{orden.numero}</h2>
@@ -24,7 +25,7 @@ function DetalleOrden({ orden, mostrarMapa = true, mostrarEnlace = true, onConsu
         </div>
         <h3>Productos del pedido</h3>
         <div className="detalle-orden-items">
-            {productos.map(item => <div key={item.id}>
+            {productosVisibles.map(item => <div key={item.id}>
                 <span>{item.cantidad} × {item.nombre}</span>
                 <strong>${formatearPrecio(item.precio * item.cantidad)}</strong>
             </div>)}

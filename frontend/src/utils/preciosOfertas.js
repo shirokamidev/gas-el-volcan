@@ -1,4 +1,4 @@
-import ofertasData from '../data/ofertasData'
+import ofertasData from '../services/ofertasApi'
 
 // Obtiene el descuento activo para un producto del catálogo
 export function buscarOferta(productoId) {

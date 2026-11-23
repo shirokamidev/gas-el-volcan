@@ -484,15 +484,14 @@
    Esta regla local prevalece sobre el margen genérico de formularios. */
 #root form.formulario-contacto > .mensaje-estado-formulario.activo {
     display: block;
-    margin: .75rem 0 1rem;
+    margin: 0 0 1rem;
 }
 #root .formulario-contacto > .contacto-boton-enviar {
     margin: 0;
 }
 
 /* Mantiene el aviso de seguimiento con el mismo formato del formulario. */
-#root .contacto-seguimiento form > .mensaje-estado-formulario.error.activo,
-.contacto-seguimiento > .mensaje-estado-formulario.error.activo {
+#root .contacto-seguimiento form > .mensaje-estado-formulario.error.activo {
     display: block;
     margin: .75rem 0 1rem;
     padding: 0.85rem 1rem;

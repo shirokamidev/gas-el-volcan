@@ -3,9 +3,8 @@ import { useParams, useSearchParams } from 'react-router-dom'
 import CuentaContenido from '../components/organisms/CuentaContenido'
 import { useAuth } from '../hooks/useAuth'
 import { useOrdenes } from '../context/OrdenesContext'
-import { diccionarioComunas, regionesVolcan } from '../data/sucursalesData'
+import { diccionarioComunas, regionesVolcan } from '../services/sucursalesApi'
 import { mensajePreferencia } from '../utils/mensajesPreferencias'
-import { leerArreglo, guardarArreglo } from '../services/almacenamientoDatos'
 
 function CuentaContainer() {
     const { usuarioActual, actualizarPerfil, cambiarPassword, eliminarCuenta } = useAuth()
@@ -13,6 +12,7 @@ function CuentaContainer() {
     const { seccion } = useParams()
     const [parametros] = useSearchParams()
     const [mensaje, setMensaje] = useState('')
+    const [preferenciaGuardada, setPreferenciaGuardada] = useState(false)
     const [erroresDireccion, setErroresDireccion] = useState({})
     const [mostrarAvisoDireccion, setMostrarAvisoDireccion] = useState(false)
     const [editandoDireccion, setEditandoDireccion] = useState(false)
@@ -20,7 +20,7 @@ function CuentaContainer() {
         region: usuarioActual.region || '',
         comuna: usuarioActual.comuna || '',
         calle: usuarioActual.direccion || '',
-        referencia: ''
+        referencia: usuarioActual.referencia || ''
     })
     const [direcciones, setDirecciones] = useState(() => {
         let iniciales = []
@@ -30,19 +30,12 @@ function CuentaContainer() {
                 region: usuarioActual.region,
                 comuna: usuarioActual.comuna,
                 calle: usuarioActual.direccion,
-                referencia: ''
+                referencia: usuarioActual.referencia || ''
             }]
         }
-        return leerArreglo(`direccionesVolcan-${usuarioActual.id}`, iniciales).slice(0, 1)
+        return iniciales
     })
-    const [preferencia, setPreferencia] = useState(() => {
-        if (typeof usuarioActual.novedades === 'boolean') return usuarioActual.novedades
-        return localStorage.getItem(`novedadesVolcan-${usuarioActual.id}`) === 'si'
-    })
-    const [preferenciaGuardada, setPreferenciaGuardada] = useState(false)
-    useEffect(() => {
-        if (typeof usuarioActual.novedades === 'boolean') setPreferencia(usuarioActual.novedades)
-    }, [usuarioActual.novedades])
+    const [preferencia, setPreferencia] = useState(() => usuarioActual.novedades === true)
     const [pedidoAbierto, setPedidoAbierto] = useState(parametros.get('pedido') || '')
     const [comprobanteAbierto, setComprobanteAbierto] = useState('')
     const comunas = diccionarioComunas[direccion.region] || []
@@ -83,7 +76,7 @@ function CuentaContainer() {
         setMensaje('')
     }
 
-    function guardarDireccion(evento) {
+    async function guardarDireccion(evento) {
         evento.preventDefault()
         const errores = {}
         if (!direccion.region) errores.region = 'Debe seleccionar una región.'
@@ -100,14 +93,11 @@ function CuentaContainer() {
 
         // La cuenta solo puede guardar una dirección de despacho activa
         const guardada = { ...direccion, id: 1, calle: direccion.calle.trim() }
-        if (!guardarArreglo(`direccionesVolcan-${usuarioActual.id}`, [guardada])) {
-            setMensaje('No se pudo guardar la dirección.')
-            return
-        }
-        const resultado = actualizarPerfil({
+        const resultado = await actualizarPerfil({
             direccion: guardada.calle,
             region: guardada.region,
-            comuna: guardada.comuna
+            comuna: guardada.comuna,
+            referencia: guardada.referencia
         })
         if (!resultado.exito) {
             setMensaje(resultado.mensaje)
@@ -119,12 +109,12 @@ function CuentaContainer() {
         setMensaje('Dirección actualizada correctamente.')
     }
 
-    function quitarDireccion() {
-        if (!guardarArreglo(`direccionesVolcan-${usuarioActual.id}`, [])) {
-            setMensaje('No se pudo eliminar la dirección.')
+    async function quitarDireccion() {
+        const resultado = await actualizarPerfil({ direccion: '', region: '', comuna: '', referencia: '' })
+        if (!resultado.exito) {
+            setMensaje(resultado.mensaje)
             return
         }
-        actualizarPerfil({ direccion: '', region: '', comuna: '' })
         setDirecciones([])
         setDireccion({ region: '', comuna: '', calle: '', referencia: '' })
         setEditandoDireccion(false)
@@ -135,13 +125,12 @@ function CuentaContainer() {
 
     function cambiarPreferencia(valor) {
         setPreferencia(valor)
-        setPreferenciaGuardada(false)
         setMensaje('')
     }
 
-    function guardarPreferencias(evento) {
+    async function guardarPreferencias(evento) {
         evento.preventDefault()
-        const resultado = actualizarPerfil({ novedades: preferencia })
+        const resultado = await actualizarPerfil({ novedades: preferencia })
         setPreferenciaGuardada(resultado.exito)
         if (resultado.exito) {
             setMensaje(mensajePreferencia(preferencia))

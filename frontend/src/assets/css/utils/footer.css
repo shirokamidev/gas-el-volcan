@@ -195,17 +195,17 @@
         margin-top: 0;
     }
     #root .pie-boletin .buscador-footer > .mensaje-estado-formulario.error.activo {
-        margin-top: .5rem;
+        margin-top: .25rem;
     }
     #root .pie-boletin .buscador-footer > .ayuda-dominios-correo + .mensaje-estado-formulario.error.activo {
-        margin-top: .5rem;
+        margin-top: .25rem;
     }
 
 }
 
 /* Separación uniforme alrededor del aviso de suscripción */
 .pie-boletin .buscador-footer { margin-bottom: 1rem; }
-#root .pie-boletin .buscador-footer > .mensaje-suscripcion.activo { line-height: 1.45; margin: .5rem 0 .5rem; }
+#root .pie-boletin .buscador-footer > .mensaje-suscripcion.activo { line-height: 1.45; margin: .25rem 0 .25rem; }
 .pie-boletin h6 { margin-bottom: .7rem; }
 .pie-boletin .buscador-footer + h6 { margin-top: 1rem; }
 @media (min-width: 992px) {

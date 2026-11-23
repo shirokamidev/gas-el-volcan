@@ -73,7 +73,7 @@ function AdminBlogsContainer() {
             return { tipo: bloque.tipo, textoEditor }
         })
         setIdBlog(blog.id)
-        setDatos({ titulo: blog.titulo, resumen: blog.resumen, idCategoriaBlog: contenido.categoriasBlog.find(categoria => categoria.valor === blog.categoria).idCategoriaBlog, fechaPublicacion: blog.fechaPublicacion.split('/').reverse().join('-'), imagen: blog.imagen || '', bloques })
+        setDatos({ titulo: blog.titulo, resumen: blog.resumen, idCategoriaBlog: blog.categoria, fechaPublicacion: blog.fechaPublicacion.split('/').reverse().join('-'), imagen: blog.imagen || '', bloques })
         setError('')
         setMensaje('')
     }
@@ -82,7 +82,6 @@ function AdminBlogsContainer() {
         evento.preventDefault()
         setError('')
         setMensaje('')
-        if (cargandoImagen || ocupado) return
         if (!datos.titulo.trim() || !datos.resumen.trim() || !datos.idCategoriaBlog || !datos.fechaPublicacion || !datos.bloques.length || datos.bloques.some(bloque => !limpiarTextoBlog(bloque.textoEditor) || bloque.textoEditor.split('\n').some(texto => texto.length > 10000))) {
             setError('Revise los campos marcados antes de continuar. Complete el título, resumen, categoría, fecha y contenido (máximo 10000 caracteres por texto).')
             return

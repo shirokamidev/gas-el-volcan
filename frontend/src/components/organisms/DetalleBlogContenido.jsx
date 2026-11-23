@@ -40,18 +40,18 @@ function DetalleBlogContenido({ noticia, contenido, compartir }) {
             </article>
             <section className="cuerpo-texto">
                 {contenidoVisible.map((bloque, indice) => {
-                    if (bloque.tipo === 'h2') return <h2 key={indice}><strong><TextoConFormato texto={bloque.texto} fragmentos={bloque.fragmentos} /></strong></h2>
+                    if (bloque.tipo === 'h2') return <h2 key={indice}><strong><TextoConFormato texto={bloque.texto} /></strong></h2>
                     if (bloque.tipo === 'lista') {
                         return <ul key={indice}>
                             {bloque.items.map((texto, indiceTexto) => <li key={indiceTexto}>
-                                <TextoConFormato texto={texto.texto} fragmentos={texto.fragmentos} />
+                                <TextoConFormato texto={texto.texto} />
                             </li>)}
                         </ul>
                     }
                     let claseParrafo = ''
                     if (indice === 0) claseParrafo = 'texto-intro'
                     return <p key={indice} className={claseParrafo}>
-                        <TextoConFormato texto={bloque.texto} fragmentos={bloque.fragmentos} />
+                        <TextoConFormato texto={bloque.texto} />
                     </p>
                 })}
             </section>

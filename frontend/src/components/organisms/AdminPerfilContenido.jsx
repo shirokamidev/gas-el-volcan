@@ -10,7 +10,7 @@ function AdminPerfilContenido({
     return (
         <LayoutAdmin
             titulo="Mi perfil"
-            descripcion="Información de la cuenta utilizada para administrar Gas El Volcán."
+            descripcion="Información y seguridad de tu cuenta de Gas El Volcán."
         >
             <div className="panel-nuevo admin-perfil">
                 <nav className="admin-perfil-pestanas" aria-label="Opciones de mi perfil">
@@ -34,7 +34,7 @@ function AdminPerfilContenido({
                         key={usuarioActual && usuarioActual.id || "sin-sesion"}
                         usuario={usuarioActual || { nombre: "", apellidoPaterno: "", correo: "", rut: "" }}
                         alGuardar={actualizarPerfil}
-                        administrativo
+                        administrativo={Boolean(usuarioActual && usuarioActual.rol === 'administrador')}
                     />
                 )}
                 {seccion === 'seguridad' && (

@@ -1,13 +1,9 @@
 import { convertirTextoBlog, validarEnlaceBlog } from '../../utils/formatoBlog'
 
 // Presenta el texto de los blogs con los formatos y enlaces permitidos
-function TextoConFormato({ texto, fragmentos: fragmentosGuardados }) {
-    if (typeof texto !== 'string' && !Array.isArray(fragmentosGuardados)) return texto
-    let fragmentos = convertirTextoBlog(texto || '')
-    if (Array.isArray(fragmentosGuardados) && fragmentosGuardados.length > 0) {
-        fragmentos = fragmentosGuardados.filter(fragmento => fragmento && typeof fragmento.texto === 'string')
-    }
-    if (fragmentos.length === 1 && !fragmentos[0].negrita && !fragmentos[0].cursiva && !fragmentos[0].subrayado && !fragmentos[0].tachado && !fragmentos[0].enlace) return fragmentos[0].texto
+function TextoConFormato({ texto }) {
+    if (typeof texto !== 'string') return texto
+    const fragmentos = convertirTextoBlog(texto)
     return fragmentos.map((fragmento, indice) => {
         let contenido = fragmento.texto
         if (fragmento.negrita) contenido = <strong>{contenido}</strong>

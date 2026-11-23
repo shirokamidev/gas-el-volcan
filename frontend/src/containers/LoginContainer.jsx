@@ -27,7 +27,7 @@ function LoginContainer() {
     }
 
     // Revisa el formulario y solicita el ingreso a la cuenta
-    const handleLogin = (evento) => {
+    const handleLogin = async (evento) => {
         evento.preventDefault()
         const erroresActuales = validarFormularioLogin({ correoLogin, passwordLogin })
         setErrores(erroresActuales)
@@ -37,17 +37,17 @@ function LoginContainer() {
             return
         }
 
-        const resultado = iniciarSesion(correoLogin, passwordLogin)
+        const resultado = await iniciarSesion(correoLogin, passwordLogin)
         if (resultado.exito) {
             let destino = resultado.destino
-            if (resultado.usuario.rol !== 'administrador' && String(destino).startsWith('/admin')) {
+            if (resultado.usuario.rol === 'cliente' && String(destino).startsWith('/admin')) {
                 destino = '/mi-cuenta'
             }
-            if (resultado.usuario.rol !== 'administrador' && location.state && location.state.destino) {
+            if (resultado.usuario.rol === 'cliente' && location.state && location.state.destino) {
                 const solicitado = location.state.destino
                 if (!solicitado.startsWith('/admin')) destino = solicitado
             }
-            if (destino === '/checkout') navigate(destino, { replace: true, state: { cuponAplicado: location.state && location.state.cuponAplicado || 0 } })
+            if (destino === '/checkout') navigate(destino, { replace: true, state: { cuponAplicado: location.state && location.state.cuponAplicado || '' } })
             else navigate(destino, { replace: true })
             return
         }
@@ -69,9 +69,9 @@ function LoginContainer() {
         setMensajeLogin('')
     }
 
-    // Informa sobre la recuperación pendiente de integración con el servidor
+    // Informa al usuario que debe solicitar asistencia para recuperar su acceso
     const recuperarPassword = () => {
-        setMensajeRecuperacion('La recuperación de contraseña estará disponible al integrar el servidor.')
+        setMensajeRecuperacion('Para recuperar tu acceso, comunícate con el administrador o utiliza la sección Contacto.')
     }
 
     return (

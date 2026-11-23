@@ -1,9 +1,11 @@
+import useEstadoServicios from '../../../hooks/useEstadoServicios'
+import ServicioNoDisponible from '../../molecules/ServicioNoDisponible'
 import { useState } from 'react'
 import { Container, Row, Col } from 'react-bootstrap'
 import { Link, useNavigate } from 'react-router-dom'
 import TarjetaProducto from '../../../containers/TarjetaProductoContainer'
 import { useProductos } from '../../../context/ProductosContext'
-import { resolverBusquedaVolcan } from '../../../data/sucursalesData'
+import { resolverBusquedaVolcan } from '../../../services/sucursalesApi'
 import BuscadorSucursales from '../../molecules/BuscadorSucursales'
 
 import '../../../assets/css/pages/home.css'
@@ -11,6 +13,7 @@ import '../../../assets/css/pages/home.css'
 // Contenido de la página de Inicio
 const Home = () => {
     const { productos } = useProductos()
+    const fallos = useEstadoServicios()
     const [busqueda, setBusqueda] = useState('')
     const navegar = useNavigate()
 
@@ -75,11 +78,12 @@ const Home = () => {
                         </div>
 
                         <div className="tarjeta-cuerpo">
-                            <BuscadorSucursales
+                            {fallos.logistica && <p role="alert" className="small text-secondary">El buscador de sucursales no está disponible temporalmente.</p>}
+                            {!fallos.logistica && <BuscadorSucursales
                                 busqueda={busqueda}
                                 onCambiarBusqueda={setBusqueda}
                                 buscarSucursal={buscarSucursal}
-                            />
+                            />}
                             <div className="botones-hero">
                                 <Link to="/productos" className="boton boton-blanco">HACER PEDIDO RÁPIDO</Link>
                                 <Link to="/rastreo" className="boton boton-naranja">RASTREAR PEDIDO</Link>
@@ -95,13 +99,14 @@ const Home = () => {
             <Container fluid className="contenedor seccion-productos">
                 <h2>Nuestros Productos Destacados</h2>
 
-                <Row className="grilla-productos g-4 mb-5">
+                {fallos.catalogo && <ServicioNoDisponible mensaje={fallos.catalogo} />}
+                {!fallos.catalogo && <Row className="grilla-productos g-4 mb-5">
                     {productosDestacados.map((producto) => (
                         <Col xs={12} md={6} lg={3} key={producto.id}>
                             <TarjetaProducto producto={producto} />
                         </Col>
                     ))}
-                </Row>
+                </Row>}
 
                 <Link to="/productos" className="boton boton-borde-oscuro boton-redondeado">VER MÁS PRODUCTOS</Link>
             </Container>

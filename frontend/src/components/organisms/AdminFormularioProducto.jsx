@@ -2,7 +2,7 @@ import { useState } from 'react'
 import CampoImagenAdmin from '../molecules/CampoImagenAdmin'
 import { Link } from 'react-router-dom'
 import CampoAdmin from '../molecules/CampoAdmin'
-import { cargarCategorias } from '../../services/categoriasLocales'
+import { cargarCategorias } from '../../services/gestionCategorias'
 
 // Campos administrativos de producto para alta y edición
 function AdminFormularioProducto({ datos, cambiar, guardar, error, errores, edicion }) {

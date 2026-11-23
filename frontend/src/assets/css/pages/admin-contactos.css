@@ -49,14 +49,3 @@
         grid-row: auto;
     }
 }
-
-/* Separación de los avisos administrativos */
-.admin-contactos > .mensaje-estado-formulario.activo {
-    margin: .75rem 0 1rem;
-    padding: .85rem 1rem;
-}
-
-.admin-contactos > .mensaje-estado-formulario.exito.activo {
-    background-color: #eaf5ee;
-    color: #246239;
-}

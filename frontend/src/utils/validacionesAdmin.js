@@ -1,7 +1,7 @@
 import { validarRutRegistro } from './validacionesAutenticacion'
 import { validarNombrePersona, validarApellidoPersona, validarCorreoPermitido, validarTelefonoPersona } from './validacionesPersonales'
-import { diccionarioComunas, regionesVolcan } from '../data/sucursalesData'
-import { cargarCategorias } from '../services/categoriasLocales'
+import { diccionarioComunas, regionesVolcan } from '../services/sucursalesApi'
+import categoriasData from '../services/categoriasApi'
 
 // Las altas y modificaciones utilizan el mismo conjunto de requisitos
 export function validarProductoAdmin(datos) {
@@ -25,7 +25,7 @@ export function validarProductoAdmin(datos) {
         errores.nombre = 'El nombre del producto debe tener al menos 2 caracteres.'
     }
 
-    const categoriasPermitidas = cargarCategorias().map(item => item.valor)
+    const categoriasPermitidas = categoriasData.map(item => item.valor)
     if (datos.categoria && !categoriasPermitidas.includes(datos.categoria)) {
         errores.categoria = 'Debe seleccionar una categoría válida.'
     }
@@ -48,9 +48,9 @@ export function validarProductoAdmin(datos) {
                 errores[campo.nombre] = `${campo.etiqueta} no puede ser negativo.`
             } else if (!/^\d+$/.test(valor)) {
                 errores[campo.nombre] = `${campo.etiqueta} debe contener solo números enteros, sin letras ni decimales.`
-            } else if (campo.nombre.startsWith('precio') && Number(valor) < 1) {
-                errores[campo.nombre] = `${campo.etiqueta} debe ser mayor que 0.`
-            } else if (!Number.isSafeInteger(Number(valor))) {
+            } else if (Number(valor) === 0 && (campo.nombre === 'precioResidencial' || campo.nombre === 'precioComercial')) {
+                errores[campo.nombre] = `${campo.etiqueta} debe ser mayor que cero.`
+            } else if (!Number.isSafeInteger(Number(valor)) || Number(valor) > 2147483647) {
                 errores[campo.nombre] = `${campo.etiqueta} supera el valor máximo permitido.`
             }
         }
@@ -99,7 +99,7 @@ export function validarUsuarioAdmin(datos, edicion, rutOriginal = '') {
 
     if (!datos.direccion.trim()) {
         errores.direccion = 'La dirección es obligatoria.'
-    } else if (datos.direccion.trim().length > 500) {
+    } else if (datos.direccion.trim().length > 300) {
         errores.direccion = 'La dirección no puede superar los 300 caracteres.'
     }
 

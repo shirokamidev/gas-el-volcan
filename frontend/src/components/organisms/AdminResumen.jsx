@@ -12,7 +12,7 @@ function AdminResumen({ cifras, alertas }) {
                     </article>
                 ))}
             </section>
-            <section className="admin-paneles admin-resumen-paneles">
+            <section className="admin-paneles">
                 <article className="admin-tarjeta">
                     <div className="admin-encabezado-tarjeta">
                         <h2>Productos que necesitan atención</h2>

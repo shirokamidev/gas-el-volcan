@@ -99,7 +99,7 @@ function ContactoContenido({ campos, estadoEnvio, mostrarError, manejarCambio, m
                                         <p className="mensaje-estado-formulario error activo" role="alert"><strong>Revise los campos marcados antes de enviar.</strong></p>
                                     )}
                                     {estadoEnvio === 'exito' && (
-                                        <p className="mensaje-estado-formulario exito activo" role="status">Tu mensaje se registró correctamente en este navegador.</p>
+                                        <p className="mensaje-estado-formulario exito activo" role="status">Tu mensaje fue enviado correctamente.</p>
                                     )}
 
                                     {estadoEnvio === 'errorEnvio' && (
@@ -109,8 +109,8 @@ function ContactoContenido({ campos, estadoEnvio, mostrarError, manejarCambio, m
                                 </Form>
                                 {codigoCreado && (
                                     <div className="contacto-seguimiento mt-4" role="status">
-                                        <h3 className="h5">Código de seguimiento de consulta</h3>
-                                        <p>Guarda este código para revisar la respuesta en este navegador. Conserva el código para esta demostración local.</p>
+                                        <h3 className="h5">Código privado de consulta</h3>
+                                        <p>Guarda este código para revisar la respuesta. No lo compartas con otras personas.</p>
                                         <Form.Control readOnly aria-label="Código privado generado" value={codigoCreado} className="w-100" />
                                     </div>
                                 )}
@@ -130,7 +130,7 @@ function ContactoContenido({ campos, estadoEnvio, mostrarError, manejarCambio, m
                                             )}
                                             <Button type="submit" disabled={consultando} className="boton boton-azul boton-bloque">CONSULTAR RESPUESTA</Button>
                                         </Form>
-                                        {errorConsulta && <p className="mensaje-estado-formulario error activo" role="alert">{errorConsulta}</p>}
+                                        {errorConsulta && <p className="text-danger mt-3" role="alert">{errorConsulta}</p>}
                                         {consulta && (
                                             <div className="mt-3" aria-live="polite">
                                                 <p><strong>Estado:</strong> {consulta.estado}</p>

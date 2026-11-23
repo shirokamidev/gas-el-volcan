@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import LayoutAdmin from '../components/templates/LayoutAdmin'
 import AdminContactosContenido from '../components/organisms/AdminContactosContenido'
-import { listarContactos, detalleContacto, responderContacto } from '../services/contactosLocales'
+import { listarContactos, detalleContacto, responderContacto } from '../services/contactosApi'
 
 // Gestiona la bandeja y el envío de respuestas administrativas.
 function AdminContactosContainer() {
@@ -15,7 +14,7 @@ function AdminContactosContainer() {
     const [cargando, setCargando] = useState(true)
     const [guardando, setGuardando] = useState(false)
 
-    // Recupera los mensajes guardados en la almacenamiento local.
+    // Recupera los mensajes guardados en la base de datos.
     async function cargar() {
         setCargando(true)
         setError('')
@@ -74,7 +73,7 @@ function AdminContactosContainer() {
                 return contacto
             }))
             setRespuesta('')
-            setMensaje('Respuesta registrada correctamente. El remitente podrá consultarla con su código en este navegador.')
+            setMensaje('Respuesta registrada correctamente. El remitente podrá consultarla con su código privado.')
         } catch (error) {
             setError(error.message)
         } finally {
@@ -83,7 +82,6 @@ function AdminContactosContainer() {
     }
 
     return (
-        <LayoutAdmin titulo="Mensajes de contacto" descripcion="Consulta y responde los mensajes enviados desde la tienda.">
         <AdminContactosContenido
             contactos={contactos}
             filtrados={filtrados}
@@ -102,7 +100,6 @@ function AdminContactosContainer() {
             guardando={guardando}
             cargar={cargar}
         />
-        </LayoutAdmin>
     )
 }
 

@@ -3,7 +3,7 @@ import { MapContainer, TileLayer, Polyline, CircleMarker, Marker, Tooltip, useMa
 import L from 'leaflet'
 import { Truck, MapPin } from 'lucide-react'
 import { calcularRecorrido } from '../../utils/calcularRecorrido'
-import { duracionRecorrido, obtenerExtremosRecorrido, solicitarRutaPorCalles } from '../../data/recorridosData'
+import { duracionRecorrido, obtenerExtremosRecorrido, solicitarRutaPorCalles } from '../../services/recorridosApi'
 
 // Recorrido y posición del despacho
 const iconoCamion = L.divIcon({
@@ -42,7 +42,22 @@ function AjustarMapa({ posiciones }) {
 }
 
 function MapaPedido({ orden }) {
-    const extremos = useMemo(() => obtenerExtremosRecorrido(orden.comuna, orden.region), [orden.comuna, orden.region])
+    const extremos = useMemo(() => {
+        try {
+            return obtenerExtremosRecorrido(orden.comuna, orden.region)
+        } catch (error) {
+            return null
+        }
+    }, [orden.comuna, orden.region])
+
+    if (!extremos) {
+        return <p role="alert">No se encuentra disponible la ubicación del despacho.</p>
+    }
+
+    return <MapaRecorrido orden={orden} extremos={extremos} />
+}
+
+function MapaRecorrido({ orden, extremos }) {
     const [ruta, setRuta] = useState([])
     const [mensajeRuta, setMensajeRuta] = useState('Calculando trayecto por calles…')
     const [ahora, setAhora] = useState(Date.now())

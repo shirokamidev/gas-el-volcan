@@ -1,7 +1,7 @@
 import { Card, Button } from 'react-bootstrap'
 import { Link } from 'react-router-dom'
 import ControlCantidad from '../molecules/ControlCantidad'
-import { nombreCategoria } from '../../services/categoriasLocales'
+import { nombreCategoria } from '../../services/gestionCategorias'
 
 import '../../assets/css/utils/tarjeta-producto.css'
 

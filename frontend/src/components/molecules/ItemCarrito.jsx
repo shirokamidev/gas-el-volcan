@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import IconoBasurero from '../atoms/IconoBasurero'
 import { formatearPrecio } from '../../utils/formatearPrecio'
 import { buscarOferta } from '../../utils/preciosOfertas'
-import { nombreCategoria } from '../../services/categoriasLocales'
+import { nombreCategoria } from '../../services/gestionCategorias'
 
 // Cada tarjeta recibe los datos y acciones sin administrar el carrito
 function ItemCarrito({ item, sumar, restar, eliminar }) {

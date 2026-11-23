@@ -418,43 +418,26 @@ textarea:is(.is-invalid, .campo-invalido, .campo-con-error, [aria-invalid="true"
 }
 
 /* Selección de fotografía de perfil y ayuda del archivo */
-.formulario-nuevo .campo-fotografia-perfil {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: .85rem;
-    margin-bottom: 1rem;
+.campo-fotografia-perfil {
+    margin-bottom: 1.25rem;
     min-width: 0;
 }
 
 .perfil-imagen-acciones {
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+    margin: .25rem 0 .75rem;
 }
 
-.perfil-imagen-acciones .perfil-fotografia {
-    display: grid;
-    place-items: center;
-    width: 5rem;
-    height: 5rem;
-    flex: 0 0 5rem;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #eff4f8;
-    color: var(--volcan-azul);
+.perfil-imagen-acciones .cuenta-fotografia-vacia {
+    width: 96px;
+    height: 96px;
+    flex: 0 0 96px;
 }
 
-.perfil-imagen-controles {
-    min-width: 0;
-    width: 100%;
-}
-
-.formulario-nuevo .perfil-imagen-controles .perfil-quitar-fotografia {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin: .65rem 0 0;
+.perfil-imagen-acciones .perfil-quitar-fotografia {
     background: var(--volcan-rojo);
     color: var(--volcan-blanco);
     border: 0;
@@ -463,35 +446,26 @@ textarea:is(.is-invalid, .campo-invalido, .campo-con-error, [aria-invalid="true"
     font-size: .85rem;
 }
 
-.formulario-nuevo .perfil-imagen-controles .perfil-quitar-fotografia:hover {
+.perfil-imagen-acciones .perfil-quitar-fotografia:hover {
     background: #ba2631;
     color: var(--volcan-blanco);
 }
 
-.formulario-nuevo .campo-fotografia-perfil input[type="file"] {
+.campo-fotografia-perfil input[type="file"] {
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    min-height: 2.5rem;
-    padding: .45rem .6rem;
 }
 
 .campo-fotografia-perfil .imagen-ayuda {
     display: block;
-    margin: .5rem 0;
+    margin-top: .5rem;
+    margin-bottom: .5rem;
     color: var(--volcan-gris);
 }
 
-.formulario-perfil > .boton {
-    width: 100%;
-}
-
-@media (min-width: 768px) {
-    .formulario-nuevo .campo-fotografia-perfil {
-        grid-template-columns: 5rem minmax(0, 1fr);
-        gap: 1rem;
-    }
-    .formulario-perfil .formulario-grilla {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (max-width: 767.98px) {
+    .perfil-imagen-acciones .perfil-quitar-fotografia {
+        width: 100%;
     }
 }

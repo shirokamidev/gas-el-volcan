@@ -2,11 +2,11 @@ import '../assets/css/pages/admin-categorias.css'
 import { useState } from 'react'
 import AdminCategoriasContenido from '../components/organisms/AdminCategoriasContenido'
 import { useProductos } from '../context/ProductosContext'
-import { cargarCategorias, guardarCategorias } from '../services/categoriasLocales'
+import { cargarCategorias, guardarCategorias } from '../services/gestionCategorias'
 
 // Categorías del catálogo
 function AdminCategoriasContainer() {
-    const { productos, actualizarProductos } = useProductos()
+    const { productos, recargarProductos } = useProductos()
     const [categorias, setCategorias] = useState(cargarCategorias)
     const [nombre, setNombre] = useState('')
     const [editarId, setEditarId] = useState(null)
@@ -14,7 +14,7 @@ function AdminCategoriasContainer() {
     const [errorNombre, setErrorNombre] = useState('')
     const [errorGeneral, setErrorGeneral] = useState('')
 
-    function guardar(evento) {
+    async function guardar(evento) {
         evento.preventDefault()
         const texto = nombre.trim()
         if (!texto) {
@@ -35,48 +35,22 @@ function AdminCategoriasContainer() {
             setMensaje('')
             return
         }
-        const valor = texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-')
         let nuevas = [...categorias]
         if (editarId !== null) {
-            const anterior = categorias.find(item => item.id === editarId)
-            if (categorias.some(item => item.id !== editarId && item.valor === valor)) {
-                setErrorNombre('Ya existe una categoría con ese identificador.')
-                setErrorGeneral('Revisa los campos marcados antes de guardar.')
-                return
-            }
-            if (anterior && anterior.valor !== valor && productos.some(item => item && item.categoria === anterior.valor)) {
-                if (typeof actualizarProductos !== 'function') {
-                    setMensaje('No se pudo actualizar la categoría de los productos asociados.')
-                    return
-                }
-                const actualizados = productos.map(item => {
-                    if (!item || item.categoria !== anterior.valor) return item
-                    return { ...item, categoria: valor }
-                })
-                if (!actualizarProductos(actualizados)) {
-                    setMensaje('No se pudo actualizar la categoría de los productos asociados.')
-                    return
-                }
-            }
             nuevas = categorias.map(item => {
-                if (item.id === editarId) return { ...item, valor, label: texto }
+                if (item.id === editarId) return { ...item, label: texto }
                 return item
             })
         } else {
-            if (categorias.some(item => item.valor === valor)) {
-                setErrorNombre('El identificador de esa categoría ya existe.')
-                setErrorGeneral('Revisa los campos marcados antes de guardar.')
-                setMensaje('')
-                return
-            }
-            const id = Math.max(0, ...categorias.map(item => item.id)) + 1
-            nuevas.push({ id, valor, label: texto })
+            const idCategoria = Math.max(0, ...categorias.map(item => item.id)) + 1
+            nuevas.push({ id: idCategoria, valor: String(idCategoria), label: texto })
         }
-        if (!guardarCategorias(nuevas)) {
+        if (!await guardarCategorias(nuevas)) {
             setMensaje('No se pudieron guardar las categorías.')
             return
         }
-        setCategorias(nuevas)
+        setCategorias(cargarCategorias())
+        await recargarProductos()
         setEditarId(null)
         setNombre('')
         setErrorNombre('')
@@ -119,18 +93,19 @@ function AdminCategoriasContainer() {
         setErrorGeneral('')
     }
 
-    function eliminar(item) {
+    async function eliminar(item) {
         if (productos.some(producto => producto.categoria === item.valor)) {
             setMensaje('No puedes eliminar una categoría que tiene productos asociados.')
             return
         }
         if (!window.confirm(`¿Eliminar la categoría ${item.label}?`)) return
         const nuevas = categorias.filter(categoria => categoria.id !== item.id)
-        if (!guardarCategorias(nuevas)) {
+        if (!await guardarCategorias(nuevas)) {
             setMensaje('No se pudo eliminar la categoría.')
             return
         }
-        setCategorias(nuevas)
+        setCategorias(cargarCategorias())
+        await recargarProductos()
         setMensaje('Categoría eliminada.')
     }
 

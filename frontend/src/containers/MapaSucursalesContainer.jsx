@@ -1,5 +1,5 @@
 import MapaSucursales from '../components/organisms/MapaSucursales'
-import { centroMapaVolcan, puntosVolcan, zonasVolcan, regionesVolcan } from '../data/sucursalesData'
+import { centroMapaVolcan, puntosVolcan, zonasVolcan, regionesVolcan } from '../services/sucursalesApi'
 
 // Selecciona los puntos disponibles antes de dibujar el mapa
 function MapaSucursalesContainer({ regionSeleccionada, zonaSeleccionada, puntoSeleccionado, versionSeleccion, onSeleccionarPunto }) {

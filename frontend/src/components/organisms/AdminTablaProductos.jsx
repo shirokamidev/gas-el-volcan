@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { formatearPrecio } from '../../utils/formatearPrecio'
 
 // Inventario, límites de stock y acciones de productos
-function AdminTablaProductos({ productos, buscar, setBuscar, eliminar }) {
+function AdminTablaProductos({ productos, buscar, setBuscar, eliminar, soloLectura = false }) {
     return (
         <section className="admin-tarjeta">
             <div className="admin-herramientas">
@@ -16,9 +16,9 @@ function AdminTablaProductos({ productos, buscar, setBuscar, eliminar }) {
                     value={buscar}
                     onChange={evento => setBuscar(evento.target.value)}
                 />
-                <Link to="/admin/productos/nuevo" className="boton boton-naranja">
+                {!soloLectura && <Link to="/admin/productos/nuevo" className="boton boton-naranja">
                     NUEVO PRODUCTO
-                </Link>
+                </Link>}
             </div>
             <div className="admin-tabla-desplazable">
                 <table className="admin-tabla">
@@ -58,22 +58,23 @@ function AdminTablaProductos({ productos, buscar, setBuscar, eliminar }) {
                                     <td>{producto.limiteCritico}</td>
                                     <td>
                                         <div className="admin-acciones">
-                                            <Link
+                                            {soloLectura && <Link to={`/producto/${producto.id}`}>Ver detalle</Link>}
+                                            {!soloLectura && <Link
                                                 className="admin-icono-enlace"
                                                 to={`/admin/productos/editar/${producto.id}`}
                                                 aria-label={`Editar ${producto.nombre}`}
                                             >
                                                 <Pencil size={17} aria-hidden="true" />
                                                 <span className="visually-hidden">Editar</span>
-                                            </Link>
-                                            <button
+                                            </Link>}
+                                            {!soloLectura && <button
                                                 type="button"
                                                 onClick={() => eliminar(producto.id, producto.nombre)}
                                                 aria-label={`Eliminar ${producto.nombre}`}
                                             >
                                                 <IconoBasurero size={18} />
                                                 <span className="visually-hidden">Eliminar</span>
-                                            </button>
+                                            </button>}
                                         </div>
                                     </td>
                                 </tr>

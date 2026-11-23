@@ -1,11 +1,11 @@
 import { useParams } from 'react-router-dom'
-import { cargarContenidoBlogs } from '../services/gestionBlogs'
+import blogsData from '../services/blogsApi'
+import detallesBlogsData from '../services/detallesBlogsApi'
 import DetalleBlogContenido from '../components/organisms/DetalleBlogContenido'
 
 // Selección y navegación entre artículos
 function DetalleBlogContainer() {
     const { id } = useParams()
-    const { blogs: blogsData, detalles: detallesBlogsData } = cargarContenidoBlogs()
     const noticia = blogsData.find(item => item.id === Number(id))
     const contenido = detallesBlogsData[id] || []
     function compartir() {

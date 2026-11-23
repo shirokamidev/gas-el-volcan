@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
-import { diccionarioComunas, regionesVolcan } from '../data/sucursalesData'
+import { diccionarioComunas, regionesVolcan } from '../services/sucursalesApi'
 import { validarFormularioRegistro } from '../utils/validacionesAutenticacion'
 import RegistroContenido from '../components/organisms/RegistroContenido'
 
@@ -62,7 +62,7 @@ const RegistroContainer = () => {
     }
 
     // Verifica el formulario antes de registrar al cliente
-    const handleRegistro = (evento) => {
+    const handleRegistro = async (evento) => {
         evento.preventDefault()
         const erroresActuales = validarFormularioRegistro(datos)
 
@@ -76,7 +76,7 @@ const RegistroContainer = () => {
             return
         }
 
-        const resultado = registrar(datos)
+        const resultado = await registrar(datos)
         if (!resultado.exito) {
             setMensajeRegistro(resultado.mensaje)
             return

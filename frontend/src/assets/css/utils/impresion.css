@@ -16,7 +16,6 @@
         display: none;
     }
 
-    body:has(.pagina-productos) #root,
     body:has(.pagina-productos) .layout-publico,
     body:has(.pagina-productos) .contenido-principal {
         display: block;
@@ -25,7 +24,7 @@
         overflow: visible;
     }
 
-    body:has(.pagina-productos),
+    body,
     .pagina-productos,
     .pagina-productos .seccion-catalogo-fondo {
         width: 100%;
@@ -67,7 +66,6 @@
         --bs-gutter-x: 0;
         --bs-gutter-y: 0;
         break-inside: auto;
-        padding: 0;
         width: 100%;
         margin: 0;
     }
@@ -77,7 +75,7 @@
         display: inline-block;
         vertical-align: top;
         width: 50%;
-        height: 82mm;
+        height: 101mm;
         box-sizing: border-box;
         max-width: none;
         min-width: 0;
@@ -90,7 +88,7 @@
     .pagina-productos .tarjeta-producto {
         display: flex;
         flex-direction: column;
-        height: 78mm;
+        height: 97mm;
         min-height: 0;
         box-sizing: border-box;
         font-size: 10pt;
@@ -102,7 +100,7 @@
     }
 
     .pagina-productos .producto-enlace-img {
-        height: 25mm;
+        height: 22mm;
         flex-shrink: 0;
         margin-bottom: 3mm;
     }
