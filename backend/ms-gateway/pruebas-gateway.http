@@ -1,0 +1,4 @@
+# Comprueba el estado del Gateway
+
+### Estado del Gateway
+GET http://localhost:8080/actuator/health

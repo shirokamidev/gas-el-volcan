@@ -16,7 +16,7 @@ afterEach(() => {
     vi.unstubAllGlobals()
 })
 
-describe('Preferencias de novedades guardadas en el perfil local', () => {
+describe('Preferencias de novedades guardadas mediante la API', () => {
     // Correcta: El usuario debe activar las novedades con el correo de su cuenta
     it('Correcta: Valida el correo y guarda la preferencia del usuario autenticado', async () => {
         vi.stubGlobal('alert', vi.fn())

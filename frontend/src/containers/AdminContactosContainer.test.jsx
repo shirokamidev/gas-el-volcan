@@ -2,9 +2,9 @@ import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import AdminContactosContainer from './AdminContactosContainer'
-import { listarContactos, detalleContacto, responderContacto } from '../services/contactosLocales'
+import { listarContactos, detalleContacto, responderContacto } from '../services/contactosApi'
 
-vi.mock('../services/contactosLocales', () => ({
+vi.mock('../services/contactosApi', () => ({
     listarContactos: vi.fn(),
     detalleContacto: vi.fn(),
     responderContacto: vi.fn()
@@ -25,7 +25,7 @@ const contacto = {
 }
 
 describe('Bandeja de contacto administrativa', () => {
-    // Comprueba que el mensaje se responda utilizando el servicio local.
+    // Comprueba que el mensaje se responda utilizando la API.
     it('Registra una respuesta y actualiza el estado del mensaje', async () => {
         listarContactos.mockResolvedValue([contacto])
         detalleContacto.mockResolvedValue(contacto)

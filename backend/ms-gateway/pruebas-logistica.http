@@ -1,0 +1,14 @@
+# Pruebas REST de logística a través del Gateway
+@base = http://localhost:8080/api/v1
+
+### Consultar regiones, comunas, zonas y sucursales (200)
+GET {{base}}/logistica
+
+### Consultar Chillán por su ID (200)
+GET {{base}}/logistica/comunas/1
+
+### Buscar Chillán por su nombre (200)
+GET {{base}}/logistica/comunas?nombreComuna=Chill%C3%A1n
+
+### Consultar una comuna inexistente (404)
+GET {{base}}/logistica/comunas/999

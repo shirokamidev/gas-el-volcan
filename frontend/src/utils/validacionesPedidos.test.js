@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { normalizarRut, validarRutConsulta, validarNumeroPedido } from './validacionesPedidos'
 import { mostrarRegion, mostrarComuna } from './formatearUbicacion'
-import { patenteAsignada } from './identificacionVehiculo'
 
 describe('Consulta privada de pedidos', () => {
     // Correcta: Un RUT formateado debe normalizarse antes de consultar la orden
@@ -26,18 +25,14 @@ describe('Consulta privada de pedidos', () => {
         expect(validarNumeroPedido('GV-123-1')).toContain('formato')
         expect(validarNumeroPedido('gv-483126-751394')).toBe('')
         // Se comprueba la presentación con tildes y la recuperación de códigos antiguos.
-        expect(mostrarRegion('nuble')).toBe('Región de Ñuble')
+        expect(mostrarRegion('Región de Ñuble')).toBe('Región de Ñuble')
         expect(mostrarRegion('otra-region')).toBe('Otra-Region')
-        expect(mostrarComuna('nuble', 'chillan')).toBe('Chillán')
-        expect(mostrarComuna('desconocida', 'chillan')).toBe('Chillán')
-        expect(mostrarComuna('nuble', 'villa-remota')).toBe('Villa-Remota')
-        expect(mostrarComuna('nuble', ' CHILLÁN ')).toBe('Chillán')
-        expect(mostrarComuna('nuble', '')).toBe('')
+        expect(mostrarComuna('Región de Ñuble', 'Chillán')).toBe('Chillán')
+        expect(mostrarComuna('desconocida', 'Chillán')).toBe('Chillán')
+        expect(mostrarComuna('Región de Ñuble', 'villa-remota')).toBe('Villa-Remota')
+        expect(mostrarComuna('Región de Ñuble', ' CHILLÁN ')).toBe('Chillán')
+        expect(mostrarComuna('Región de Ñuble', '')).toBe('')
         expect(mostrarRegion(' REGIÓN DE ÑUBLE ')).toBe('Región de Ñuble')
         expect(mostrarRegion('')).toBe('')
-        expect(patenteAsignada({ id: 1, vehiculo: 'LKTR-42' })).toBe('LKTR-42')
-        expect(patenteAsignada({ id: 1, vehiculo: 'GV-07' })).toBe('LKTR-42')
-        expect(patenteAsignada({ id: 2 })).toBe('PXDR-61')
-        expect(patenteAsignada({ id: 0 })).toBe('LKTR-42')
     })
 })

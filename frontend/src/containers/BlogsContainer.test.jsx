@@ -4,14 +4,14 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter, useNavigate } from 'react-router-dom'
 import BlogsContainer from './BlogsContainer'
 
-vi.mock('../data/blogsData', () => ({ default: [
-    { id: 1, titulo: 'Seguridad en casa', resumen: 'Revisión de cilindros', categoria: 'negocio', fecha: '2026', imagen: 'uno.jpg', descripcionImagen: 'Uno', fechaPublicacion: '10/10/2026', nombreCategoria: 'Nuestro Negocio' },
-    { id: 2, titulo: 'Jornada vecinal', resumen: 'Participación comunitaria', categoria: 'comunidad', fecha: '2026', imagen: 'dos.jpg', descripcionImagen: 'Dos', fechaPublicacion: '12/10/2026', nombreCategoria: 'Comunidad' }
+vi.mock('../services/blogsApi', () => ({ default: [
+    { id: 1, titulo: 'Seguridad en casa', resumen: 'Revisión de cilindros', categoria: '1', fecha: '2026', imagen: 'uno.jpg', fechaPublicacion: '10/10/2026', nombreCategoria: 'Nuestro Negocio' },
+    { id: 2, titulo: 'Jornada vecinal', resumen: 'Participación comunitaria', categoria: '2', fecha: '2026', imagen: 'dos.jpg', fechaPublicacion: '12/10/2026', nombreCategoria: 'Comunidad' }
 ] }))
 
 function CambiarRuta() {
     const navegar = useNavigate()
-    return <button onClick={() => navegar('/blogs?categoria=comunidad')}>Abrir enlace de comunidad</button>
+    return <button onClick={() => navegar('/blogs?categoria=2')}>Abrir enlace de comunidad</button>
 }
 
 describe('Filtro de blogs y enlaces compartidos', () => {
@@ -21,7 +21,7 @@ describe('Filtro de blogs y enlaces compartidos', () => {
         expect(screen.getByRole('heading', { name: 'Últimos blogs' })).toBeInTheDocument()
         expect(screen.queryByRole('button', { name: 'Restablecer filtros' })).not.toBeInTheDocument()
         expect(screen.getByPlaceholderText('Buscar...')).toBeInTheDocument()
-        await userEvent.selectOptions(screen.getByLabelText('Categoría'), 'negocio')
+        await userEvent.selectOptions(screen.getByLabelText('Categoría'), '1')
         expect(screen.getByText('Seguridad en casa')).toBeInTheDocument()
         expect(screen.queryByText('Jornada vecinal')).not.toBeInTheDocument()
         expect(screen.getByRole('heading', { name: 'Resultados de búsqueda' })).toBeInTheDocument()
@@ -54,8 +54,8 @@ describe('Filtro de blogs y enlaces compartidos', () => {
 
         // Un enlace de categoría vuelve al listado con el filtro correspondiente
         cleanup()
-        render(<MemoryRouter initialEntries={['/blogs?categoria=negocio#filtros-blogs']}><BlogsContainer /></MemoryRouter>)
-        expect(screen.getByLabelText('Categoría')).toHaveValue('negocio')
+        render(<MemoryRouter initialEntries={['/blogs?categoria=1#filtros-blogs']}><BlogsContainer /></MemoryRouter>)
+        expect(screen.getByLabelText('Categoría')).toHaveValue('1')
         expect(screen.getByRole('heading', { name: 'Resultados de búsqueda' })).toBeInTheDocument()
         expect(screen.getByText('Seguridad en casa')).toBeInTheDocument()
         expect(screen.queryByText('Jornada vecinal')).not.toBeInTheDocument()
@@ -64,7 +64,7 @@ describe('Filtro de blogs y enlaces compartidos', () => {
     // Incorrecta: El enlace compartido debe cambiar los filtros aunque la vista permanezca montada
     // Prueba corregida: Sincronizar las categorías del inventario con los filtros y sus identificadores persistidos
     it('Incorrecta: Sincroniza la categoría al navegar a otro enlace de blogs', async () => {
-        render(<MemoryRouter initialEntries={['/blogs?categoria=negocio']}><CambiarRuta /><BlogsContainer /></MemoryRouter>)
+        render(<MemoryRouter initialEntries={['/blogs?categoria=1']}><CambiarRuta /><BlogsContainer /></MemoryRouter>)
         await userEvent.click(screen.getByRole('button', { name: 'Abrir enlace de comunidad' }))
         expect(screen.getByText('Jornada vecinal')).toBeInTheDocument()
         expect(screen.queryByText('Seguridad en casa')).not.toBeInTheDocument()

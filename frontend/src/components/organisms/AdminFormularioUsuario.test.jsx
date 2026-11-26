@@ -18,12 +18,12 @@ const datosBase = {
 const cuentaAntigua = {
     id: 4, rut: '12.345.678-5', nombre: 'Elena', apellidoPaterno: 'Rojas',
     apellidoMaterno: '', correo: 'antigua@gmail.com', telefono: '912345678',
-    region: 'nuble', comuna: 'chillan', direccion: 'Calle Antiguo 123',
+    region: 'Región de Ñuble', comuna: 'Chillán', direccion: 'Calle Antiguo 123',
     rol: 'cliente', password: 'clave123'
 }
 
 describe('AdminFormularioUsuario', () => {
-    beforeEach(() => localStorage.clear())
+
 
     // Correcta: Conserva opcional la contraseña al editar un usuario
     it('Correcta: Conserva opcional la contraseña al editar un usuario', () => {
@@ -44,13 +44,13 @@ describe('AdminFormularioUsuario', () => {
             ...datosBase,
             rut: '123456785', nombre: 'Elena duplicada', apellidoPaterno: 'Rojas',
             correo: 'javier.morales@gmail.com', telefono: '912345678',
-            region: 'nuble', comuna: 'chillan', direccion: 'Calle Nueva 125',
+            region: 'Región de Ñuble', comuna: 'Chillán', direccion: 'Calle Nueva 125',
             password: 'clave123'
         }
         // Precondición: todos los campos nuevos son válidos. Una validación
         // Ajena a los duplicados no debe hacer pasar este test por accidente
         expect(validarUsuarioAdmin(usuarioNuevo, false)).toEqual({})
-        localStorage.setItem('usuariosVolcan', JSON.stringify([cuentaAntigua]))
+        establecerDatos([cuentaAntigua])
         render(<MemoryRouter><AdminFormularioUsuarioContainer /></MemoryRouter>)
         const escribir = (etiqueta, valor) => {
             fireEvent.change(screen.getByRole('textbox', { name: etiqueta }), { target: { value: valor } })
@@ -69,7 +69,7 @@ describe('AdminFormularioUsuario', () => {
         expect(campoPassword).toHaveValue(usuarioNuevo.password)
         fireEvent.click(screen.getByRole('button', { name: 'CREAR USUARIO' }))
 
-        const guardados = JSON.parse(localStorage.getItem('usuariosVolcan'))
+        const guardados = cargarUsuarios()
         const normalizarRut = rut => rut.replace(/[.\-]/g, '').toUpperCase()
         const mismoRut = guardados.filter(usuario => normalizarRut(usuario.rut) === usuarioNuevo.rut)
         // El RUT es una identidad única, sin importar si el registro anterior

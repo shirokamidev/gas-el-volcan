@@ -10,8 +10,8 @@ const registro = {
     passwordRegistro: 'clave123',
     passwordConfirmRegistro: 'clave123',
     telefonoRegistro: '912345678',
-    regionRegistro: 'nuble',
-    comunaRegistro: 'chillan',
+    regionRegistro: 'Región de Ñuble',
+    comunaRegistro: 'Chillán',
     calleRegistro: 'Los Puelches 123',
     terminosRegistro: true
 }
@@ -58,7 +58,7 @@ describe('Registro de usuarios', () => {
     // Incorrecta: No basta con seleccionar comuna si pertenece a otra región
     // Prueba corregida: Comprobar que la comuna pertenezca a la región y reiniciarla cuando cambie la selección
     it('Incorrecta: Rechaza una comuna de Biobío cuando la región seleccionada es Ñuble', () => {
-        const errores = validarFormularioRegistro({ ...registro, comunaRegistro: 'concepcion' })
+        const errores = validarFormularioRegistro({ ...registro, comunaRegistro: 'Concepción' })
         expect(errores.comunaRegistro).not.toBe('')
     })
 })

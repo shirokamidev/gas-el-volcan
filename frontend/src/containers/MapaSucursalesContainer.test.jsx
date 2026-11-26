@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import MapaSucursalesContainer from './MapaSucursalesContainer'
-import { puntosVolcan } from '../data/sucursalesData'
+import { puntosVolcan } from '../services/sucursalesApi'
 
 vi.mock('../components/organisms/MapaSucursales', () => ({
     default: propiedades => <output data-testid="puntos">{JSON.stringify(propiedades.puntosVisibles)}</output>

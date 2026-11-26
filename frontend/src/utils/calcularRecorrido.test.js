@@ -16,7 +16,7 @@ describe('calcularRecorrido', () => {
         expect(calcularRecorrido([], 0.5)).toEqual({ posicion: null, visitados: [] })
     })
 
-    // Incorrecta: Rechazar la ruta devolviendo null es válido; propagar NaN nunca lo es
+    // Incorrecta: Rechazar la ruta devolviendo null es válido, propagar NaN nunca lo es
     // Prueba corregida: Rechazar trayectos dañados y verificar cada coordenada antes de interpolar la ruta
     it('Incorrecta: Rechaza controladamente una ruta corrupta o entrega geometría íntegramente finita', () => {
         const resultado = calcularRecorrido([[-36.6, -72.1], [NaN, -72.09]], 0.6)

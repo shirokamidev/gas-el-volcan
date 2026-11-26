@@ -1,6 +1,9 @@
+import { establecerDatos } from '../../services/productosApi'
 import { describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { solicitar } from '../../services/api'
+vi.mock('../../services/api', () => ({ solicitar: vi.fn() }))
 import { MemoryRouter } from 'react-router-dom'
 import AdminFormularioProducto from './AdminFormularioProducto'
 import AdminFormularioProductoContainer from '../../containers/AdminFormularioProductoContainer'
@@ -14,7 +17,7 @@ vi.mock('../templates/LayoutAdmin', () => ({
 const datos = {
     codigo: 'CL001',
     nombre: 'Cilindro GLP 5 kg',
-    categoria: 'cilindros',
+    categoria: '1',
     precioResidencial: '6500',
     precioComercial: '6000',
     stock: '80',
@@ -70,12 +73,12 @@ describe('AdminFormularioProducto', () => {
 
     // Incorrecta: Un identificador heredado corrupto no debe afectar a un producto nuevo
     // Prueba corregida: Calcular el siguiente ID únicamente con enteros positivos válidos
-    it('Incorrecta: No guarda un ID nulo al crear desde inventario con identificador heredado corrupto', () => {
-        localStorage.setItem('productosVolcan', JSON.stringify([{
+    it('Incorrecta: No guarda un ID nulo al crear desde inventario con identificador heredado corrupto', async () => {
+        establecerDatos([{
             id: 'legado-sin-id', codigo: 'CL001', nombre: 'Artículo heredado',
-            categoria: 'cilindros', precioResidencial: 8000, precioComercial: 7500,
+            categoria: '1', precioResidencial: 8000, precioComercial: 7500,
             stock: 4, stockCritico: 1, descripcion: '', imagen: ''
-        }]))
+        }])
         render(
             <MemoryRouter initialEntries={['/admin/productos/nuevo']}>
                 <ProductosProvider>
@@ -91,7 +94,7 @@ describe('AdminFormularioProducto', () => {
         cambiarCampo(/Código/, 'CL099')
         cambiarCampo(/Nombre del producto/, 'Cilindro nuevo')
         fireEvent.change(screen.getByRole('combobox', { name: /Categoría/ }), {
-            target: { value: 'cilindros' }
+            target: { value: '1' }
         })
         fireEvent.change(screen.getByRole('spinbutton', { name: /Precio residencial/ }), {
             target: { value: '9800' }
@@ -102,12 +105,11 @@ describe('AdminFormularioProducto', () => {
         fireEvent.change(screen.getByRole('spinbutton', { name: /Stock actual/ }), {
             target: { value: '12' }
         })
+        solicitar.mockResolvedValueOnce({ id: 1 }).mockResolvedValueOnce([])
         fireEvent.click(screen.getByRole('button', { name: 'CREAR PRODUCTO' }))
-        const guardados = JSON.parse(localStorage.getItem('productosVolcan'))
-        const nuevo = guardados.find(item => item.codigo === 'CL099')
-        expect(nuevo).toBeDefined()
+        await waitFor(() => expect(solicitar).toHaveBeenCalledWith('/productos', 'POST', expect.objectContaining({ codigo: 'CL099' })))
+        const nuevo = solicitar.mock.calls[0][2]
         expect(Number.isSafeInteger(nuevo.id)).toBe(true)
         expect(nuevo.id).toBeGreaterThan(0)
-        expect(new Set(guardados.map(item => String(item.id))).size).toBe(guardados.length)
     })
 })

@@ -36,7 +36,7 @@ describe('CarritoContainer y acceso a checkout', () => {
     beforeEach(() => {
         estado.usuarioActual = { id: 1 }
         estado.vaciarCarrito.mockClear()
-        estado.carrito = [{ id: 8, nombre: 'Cilindro', categoria: 'cilindros', codigo: 'CL008',
+        estado.carrito = [{ id: 8, nombre: 'Cilindro', categoria: '1', codigo: 'CL008',
             precioResidencial: 6500, precioComercial: 6000, precioUnitarioVenta: 6500,
             stock: 3, cantidad: 1, imagen: '/images/productos/cilindros/cilindro-5kg.svg' }]
     })
@@ -110,7 +110,7 @@ describe('CarritoContainer y acceso a checkout', () => {
     // Prueba corregida: Validar el carrito antes de navegar, independientemente del botón visual
     it('Incorrecta: No navega al checkout desde una línea restaurada sin unidades', async () => {
         estado.carrito = [{
-            id: 8, nombre: 'Cilindro', categoria: 'cilindros', codigo: 'CL008',
+            id: 8, nombre: 'Cilindro', categoria: '1', codigo: 'CL008',
             precioResidencial: 6500, precioComercial: 6000, precioUnitarioVenta: 6500,
             stock: 3, cantidad: 0, imagen: '/images/productos/cilindros/cilindro-5kg.svg'
         }]

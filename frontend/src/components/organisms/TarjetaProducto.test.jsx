@@ -8,7 +8,7 @@ const producto = {
     nombre: 'Cilindro de prueba',
     codigo: 'CL052',
     descripcion: 'Uso residencial',
-    categoria: 'cilindros',
+    categoria: '1',
     stock: 3,
     imagen: '/falso/cilindro.svg'
 }

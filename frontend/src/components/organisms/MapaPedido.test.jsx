@@ -7,7 +7,7 @@ const mapa = vi.hoisted(() => ({
     invalidateSize: vi.fn()
 }))
 
-vi.mock('../../data/recorridosData', () => ({
+vi.mock('../../services/recorridosApi', () => ({
     duracionRecorrido: 300000,
     obtenerExtremosRecorrido: () => ({
         origen: [-36.6, -72.1], destino: [-36.61, -72.09], nombrePunto: 'Sucursal central'
@@ -47,7 +47,7 @@ vi.mock('react-leaflet', () => ({
 import MapaPedido from './MapaPedido'
 
 const orden = {
-    numero: 'GV-549479-395906', comuna: 'chillan', region: 'nuble',
+    numero: 'GV-549479-395906', comuna: 'Chillán', region: 'Región de Ñuble',
     inicioRecorrido: Date.now(), vehiculo: 'LKTR-42'
 }
 

@@ -4,8 +4,8 @@ import { validarCheckout } from './validacionesCheckout'
 const direccionValida = {
     nombre: 'Elena Rojas',
     telefono: '912345678',
-    region: 'nuble',
-    comuna: 'chillan',
+    region: 'Región de Ñuble',
+    comuna: 'Chillán',
     direccion: 'Los Puelches 123'
 }
 
@@ -16,7 +16,7 @@ describe('validarCheckout y domicilio de entrega', () => {
         expect(validarCheckout(direccionValida, false).aceptado).not.toBe('')
 
         const datosIncompletos = {
-            nombre: '', telefono: '', region: 'atacama', comuna: 'chillan', direccion: '  '
+            nombre: '', telefono: '', region: 'atacama', comuna: 'Chillán', direccion: '  '
         }
         const errores = validarCheckout(datosIncompletos, false)
         expect(errores.nombre).not.toBe('')
@@ -28,7 +28,7 @@ describe('validarCheckout y domicilio de entrega', () => {
 
         const otroTelefono = validarCheckout({ ...direccionValida, telefono: '123' }, true)
         expect(otroTelefono.telefono).not.toBe('')
-        const otraComuna = validarCheckout({ ...direccionValida, comuna: 'concepcion' }, true)
+        const otraComuna = validarCheckout({ ...direccionValida, comuna: 'Concepción' }, true)
         expect(otraComuna.comuna).not.toBe('')
 
         const referenciaLarga = 'a'.repeat(101)

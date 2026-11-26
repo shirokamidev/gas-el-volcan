@@ -20,7 +20,7 @@ vi.mock('../components/organisms/AdminFormularioProducto', () => ({ default: pro
     <button onClick={() => propiedades.cambiar('codigo', 'CL099')}>Cambiar código</button><button onClick={propiedades.guardar}>Guardar ficha</button>
 </section> }))
 
-const producto = { id: 4, codigo: 'CL004', nombre: 'Cilindro de 45 kg', categoria: 'cilindros', precioResidencial: 45000, precioComercial: 40000, stock: 30, stockCritico: 12, descripcion: 'Cilindro industrial con válvula de seguridad.', imagen: '/gas.svg' }
+const producto = { id: 4, codigo: 'CL004', nombre: 'Cilindro de 45 kg', categoria: '1', precioResidencial: 45000, precioComercial: 40000, stock: 30, stockCritico: 12, descripcion: 'Cilindro industrial con válvula de seguridad.', imagen: '/gas.svg' }
 function montar() {
     return render(<MemoryRouter initialEntries={['/admin/productos/editar/4']}><Routes>
         <Route path="/admin/productos/editar/:id" element={<AdminFormularioProductoContainer edicion />} />
@@ -36,7 +36,7 @@ describe('Edición administrativa y unicidad del código de producto', () => {
         montar()
         fireEvent.click(screen.getByText('Cambiar nombre'))
         fireEvent.click(screen.getByText('Guardar ficha'))
-        expect(datos.guardar).toHaveBeenCalledWith(expect.objectContaining({ id: 4, nombre: 'Nuevo cilindro' }))
+        expect(datos.guardar).toHaveBeenCalledWith(expect.objectContaining({ id: 4, nombre: 'Nuevo cilindro' }), expect.any(Function))
         expect(screen.getByText('Inventario actualizado')).toBeInTheDocument()
     })
 

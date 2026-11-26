@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { obtenerExtremosRecorrido, solicitarRutaPorCalles, duracionRecorrido } from './recorridosData'
+import { obtenerExtremosRecorrido, solicitarRutaPorCalles, duracionRecorrido } from './recorridosApi'
 import { calcularRecorrido } from '../utils/calcularRecorrido'
 
 describe('Duración y geometría de los despachos', () => {
@@ -11,19 +11,15 @@ describe('Duración y geometría de los despachos', () => {
         expect(resultado.posicion[0]).toBeGreaterThan(-36.61)
         expect(duracionRecorrido).toBeGreaterThan(0)
 
-        const nuble = obtenerExtremosRecorrido('chillan', 'nuble')
-        const biobio = obtenerExtremosRecorrido('concepcion', 'biobio')
+        const nuble = obtenerExtremosRecorrido('Chillán', 'Región de Ñuble')
+        const biobio = obtenerExtremosRecorrido('Concepción', 'Región del Biobío')
         expect(nuble.origen).toHaveLength(2)
         expect(nuble.destino).toEqual([-36.6164, -72.105])
         expect(biobio.destino).toEqual([-36.8088, -73.0415])
         expect(biobio.nombrePunto).not.toBe('')
 
-        // Una comuna sin punto propio utiliza el sector de su región.
-        const comunaNuble = obtenerExtremosRecorrido('comuna-antigua', 'nuble')
-        const comunaBiobio = obtenerExtremosRecorrido('comuna-antigua', 'biobio')
-        expect(comunaNuble.destino).toEqual(nuble.destino)
-        expect(comunaBiobio.destino).toEqual(biobio.destino)
-        expect(comunaNuble.nombrePunto).not.toBe('')
+        // Una comuna que no existe en la API no tiene destino de despacho
+        expect(() => obtenerExtremosRecorrido('comuna-antigua', 'Región de Ñuble')).toThrow('La comuna de despacho no está disponible')
 
         // El servicio externo se simula para que la prueba no necesite internet
         const consultar = vi.spyOn(globalThis, 'fetch')

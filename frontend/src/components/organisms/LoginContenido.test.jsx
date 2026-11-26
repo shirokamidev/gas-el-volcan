@@ -27,12 +27,12 @@ describe('Formulario de autenticación y recuperación de acceso', () => {
                 <LoginContenido
                     {...props}
                     errores={{ correoLogin: 'El correo no está permitido.' }}
-                    mensajeRecuperacion="Revisa tu correo electrónico."
+                    mensajeRecuperacion="Para recuperar tu acceso, comunícate con el administrador o utiliza la sección Contacto."
                 />
             </MemoryRouter>
         )
         expect(screen.getByText('El correo no está permitido.')).toBeInTheDocument()
-        expect(screen.getByText('Revisa tu correo electrónico.')).toBeInTheDocument()
+        expect(screen.getByText('Para recuperar tu acceso, comunícate con el administrador o utiliza la sección Contacto.')).toBeInTheDocument()
     })
 
     // Incorrecta: Los avisos de autenticación no deben etiquetar un ingreso fallido como éxito

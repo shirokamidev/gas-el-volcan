@@ -2,12 +2,12 @@ import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import SucursalesContenido from './SucursalesContenido'
-import { puntosVolcan, regionesVolcan, zonasVolcan, diccionarioComunas } from '../../data/sucursalesData'
+import { puntosVolcan, regionesVolcan, zonasVolcan, diccionarioComunas } from '../../services/sucursalesApi'
 
 const acciones = { cambiarRegion: vi.fn(), cambiarComuna: vi.fn(), buscarZona: vi.fn(evento => evento.preventDefault()), seleccionarZona: vi.fn(), seleccionarPunto: vi.fn(), regresarListado: vi.fn() }
-const props = { region: 'nuble', comuna: 'chillan', zonaSeleccionada: null, puntoSeleccionado: null,
-    versionSeleccion: 1, zonaActiva: null, comunasDisponibles: diccionarioComunas.nuble,
-    puntosZona: [], zonasDisponibles: zonasVolcan.filter(zona => zona.region === 'nuble'),
+const props = { region: 'Región de Ñuble', comuna: 'Chillán', zonaSeleccionada: null, puntoSeleccionado: null,
+    versionSeleccion: 1, zonaActiva: null, comunasDisponibles: diccionarioComunas['Región de Ñuble'],
+    puntosZona: [], zonasDisponibles: zonasVolcan.filter(zona => zona.region === 'Región de Ñuble'),
     regionesVolcan, MapaSucursales: () => <p>Mapa de los puntos disponibles</p>, ...acciones }
 
 describe('Buscador, directorio y mapa de sucursales', () => {
@@ -15,9 +15,9 @@ describe('Buscador, directorio y mapa de sucursales', () => {
     it('Correcta: Integra el buscador con las zonas y permite abrir y cerrar un punto', () => {
         const { rerender } = render(<MemoryRouter><SucursalesContenido {...props} /></MemoryRouter>)
         expect(screen.getByText('Mapa de los puntos disponibles')).toBeInTheDocument()
-        expect(screen.getByRole('combobox', { name: 'Selecciona tu región' })).toHaveValue('nuble')
-        fireEvent.change(screen.getByRole('combobox', { name: 'Selecciona tu región' }), { target: { value: 'biobio' } })
-        expect(acciones.cambiarRegion).toHaveBeenCalledWith('biobio')
+        expect(screen.getByRole('combobox', { name: 'Selecciona tu región' })).toHaveValue('Región de Ñuble')
+        fireEvent.change(screen.getByRole('combobox', { name: 'Selecciona tu región' }), { target: { value: 'Región del Biobío' } })
+        expect(acciones.cambiarRegion).toHaveBeenCalledWith('Región del Biobío')
         fireEvent.click(screen.getByRole('button', { name: 'Buscar' }))
         expect(acciones.buscarZona).toHaveBeenCalled()
         const zona = props.zonasDisponibles[0]

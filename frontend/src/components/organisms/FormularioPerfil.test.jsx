@@ -42,6 +42,15 @@ describe('Edición de información personal', () => {
         expect(screen.getByText('Datos guardados.')).toBeInTheDocument()
     })
 
+    // Correcta: Retira la fotografía y guarda el cambio en el perfil
+    it('Correcta: Quita la fotografía de la cuenta', async () => {
+        const guardar = vi.fn(async () => ({ exito: true, mensaje: 'Datos guardados.' }))
+        render(<MemoryRouter><FormularioPerfil usuario={{ ...usuario, imagenUsuario: '/images/perfil.jpg' }} alGuardar={guardar} /></MemoryRouter>)
+        await userEvent.click(screen.getByRole('button', { name: 'Quitar fotografía' }))
+        await userEvent.click(screen.getByRole('button', { name: 'GUARDAR CAMBIOS' }))
+        expect(guardar).toHaveBeenCalledWith(expect.objectContaining({ imagenUsuario: '' }))
+    })
+
     // Incorrecta: Los caracteres invisibles no deben considerarse un nombre administrativo válido
     // Prueba corregida: Eliminar caracteres invisibles y rechazar campos cuyo contenido visible esté vacío
     it('Incorrecta: Rechaza un perfil administrativo cuyo nombre solo tiene caracteres invisibles', async () => {
@@ -49,16 +58,5 @@ describe('Edición de información personal', () => {
         render(<MemoryRouter><FormularioPerfil usuario={{ ...usuario, nombre: '\u200B' }} alGuardar={guardar} administrativo /></MemoryRouter>)
         await userEvent.click(screen.getByRole('button', { name: 'GUARDAR CAMBIOS' }))
         expect(guardar).not.toHaveBeenCalled()
-    })
-    // Correcta: La fotografía se elimina del perfil al guardar los cambios
-    it('Correcta: Permite quitar la fotografía y guardar el perfil sin imagen', async () => {
-        const guardar = vi.fn(() => ({ exito: true, mensaje: 'Datos guardados.' }))
-        render(<MemoryRouter><FormularioPerfil usuario={{ ...usuario, imagenUsuario: '/images/perfiles/rocio.jpg' }} alGuardar={guardar} /></MemoryRouter>)
-        expect(screen.getByAltText('Vista previa de la fotografía de perfil')).toBeInTheDocument()
-        await userEvent.click(screen.getByRole('button', { name: 'QUITAR FOTOGRAFÍA' }))
-        expect(screen.queryByAltText('Vista previa de la fotografía de perfil')).not.toBeInTheDocument()
-        expect(screen.queryByRole('button', { name: 'QUITAR FOTOGRAFÍA' })).not.toBeInTheDocument()
-        await userEvent.click(screen.getByRole('button', { name: 'GUARDAR CAMBIOS' }))
-        expect(guardar).toHaveBeenCalledWith(expect.objectContaining({ imagenUsuario: '' }))
     })
 })

@@ -3,8 +3,8 @@ import { cleanup, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import DetalleProductoContenido from './DetalleProductoContenido'
 
-const producto = { id: 100, codigo: 'CL100', nombre: 'Cilindro de 15 kg', descripcion: 'Uso doméstico', imagen: '/gas.jpg', categoria: 'cilindros', stock: 2, precioResidencial: 25000, precioComercial: 24000 }
-const props = { nombreCategoria: 'Cilindros de Gas', rutaCategoria: '/productos?categoria=cilindros', stockBajo: true, precioResidencialFormateado: '25.000', precioComercialFormateado: '24.000', productosRelacionados: [], TarjetaProducto: () => <p>Relacionado</p>, cantidad: 1, restar: vi.fn(), sumar: vi.fn(), handleAgregar: vi.fn() }
+const producto = { id: 100, codigo: 'CL100', nombre: 'Cilindro de 15 kg', descripcion: 'Uso doméstico', imagen: '/gas.jpg', categoria: '1', stock: 2, precioResidencial: 25000, precioComercial: 24000 }
+const props = { nombreCategoria: 'Cilindros de Gas', rutaCategoria: '/productos?categoria=1', stockBajo: true, precioResidencialFormateado: '25.000', precioComercialFormateado: '24.000', productosRelacionados: [], TarjetaProducto: () => <p>Relacionado</p>, cantidad: 1, restar: vi.fn(), sumar: vi.fn(), handleAgregar: vi.fn() }
 
 describe('Detalle y disponibilidad del catálogo', () => {
     // Correcta: La alerta de últimas unidades conserva el botón de compra para stock positivo

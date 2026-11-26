@@ -2,13 +2,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import AdminCategoriasContainer from './AdminCategoriasContainer'
 
-const datos = vi.hoisted(() => ({ productos: [], guardar: vi.fn(() => true), categorias: [{ id: 1, valor: 'cilindros', label: 'Cilindros' }] }))
+const datos = vi.hoisted(() => ({ productos: [], guardar: vi.fn(() => true), categorias: [{ id: 1, valor: '1', label: 'Cilindros' }] }))
 vi.mock('../context/ProductosContext', () => ({
     useProductos: () => ({
         productos: datos.productos
     })
 }))
-vi.mock('../services/categoriasLocales', () => ({
+vi.mock('../services/gestionCategorias', () => ({
     cargarCategorias: () => datos.categorias,
     guardarCategorias: (...args) => datos.guardar(...args)
 }))
@@ -42,7 +42,7 @@ vi.mock('../components/organisms/AdminCategoriasContenido', () => ({
 describe('Persistencia y consistencia de categorías administrativas', () => {
     beforeEach(() => {
         datos.productos = []
-        datos.categorias = [{ id: 1, valor: 'cilindros', label: 'Cilindros' }]
+        datos.categorias = [{ id: 1, valor: '1', label: 'Cilindros' }]
         datos.guardar.mockReset().mockReturnValue(true)
         vi.stubGlobal('confirm', vi.fn(() => true))
     })
@@ -59,7 +59,7 @@ describe('Persistencia y consistencia de categorías administrativas', () => {
         fireEvent.click(screen.getByText('Guardar categoría'))
         expect(datos.guardar).toHaveBeenCalledWith(expect.arrayContaining([expect.objectContaining({ valor: 'accesorios-industriales', label: 'Accesorios Industriales' })]))
         expect(screen.getByText('Categoría guardada correctamente.')).toBeInTheDocument()
-        datos.productos = [{ id: 8, categoria: 'cilindros' }]
+        datos.productos = [{ id: 8, categoria: '1' }]
         rerender(<AdminCategoriasContainer />)
         fireEvent.click(screen.getByText('Eliminar'))
         expect(screen.getByText('No puedes eliminar una categoría que tiene productos asociados.')).toBeInTheDocument()
@@ -112,7 +112,7 @@ describe('Persistencia y consistencia de categorías administrativas', () => {
     // Incorrecta: Cambiar el nombre de una categoría debería mantener coherente su identificador de URL
     // Prueba corregida: Sincronizar las categorías del inventario con los filtros y sus identificadores persistidos
     it('Incorrecta: Actualiza también el identificador al renombrar una categoría', () => {
-        datos.categorias = [{ id: 1, valor: 'cilindros', label: 'Cilindros' }, { id: 2, valor: 'accesorios', label: 'Accesorios' }]
+        datos.categorias = [{ id: 1, valor: '1', label: 'Cilindros' }, { id: 2, valor: '4', label: 'Accesorios' }]
         render(<AdminCategoriasContainer />)
         fireEvent.click(screen.getByText('Editar'))
         fireEvent.click(screen.getByText('Escribir categoría'))

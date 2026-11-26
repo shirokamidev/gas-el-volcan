@@ -1,0 +1,165 @@
+# REST Client: conservar las cookies de las respuestas y ejecutar las peticiones en orden.
+# Pruebas REST de acceso a través del Gateway
+# Ejecutar las peticiones en orden con REST Client
+@base = http://localhost:8080/api/v1
+@claveAdmin = REEMPLAZAR_LOCALMENTE
+@claveDemo = REEMPLAZAR_LOCALMENTE
+@clavePrueba = REEMPLAZAR_LOCALMENTE
+@clavePruebaNueva = REEMPLAZAR_LOCALMENTE
+
+### Acceso sin sesión (esperado 401)
+GET {{base}}/accesos/usuarios
+
+### Inicio de sesión como administradora
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "roc.contreras@profesor.duoc.cl",
+    "password": "{{claveAdmin}}"
+}
+
+### Consultar sesión activa
+GET {{base}}/accesos/sesion
+
+### Renovar sesión por actividad del usuario (204)
+PUT {{base}}/accesos/sesion
+
+### Comprobar permiso de administrador
+GET {{base}}/accesos/administrador
+
+### Listado de usuarios
+GET {{base}}/accesos/usuarios
+
+### Cerrar sesión
+POST {{base}}/accesos/logout
+
+### Login vendedor
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "seb.munoz@gmail.com",
+    "password": "{{claveDemo}}"
+}
+
+### Vendedor no puede administrar usuarios (403)
+GET {{base}}/accesos/usuarios
+
+### Cerrar sesión vendedor
+POST {{base}}/accesos/logout
+
+### Inicio de sesión cliente
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "csoto.miranda@gmail.com",
+    "password": "{{claveDemo}}"
+}
+
+### Cerrar sesión cliente
+POST {{base}}/accesos/logout
+
+### Registrar cuenta descartable (cambiar correo y RUT por datos de prueba disponibles)
+POST {{base}}/accesos/registro
+Content-Type: application/json
+
+{
+    "rut": "123456785",
+    "nombre": "Prueba",
+    "apellidoPaterno": "Volcan",
+    "apellidoMaterno": "Rest",
+    "correo": "prueba.volcan@gmail.com",
+    "telefono": "912345678",
+    "comuna": "Chillán",
+    "direccion": "Calle de prueba",
+    "password": "{{clavePrueba}}"
+}
+
+### Acceder con la cuenta descartable
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "prueba.volcan@gmail.com",
+    "password": "{{clavePrueba}}"
+}
+
+### Actualizar perfil de prueba
+PUT {{base}}/accesos/perfil
+Content-Type: application/json
+
+{
+    "nombre": "Prueba",
+    "direccion": "Dirección editada",
+    "novedades": true
+}
+
+### Cambiar contraseña de la cuenta descartable
+PUT {{base}}/accesos/password
+Content-Type: application/json
+
+{
+    "actual": "prueba123",
+    "nueva": "prueba456"
+}
+
+### Eliminar exclusivamente la cuenta descartable
+DELETE {{base}}/accesos/perfil
+Content-Type: application/json
+
+{
+    "password": "{{clavePruebaNueva}}"
+}
+
+### Administrador para las pruebas de gestión de usuarios y pedidos
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "roc.contreras@profesor.duoc.cl",
+    "password": "{{claveAdmin}}"
+}
+
+### Crear usuario descartable desde administración
+# @name crearUsuario
+POST {{base}}/accesos/usuarios
+Content-Type: application/json
+
+{
+    "rut": "123456785",
+    "nombre": "Prueba",
+    "apellidoPaterno": "Volcan",
+    "apellidoMaterno": "Rest",
+    "correo": "prueba.volcan@gmail.com",
+    "telefono": "912345678",
+    "comuna": "Chillán",
+    "direccion": "Calle de prueba",
+    "rol": "cliente",
+    "password": "{{clavePrueba}}"
+}
+
+### Editar usuario descartable
+PUT {{base}}/accesos/usuarios/{{crearUsuario.response.body.$.id}}
+Content-Type: application/json
+
+{
+    "nombre": "Usuario editado",
+    "rol": "cliente"
+}
+
+### Eliminar usuario descartable
+DELETE {{base}}/accesos/usuarios/{{crearUsuario.response.body.$.id}}
+
+### Finalizar sesión de administrador
+POST {{base}}/accesos/logout
+
+### Inicio de sesión con JSON mal formado (400)
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{"correo":
+
+### Acceso a ruta inexistente (404)
+GET {{base}}/accesos/ruta-inexistente

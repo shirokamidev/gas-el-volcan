@@ -22,7 +22,7 @@ describe('Búsqueda y resultados de blogs', () => {
 
         const noticia = {
             id: 40, titulo: 'Uso seguro del gas', resumen: 'Revisión preventiva',
-            descripcionImagen: 'Familia en el hogar', imagen: '/images/blog/seguridad.jpg',
+            imagen: '/images/blog/seguridad.jpg',
             fechaPublicacion: '27/10/2026', nombreCategoria: 'Comunidad'
         }
         cleanup()
@@ -31,11 +31,11 @@ describe('Búsqueda y resultados de blogs', () => {
         expect(screen.queryByRole('button', { name: 'Restablecer filtros' })).not.toBeInTheDocument()
         expect(screen.getByRole('link', { name: /Seguir leyendo/i })).toHaveAttribute('href', '/blogs/40')
         fireEvent.change(screen.getByLabelText('Buscar blog'), { target: { value: 'seguridad' } })
-        fireEvent.change(screen.getByLabelText('Categoría'), { target: { value: 'comunidad' } })
+        fireEvent.change(screen.getByLabelText('Categoría'), { target: { value: '2' } })
         fireEvent.change(screen.getByLabelText('Año'), { target: { value: '2026' } })
         fireEvent.click(screen.getByRole('button', { name: 'FILTRAR' }))
         expect(funcionesListado.setBusqueda).toHaveBeenCalledWith('seguridad')
-        expect(funcionesListado.setCategoria).toHaveBeenCalledWith('comunidad')
+        expect(funcionesListado.setCategoria).toHaveBeenCalledWith('2')
         expect(funcionesListado.setFecha).toHaveBeenCalledWith('2026')
         expect(funcionesListado.buscar).toHaveBeenCalledTimes(1)
         fireEvent.click(screen.getByRole('button', { name: 'Buscar blogs' }))

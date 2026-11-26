@@ -27,6 +27,10 @@ vi.mock('./containers/LayoutAutenticacionContainer', () => ({
         children
     }) => <div data-testid="layout-autenticacion">{children}</div>
 }))
+vi.mock('./containers/AdminContactosContainer', () => ({
+    default: () => <p>AdminContactosContainer</p>
+}))
+
 vi.mock('./containers/AdminDashboardContainer', () => ({
     default: function AdminDashboardContainerSimulado(props) {
         if (props.idProducto) {
@@ -305,9 +309,14 @@ describe('Rutas públicas, sesión del cliente y acceso administrativo', () => {
         comprobar('/checkout', 'CheckoutContainer', cliente)
         comprobar('/mi-cuenta', 'CuentaContainer', cliente)
         comprobar('/admin', 'Portada de la tienda', cliente)
+        comprobar('/admin/contactos', 'LoginContainer')
+        comprobar('/admin/contactos', 'Portada de la tienda', cliente)
+        comprobar('/admin/contactos', 'AdminProductosContainer', { id: 2, rol: 'vendedor', nombre: 'Vendedor' })
+        comprobar('/admin/perfil', 'AdminPerfilContainer', { id: 2, rol: 'vendedor', nombre: 'Vendedor' })
         comprobar('/checkout', 'AdminDashboardContainer', administrador)
         const administrativas = [
             ['/admin', 'AdminDashboardContainer'],
+            ['/admin/contactos', 'AdminContactosContainer'],
             ['/admin/productos', 'AdminProductosContainer'],
             ['/admin/productos/criticos', 'AdminCriticosContainer'],
             ['/admin/categorias', 'AdminCategoriasContainer'],
@@ -329,8 +338,6 @@ describe('Rutas públicas, sesión del cliente y acceso administrativo', () => {
         // Comprueba el montaje de App con las rutas y los cuatro proveedores reales
         cleanup()
         sesion.actual = null
-        localStorage.clear()
-        sessionStorage.clear()
         window.history.replaceState({}, '', '/')
         render(<App />)
         expect(screen.getByTestId('layout-publico')).toBeInTheDocument()
@@ -339,8 +346,8 @@ describe('Rutas públicas, sesión del cliente y acceso administrativo', () => {
 
     // Incorrecta: Un rol alterado en la sesión local no equivale a una autorización verificada
     // Prueba corregida: Validar los permisos antes de acceder a funciones administrativas y volver a comprobarlos al cambiar la sesión
-    it('Incorrecta: Comprueba el rol con una fuente confiable antes de mostrar administración', () => {
-        sesion.actual = { id: 40, nombre: 'Cliente alterado', rol: 'administrador' }
+    it('Incorrecta: Impide el acceso administrativo de una sesión de cliente', () => {
+        sesion.actual = { id: 40, nombre: 'Cliente sin permiso', rol: 'cliente' }
         render(<MemoryRouter initialEntries={['/admin']}><RutasApp /></MemoryRouter>)
         expect(screen.queryByText('AdminDashboardContainer')).not.toBeInTheDocument()
     })

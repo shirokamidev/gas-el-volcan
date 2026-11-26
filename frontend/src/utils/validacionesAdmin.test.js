@@ -4,7 +4,7 @@ import { validarProductoAdmin, validarUsuarioAdmin } from './validacionesAdmin'
 const producto = {
     codigo: 'CL501',
     nombre: 'Cilindro seguro',
-    categoria: 'cilindros',
+    categoria: '1',
     precioResidencial: '12000',
     precioComercial: '10000',
     stock: '7',
@@ -29,7 +29,7 @@ describe('validarProductoAdmin', () => {
 
         // Los datos recuperados con formato inválido tampoco deben pasar la validación
         expect(validarProductoAdmin({ ...producto, categoria: 'desconocida' }).categoria).toBeTruthy()
-        expect(validarProductoAdmin({ ...producto, stock: '' }).stock).toBeUndefined()
+        expect(validarProductoAdmin({ ...producto, stock: '', stockCritico: '', descripcion: '', imagen: '' })).toEqual({})
         expect(validarProductoAdmin({ ...producto, precioResidencial: '' }).precioResidencial).toBeTruthy()
         expect(validarProductoAdmin({ ...producto, precioComercial: '' }).precioComercial).toBeTruthy()
         expect(validarProductoAdmin({ ...producto, precioComercial: '5.5' }).precioComercial).toBeTruthy()
@@ -41,7 +41,7 @@ describe('validarProductoAdmin', () => {
         const usuario = {
             rut: '123456785', nombre: 'Elena', apellidoPaterno: 'Rojas', apellidoMaterno: '',
             correo: 'elena.rojas@gmail.com', telefono: '912345678',
-            region: 'nuble', comuna: 'chillan', direccion: 'Las Flores 100',
+            region: 'Región de Ñuble', comuna: 'Chillán', direccion: 'Las Flores 100',
             rol: 'cliente', password: 'clave123'
         }
         expect(Object.keys(validarUsuarioAdmin(usuario, false))).toHaveLength(0)
@@ -55,7 +55,7 @@ describe('validarProductoAdmin', () => {
         expect(validarUsuarioAdmin({ ...usuario, region: 'desconocida' }, false).region).toBeTruthy()
         expect(validarUsuarioAdmin({ ...usuario, comuna: '' }, false).comuna).toBeTruthy()
         expect(validarUsuarioAdmin({ ...usuario, direccion: '' }, false).direccion).toBeTruthy()
-        expect(validarUsuarioAdmin({ ...usuario, direccion: 'A'.repeat(501) }, false).direccion).toBeTruthy()
+        expect(validarUsuarioAdmin({ ...usuario, direccion: 'A'.repeat(301) }, false).direccion).toBeTruthy()
         expect(validarUsuarioAdmin({ ...usuario, rol: 'externo' }, false).rol).toBeTruthy()
         expect(validarUsuarioAdmin({ ...usuario, password: '' }, false).password).toBeTruthy()
         expect(validarUsuarioAdmin({ ...usuario, password: 'abc' }, false).password).toBeTruthy()
@@ -63,11 +63,11 @@ describe('validarProductoAdmin', () => {
     })
 
     // La notación exponencial no debería superar una entrada de solo dígitos
-    // Incorrecta: La descripción mantiene el límite de 300 caracteres definido en EVA 1
+    // Incorrecta: La descripción mantiene el límite de 500 caracteres del formulario
     // Prueba corregida: Aplicar el mismo límite al crear y editar productos administrativos
-    it('Incorrecta: Rechaza una descripción de 301 caracteres sin truncar el contenido', () => {
+    it('Incorrecta: Rechaza una descripción de 501 caracteres sin truncar el contenido', () => {
         const datos = { ...producto, descripcion: 'A'.repeat(501) }
         expect(validarProductoAdmin(datos).descripcion).toBeTruthy()
-        expect(validarProductoAdmin({ ...producto, descripcion: 'A'.repeat(300) }).descripcion).toBeFalsy()
+        expect(validarProductoAdmin({ ...producto, descripcion: 'A'.repeat(500) }).descripcion).toBeFalsy()
     })
 })

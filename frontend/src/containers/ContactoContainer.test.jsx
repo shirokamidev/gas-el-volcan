@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import ContactoContainer from './ContactoContainer'
 
-vi.mock('../services/contactosLocales', () => ({
+vi.mock('../services/contactosApi', () => ({
     crearContacto: vi.fn().mockResolvedValue({ codigo: '7K9M2X4R8T6D3F5H2Q9W' }),
     consultarContacto: vi.fn()
 }))
