@@ -2,7 +2,7 @@ import '../../assets/css/pages/admin-reportes.css'
 import { Fragment } from 'react'
 import { ClipboardList, Search, Receipt, Eye } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { etapasDespacho } from '../../data/recorridosData'
+import { etapasDespacho } from '../../services/recorridosApi'
 import EtiquetaEstado from '../atoms/EtiquetaEstado'
 import DetalleOrden from './DetalleOrden'
 import LayoutAdmin from '../templates/LayoutAdmin'
@@ -11,7 +11,7 @@ import { formatearPrecio } from '../../utils/formatearPrecio'
 // El detalle de un pedido queda justo debajo de su fila.
 function AdminOrdenesContenido({
     ordenes, busqueda, setBusqueda, filtradas, seleccion,
-    mensaje, alternarSeleccion, textoDetalle, actualizar
+    mensaje, alternarSeleccion, textoDetalle, actualizar, soloLectura = false
 }) {
     return (
         <LayoutAdmin
@@ -65,14 +65,14 @@ function AdminOrdenesContenido({
                                                     <span className="admin-orden-texto-escritorio">{textoDetalle(orden.numero)}</span>
                                                     <span className="admin-orden-texto-movil" aria-hidden="true">Detalle</span>
                                                 </button>
-                                                <Link
+                                                {!soloLectura && <Link
                                                     to={`/admin/pedidos/${encodeURIComponent(orden.numero)}/boleta`}
                                                     title="Ver boleta del pedido"
                                                 >
                                                     <Receipt size={17} aria-hidden="true" />
                                                     <span className="admin-orden-texto-escritorio">Ver boleta</span>
                                                     <span className="admin-orden-texto-movil" aria-hidden="true">Boleta</span>
-                                                </Link>
+                                                </Link>}
                                             </div>
                                         </td>
                                     </tr>
@@ -80,7 +80,7 @@ function AdminOrdenesContenido({
                                         <tr className="admin-orden-detalle-fila">
                                             <td colSpan={6}>
                                                 <section className="admin-detalle-orden pagina-rastreo">
-                                                    <div className="admin-estado-editar">
+                                                    {!soloLectura && <div className="admin-estado-editar">
                                                         <label htmlFor={`admin-estado-${orden.numero}`}>
                                                             Actualizar estado del pedido
                                                         </label>
@@ -93,7 +93,7 @@ function AdminOrdenesContenido({
                                                                 <option key={etapa} value={indice}>{etapa}</option>
                                                             ))}
                                                         </select>
-                                                    </div>
+                                                    </div>}
                                                     <DetalleOrden orden={orden} mostrarEnlace={false} />
                                                 </section>
                                             </td>

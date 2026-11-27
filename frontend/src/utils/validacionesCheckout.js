@@ -1,5 +1,5 @@
 import { validarNombrePersona, validarTelefonoPersona } from './validacionesPersonales'
-import { diccionarioComunas, regionesVolcan } from '../data/sucursalesData'
+import { diccionarioComunas, regionesVolcan } from '../services/sucursalesApi'
 
 // Validaciones de entrega para confirmar la compra
 export function validarCheckout(datos, aceptado) {

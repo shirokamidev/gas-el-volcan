@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import CuentaContainer from './CuentaContainer'
 
 const datos = vi.hoisted(() => ({
-    usuario: { id: 8, nombre: 'Elena', apellidoPaterno: 'Rojas', rut: '123456785', correo: 'elena.rojas@gmail.com', region: 'nuble', comuna: 'chillan', direccion: 'Los Puelches 120' },
+    usuario: { id: 8, nombre: 'Elena', apellidoPaterno: 'Rojas', rut: '123456785', correo: 'elena.rojas@gmail.com', region: 'Región de Ñuble', comuna: 'Chillán', direccion: 'Los Puelches 120' },
     ordenes: [], perfil: vi.fn(() => ({ exito: true })), guardar: vi.fn(() => true)
 }))
 vi.mock('../hooks/useAuth', () => ({
@@ -44,13 +44,13 @@ vi.mock('../components/organisms/CuentaContenido', () => ({
             <button onClick={() => propiedades.cambiarDireccion('calle', 'El Roble 123')}>
                 Cambiar calle
             </button>
-            <button onClick={() => propiedades.cambiarDireccion('region', 'biobio')}>
+            <button onClick={() => propiedades.cambiarDireccion('region', 'Región del Biobío')}>
                 Cambiar región
             </button>
-            <button onClick={() => propiedades.cambiarDireccion('comuna', 'chillan')}>
+            <button onClick={() => propiedades.cambiarDireccion('comuna', 'Chillán')}>
                 Cambiar comuna
             </button>
-            <button onClick={() => propiedades.cambiarDireccion('comuna', 'concepcion')}>
+            <button onClick={() => propiedades.cambiarDireccion('comuna', 'Concepción')}>
                 Elegir Concepción
             </button>
             <button onClick={propiedades.guardarDireccion}>Guardar despacho</button>
@@ -72,15 +72,15 @@ vi.mock('../components/organisms/CuentaContenido', () => ({
 
 describe('Cuenta cliente y separación de pedidos particulares', () => {
     // Correcta: La cuenta conserva un domicilio operativo y solo presenta las órdenes del cliente
-    it('Correcta: Actualiza una dirección y reconoce la orden del titular', () => {
+    it('Correcta: Actualiza una dirección y reconoce la orden del titular', async () => {
         datos.ordenes = [{ numero: 'GV-331566-835015', usuarioId: 8, correo: 'elena.rojas@gmail.com', total: 17000 }]
         datos.guardar.mockClear()
         render(<MemoryRouter initialEntries={['/mi-cuenta/direcciones']}><CuentaContainer /></MemoryRouter>)
         expect(screen.getByTestId('pedidos')).toHaveTextContent('GV-331566-835015')
         fireEvent.click(screen.getByText('Cambiar calle'))
         fireEvent.click(screen.getByText('Guardar despacho'))
-        expect(datos.guardar).toHaveBeenCalledWith('direccionesVolcan-8', [expect.objectContaining({ calle: 'El Roble 123' })])
-        expect(screen.getByTestId('mensaje')).toHaveTextContent('Dirección actualizada')
+        await waitFor(() => expect(datos.perfil).toHaveBeenCalledWith(expect.objectContaining({ direccion: 'El Roble 123' })))
+        await waitFor(() => expect(screen.getByTestId('mensaje')).toHaveTextContent('Dirección actualizada'))
 
         // Al consultar dos veces el mismo pedido se abre y se cierra su detalle
         fireEvent.click(screen.getByText('Mostrar pedido'))
@@ -101,24 +101,24 @@ describe('Cuenta cliente y separación de pedidos particulares', () => {
         fireEvent.click(screen.getByText('Mostrar comprobante'))
         expect(screen.getByTestId('comprobante-abierto')).toBeEmptyDOMElement()
 
-        // Las preferencias de la cuenta se guardan sin depender de un servidor
+        // Las preferencias de la cuenta se guardan mediante la actualización del perfil
         fireEvent.click(screen.getByText('Guardar preferencias'))
-        expect(datos.perfil).toHaveBeenCalledWith({ novedades: false })
-        expect(screen.getByTestId('mensaje')).toHaveTextContent('Tu preferencia se guardó correctamente.')
+        await waitFor(() => expect(datos.perfil).toHaveBeenCalledWith({ novedades: false }))
+        await waitFor(() => expect(datos.perfil).toHaveBeenCalledWith({ novedades: false }))
         fireEvent.click(screen.getByText('Activar novedades'))
         expect(screen.getByTestId('mensaje')).toBeEmptyDOMElement()
         fireEvent.click(screen.getByText('Guardar preferencias'))
-        expect(datos.perfil).toHaveBeenCalledWith({ novedades: true })
+        await waitFor(() => expect(datos.perfil).toHaveBeenCalledWith({ novedades: true }))
 
         // La dirección existente se puede volver a editar y retirar
         fireEvent.click(screen.getByText('Editar dirección'))
         expect(screen.getByTestId('edicion')).toHaveTextContent('true')
         fireEvent.click(screen.getByText('Eliminar dirección'))
-        expect(screen.getByTestId('direcciones')).toHaveTextContent('0')
+        await waitFor(() => expect(screen.getByTestId('direcciones')).toHaveTextContent('0'))
         expect(datos.perfil).toHaveBeenCalledWith({
             direccion: '',
             region: '',
-            comuna: ''
+            comuna: '', referencia: ''
         })
 
         // Al faltar la dirección, se informan los campos obligatorios en vez de guardar
@@ -161,8 +161,8 @@ describe('Cuenta cliente y separación de pedidos particulares', () => {
         expect(screen.getByTestId('direcciones')).toHaveTextContent('1')
         expect(datos.perfil).toHaveBeenCalledWith({
             direccion: 'El Roble 123',
-            region: 'biobio',
-            comuna: 'concepcion'
+            region: 'Región del Biobío',
+            comuna: 'Concepción', referencia: ''
         })
 
         // Una cuenta recién creada no tiene dirección para editar

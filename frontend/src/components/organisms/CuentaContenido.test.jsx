@@ -8,12 +8,12 @@ vi.mock('./DetalleOrden', () => ({
         orden
     }) => <p>Detalle de {orden.numero}</p>
 }))
-const cuenta = { id: 8, nombre: 'Elena', apellidoPaterno: 'Rojas', region: 'nuble', comuna: 'chillan', direccion: 'Los Puelches 120' }
+const cuenta = { id: 8, nombre: 'Elena', apellidoPaterno: 'Rojas', region: 'Región de Ñuble', comuna: 'Chillán', direccion: 'Los Puelches 120' }
 const props = { seccion: 'direcciones', primerNombre: 'Elena', usuarioActual: cuenta,
     actualizarPerfil: vi.fn(), cambiarPassword: vi.fn(), eliminarCuenta: vi.fn(),
-    direcciones: [], direccion: { region: 'nuble', comuna: 'chillan', calle: 'Los Puelches 120', referencia: '' },
-    cambiarDireccion: vi.fn(), comunas: [{ valor: 'chillan', texto: 'Chillán' }],
-    regionesVolcan: [{ valor: 'nuble', texto: 'Ñuble' }], guardarDireccion: vi.fn(evento => evento.preventDefault()),
+    direcciones: [], direccion: { region: 'Región de Ñuble', comuna: 'Chillán', calle: 'Los Puelches 120', referencia: '' },
+    cambiarDireccion: vi.fn(), comunas: [{ valor: 'Chillán', texto: 'Chillán' }],
+    regionesVolcan: [{ valor: 'Región de Ñuble', texto: 'Ñuble' }], guardarDireccion: vi.fn(evento => evento.preventDefault()),
     quitarDireccion: vi.fn(), comenzarEdicionDireccion: vi.fn(), editandoDireccion: false, erroresDireccion: {},
     preferencia: false, setPreferencia: vi.fn(), guardarPreferencias: vi.fn(evento => evento.preventDefault()),
     mensaje: '', pedidosCliente: [], pedidoAbierto: '', alternarPedido: vi.fn(), textoPedido: () => 'Ver detalle' }
@@ -24,7 +24,7 @@ describe('Datos de la cuenta y protección de cantidades de compra', () => {
         const { rerender } = render(<MemoryRouter><CuentaContenido {...props} /></MemoryRouter>)
         fireEvent.click(screen.getByRole('button', { name: 'GUARDAR DIRECCIÓN' }))
         expect(props.guardarDireccion).toHaveBeenCalled()
-        expect(screen.getByRole('combobox', { name: /Comuna/i })).toHaveValue('chillan')
+        expect(screen.getByRole('combobox', { name: /Comuna/i })).toHaveValue('Chillán')
         rerender(<MemoryRouter><CuentaContenido {...props} seccion="preferencias" /></MemoryRouter>)
         fireEvent.click(screen.getByRole('checkbox'))
         expect(props.setPreferencia).toHaveBeenCalledWith(true)
@@ -39,8 +39,8 @@ describe('Datos de la cuenta y protección de cantidades de compra', () => {
 
         // El domicilio almacenado presenta sus datos y las acciones correspondientes
         const direccionGuardada = {
-            region: 'nuble',
-            comuna: 'chillan',
+            region: 'Región de Ñuble',
+            comuna: 'Chillán',
             calle: 'Los Puelches 120',
             referencia: 'Portón verde'
         }
@@ -119,8 +119,8 @@ describe('Datos de la cuenta y protección de cantidades de compra', () => {
             ...pedido,
             cliente: 'Elena Rojas',
             direccion: 'Los Puelches 120',
-            region: 'nuble',
-            comuna: 'chillan',
+            region: 'Región de Ñuble',
+            comuna: 'Chillán',
             medioPago: 'Pago al recibir',
             subtotal: 6500,
             costoDespacho: 2500,

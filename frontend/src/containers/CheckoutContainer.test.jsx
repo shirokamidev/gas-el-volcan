@@ -22,8 +22,8 @@ vi.mock('../hooks/useAuth', () => ({
             rut: '123456785',
             correo: 'elena.rojas@gmail.com',
             telefono: '912345678',
-            region: 'nuble',
-            comuna: 'chillan',
+            region: 'Región de Ñuble',
+            comuna: 'Chillán',
             direccion: 'Los Puelches 123'
         }
     })
@@ -95,17 +95,15 @@ describe('CheckoutContainer y consistencia del pedido', () => {
     })
 
     // Caso correcto: la compra válida se registra una sola vez y actualiza el inventario
-    // Correcta: Una excepción de almacenamiento también debe conservar carrito y reponer inventario
-    it('Correcta: Confirma una compra y recupera el inventario cuando falla registrar otra', async () => {
+    // Correcta: El backend administra el inventario y el carrito se conserva si el pedido falla
+    it('Correcta: Confirma una compra mediante la API y conserva el carrito si el servidor rechaza otra', async () => {
         montarCheckout()
         // No se registra un pedido sin la aceptación explícita de sus condiciones
         await userEvent.click(screen.getByRole('button', { name: /CONFIRMAR PEDIDO/ }))
         expect(funciones.confirmarPedido).not.toHaveBeenCalled()
         expect(screen.getByText('Revisa los campos marcados antes de continuar.')).toBeInTheDocument()
         await confirmarFormulario()
-        expect(funciones.actualizarProductos).toHaveBeenCalledWith([
-            { id: 9, nombre: 'Cilindro GLP', stock: 3, precioResidencial: 12000 }
-        ])
+        expect(funciones.actualizarProductos).not.toHaveBeenCalled()
         expect(funciones.confirmarPedido).toHaveBeenCalledTimes(1)
         expect(funciones.vaciarCarrito).toHaveBeenCalledTimes(1)
         expect(screen.getByText('Pedido registrado correctamente')).toBeInTheDocument()
@@ -113,14 +111,11 @@ describe('CheckoutContainer y consistencia del pedido', () => {
         cleanup()
         vi.clearAllMocks()
         funciones.confirmarPedido.mockImplementationOnce(() => {
-            throw new Error('QuotaExceededError')
+            throw new Error('Error de la API')
         })
         montarCheckout()
         await confirmarFormulario()
-        expect(funciones.actualizarProductos).toHaveBeenCalledTimes(2)
-        expect(funciones.actualizarProductos).toHaveBeenLastCalledWith([
-            { id: 9, nombre: 'Cilindro GLP', stock: 4, precioResidencial: 12000 }
-        ])
+        expect(funciones.actualizarProductos).not.toHaveBeenCalled()
         expect(funciones.vaciarCarrito).not.toHaveBeenCalled()
         expect(screen.getByText('No se pudo completar el pedido')).toBeInTheDocument()
 
@@ -141,14 +136,14 @@ describe('CheckoutContainer y consistencia del pedido', () => {
         expect(funciones.confirmarPedido).not.toHaveBeenCalled()
         expect(screen.getByText('Cambió el inventario. Revisa las cantidades de tu carrito.')).toBeInTheDocument()
 
-        // Si falla la escritura del inventario, no se confirma ninguna orden
+        // Si el servidor rechaza el pedido, se conserva el carrito
         cleanup()
         vi.clearAllMocks()
         funciones.cantidad = 1
-        funciones.actualizarProductos.mockReturnValueOnce(false).mockReturnValueOnce(true)
+        funciones.confirmarPedido.mockResolvedValueOnce(null)
         montarCheckout()
         await confirmarFormulario()
-        expect(funciones.confirmarPedido).not.toHaveBeenCalled()
+        expect(funciones.confirmarPedido).toHaveBeenCalledTimes(1)
         expect(funciones.vaciarCarrito).not.toHaveBeenCalled()
         expect(screen.getByText('No se pudo completar el pedido')).toBeInTheDocument()
 
@@ -162,23 +157,6 @@ describe('CheckoutContainer y consistencia del pedido', () => {
         expect(funciones.confirmarPedido).not.toHaveBeenCalled()
         expect(funciones.actualizarProductos).not.toHaveBeenCalled()
         expect(screen.getByText('Revisa las cantidades y los precios de tu carrito.')).toBeInTheDocument()
-
-        // Ante una excepción al guardar y restaurar el inventario, se informa el bloqueo
-        cleanup()
-        vi.clearAllMocks()
-        funciones.precio = 12000
-        funciones.actualizarProductos.mockImplementationOnce(() => {
-            throw new Error('No hay espacio para guardar el inventario')
-        }).mockImplementationOnce(() => {
-            throw new Error('No hay espacio para restaurar el inventario')
-        })
-        montarCheckout()
-        await confirmarFormulario()
-        expect(funciones.confirmarPedido).not.toHaveBeenCalled()
-        expect(screen.getByText(
-            'No se completó el pedido. Verifica el inventario antes de reintentar.'
-        )).toBeInTheDocument()
-        expect(funciones.vaciarCarrito).not.toHaveBeenCalled()
 
         // Un carrito vacío se rechaza antes de validar o modificar el inventario
         cleanup()

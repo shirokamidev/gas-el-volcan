@@ -5,7 +5,7 @@ import { MemoryRouter } from 'react-router-dom'
 import ItemCarrito from './ItemCarrito'
 
 const articulo = {
-    id: 408, codigo: 'CL408', nombre: 'Cilindro de prueba', categoria: 'cilindros',
+    id: 408, codigo: 'CL408', nombre: 'Cilindro de prueba', categoria: '1',
     imagen: '/images/productos/cilindros/cilindro-5kg.svg', precioUnitarioVenta: 6500,
     precioResidencial: 6500, precioComercial: 6000, stock: 1, cantidad: 1,
     mensajeStock: '1 disponible', alertaStock: true

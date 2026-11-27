@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import { Mail, Eye, Search } from 'lucide-react'
+import LayoutAdmin from '../templates/LayoutAdmin'
 import '../../assets/css/pages/admin-reportes.css'
 import '../../assets/css/pages/admin-pedidos.css'
 import '../../assets/css/pages/admin-contactos.css'
@@ -8,6 +9,7 @@ import '../../assets/css/pages/admin-contactos.css'
 function AdminContactosContenido({ contactos, filtrados, busqueda, setBusqueda, estado, setEstado,
     detalle, seleccionar, respuesta, setRespuesta, guardar, mensaje, error, cargando, guardando, cargar }) {
     return (
+        <LayoutAdmin titulo="Mensajes de contacto" descripcion="Consulta y responde los mensajes enviados desde la tienda.">
             <div className="panel-nuevo admin-ordenes-contenido admin-contactos">
                 <div className="admin-ordenes-superior">
                     <span className="etiqueta-capsula"><Mail size={16} /> {contactos.length} MENSAJES REGISTRADOS</span>
@@ -22,8 +24,8 @@ function AdminContactosContenido({ contactos, filtrados, busqueda, setBusqueda, 
                     </select>
                     <button type="button" className="boton boton-azul" disabled={cargando || guardando} onClick={cargar}>Actualizar</button>
                 </div>
-                {error && <p className="mensaje-estado-formulario error activo" role="alert">{error}</p>}
-                {mensaje && <p className="mensaje-estado-formulario exito activo" role="status">{mensaje}</p>}
+                {error && <p className="text-danger" role="alert">{error}</p>}
+                {mensaje && <p className="text-success" role="status">{mensaje}</p>}
                 {cargando && <p role="status">Cargando mensajes...</p>}
                 {!cargando && filtrados.length === 0 && <p>No hay mensajes para mostrar.</p>}
                 <div className="tabla-ordenes-scroll">
@@ -73,6 +75,7 @@ function AdminContactosContenido({ contactos, filtrados, busqueda, setBusqueda, 
                     </table>
                 </div>
             </div>
+        </LayoutAdmin>
     )
 }
 

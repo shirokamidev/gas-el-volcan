@@ -1,4 +1,4 @@
-import { createContext, useState, useEffect, useContext, useMemo } from 'react'
+import { createContext, useState, useContext, useMemo, useRef } from 'react'
 import { useProductos } from './ProductosContext'
 import { agregarProducto, restarUnidad, sumarUnidad, eliminarProducto } from '../utils/operacionesCarrito'
 import { cargarCarrito, guardarCarrito } from '../services/almacenamientoCarrito'
@@ -10,57 +10,60 @@ export function useCarrito() {
     return useContext(CarritoContext)
 }
 
-// Carrito e inventario
 export function CarritoProvider({ children }) {
     const { productos } = useProductos()
     const [carritoGuardado, setCarrito] = useState(cargarCarrito)
-    const carrito = useMemo(() => carritoGuardado.map(item => {
-        const producto = productos.find(actual => actual.id === item.id)
-        if (!producto) return null
-        if (producto.stock < 1) return null
-        const cantidad = Math.min(item.cantidad, producto.stock)
-        return { ...producto, cantidad, precioUnitarioVenta: obtenerPrecioVenta(producto) }
-    }).filter(Boolean), [carritoGuardado, productos])
+    const guardado = useRef(carritoGuardado)
+    const cola = useRef(Promise.resolve())
 
-    useEffect(() => {
-        guardarCarrito(carrito)
-    }, [carrito])
+    function completar(items) {
+        return items.map(item => {
+            const producto = productos.find(actual => actual.id === item.id)
+            if (!producto || producto.stock < 1 || !Number.isInteger(item.cantidad) || item.cantidad < 1) return null
+            return { ...producto, cantidad: Math.min(item.cantidad, producto.stock), precioUnitarioVenta: obtenerPrecioVenta(producto) }
+        }).filter(Boolean)
+    }
 
+    const carrito = useMemo(() => completar(carritoGuardado), [carritoGuardado, productos])
     const totalItems = carrito.reduce((total, item) => total + item.cantidad, 0)
 
-    function agregarAlCarrito(idProducto, cantidadAgregada = 1) {
+    function modificar(operacion) {
+        cola.current = cola.current.then(async () => {
+            try {
+                const datos = operacion(completar(guardado.current))
+                guardado.current = await guardarCarrito(datos)
+                setCarrito(guardado.current)
+                return true
+            } catch (error) {
+                window.alert('No se pudo actualizar el carrito. Revisa el stock o la conexión.')
+                return false
+            }
+        })
+        return cola.current
+    }
+
+    async function agregarAlCarrito(idProducto, cantidadAgregada = 1) {
         const producto = productos.find(item => item.id === idProducto)
         if (!producto || producto.stock < 1) return
         const solicitada = Math.min(Math.max(1, cantidadAgregada), producto.stock)
-        setCarrito(actual => agregarProducto(actual, producto, solicitada, idProducto))
-        window.alert(`${producto.nombre} agregado al carrito exitosamente.`)
+        const exito = await modificar(actual => agregarProducto(actual, producto, solicitada, idProducto))
+        if (exito) window.alert(`${producto.nombre} agregado al carrito exitosamente.`)
     }
 
     function restarCantidad(idProducto) {
-        setCarrito(actual => restarUnidad(actual, idProducto))
+        return modificar(actual => restarUnidad(actual, idProducto))
     }
 
     function sumarCantidad(idProducto) {
-        const producto = productos.find(item => item.id === idProducto)
-        if (!producto) return
-
-        setCarrito(actual => {
-            const actualizado = actual.map(item => {
-                if (item.id === idProducto) {
-                    return { ...item, stock: producto.stock }
-                }
-                return item
-            })
-            return sumarUnidad(actualizado, idProducto)
-        })
+        return modificar(actual => sumarUnidad(actual, idProducto))
     }
 
     function eliminarDelCarrito(idProducto) {
-        setCarrito(actual => eliminarProducto(actual, idProducto))
+        return modificar(actual => eliminarProducto(actual, idProducto))
     }
 
     function vaciarCarrito() {
-        setCarrito([])
+        return modificar(() => [])
     }
 
     return <CarritoContext.Provider value={{ carrito, totalItems, agregarAlCarrito, restarCantidad, sumarCantidad, eliminarDelCarrito, vaciarCarrito }}>{children}</CarritoContext.Provider>

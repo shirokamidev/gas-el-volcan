@@ -31,10 +31,10 @@ vi.mock('react-leaflet', () => ({
     })
 }))
 
-const norte = { id: 'a', nombre: 'Sucursal Centro Chillán', region: 'nuble', zonaId: 10, posicion: [-36.6, -72.1], referencia: 'Av. Libertad 321' }
-const sur = { id: 'b', nombre: 'Sucursal Bulnes', region: 'nuble', zonaId: 10, posicion: [-36.7, -72.2], referencia: 'Av. O’Higgins 715' }
+const norte = { id: 'a', nombre: 'Sucursal Centro Chillán', region: 'Región de Ñuble', zonaId: 10, posicion: [-36.6, -72.1], referencia: 'Av. Libertad 321' }
+const sur = { id: 'b', nombre: 'Sucursal Bulnes', region: 'Región de Ñuble', zonaId: 10, posicion: [-36.7, -72.2], referencia: 'Av. O’Higgins 715' }
 const inicial = {
-    regionSeleccionada: 'nuble', zonaSeleccionada: null, puntoSeleccionado: null,
+    regionSeleccionada: 'Región de Ñuble', zonaSeleccionada: null, puntoSeleccionado: null,
     versionSeleccion: 1, puntosVisibles: [norte, sur], puntosVolcan: [norte, sur],
     zonasVolcan: [], centroMapaVolcan: [-36.6, -72.1]
 }
@@ -74,7 +74,7 @@ describe('Mapa de puntos de atención y selección geográfica', () => {
 
         // Si la región no contiene sucursales, se conserva la vista general del mapa
         rerender(<MapaSucursales {...inicial}
-            regionSeleccionada="biobio"
+            regionSeleccionada="Región del Biobío"
             puntoSeleccionado={null}
             zonaSeleccionada={null}
             puntosVolcan={[norte]}

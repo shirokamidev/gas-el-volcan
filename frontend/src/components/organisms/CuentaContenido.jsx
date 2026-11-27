@@ -1,4 +1,5 @@
-import { AVISO_NOVEDADES } from '../../utils/mensajesPreferencias'
+import useEstadoServicios from '../../hooks/useEstadoServicios'
+import ServicioNoDisponible from '../molecules/ServicioNoDisponible'
 import IconoBasurero from '../atoms/IconoBasurero'
 import { Link } from 'react-router-dom'
 import { MapPin, Pencil, Eye, ReceiptText } from 'lucide-react'
@@ -10,6 +11,7 @@ import ComprobanteCuenta from './ComprobanteCuenta'
 import EtiquetaEstado from '../atoms/EtiquetaEstado'
 import { formatearPrecio } from '../../utils/formatearPrecio'
 import { mostrarComuna, mostrarRegion } from '../../utils/formatearUbicacion'
+import { AVISO_NOVEDADES } from '../../utils/mensajesPreferencias'
 
 // Datos personales y pedidos de la cuenta
 function CuentaContenido({
@@ -17,9 +19,15 @@ function CuentaContenido({
     eliminarCuenta, direcciones, direccion, cambiarDireccion, comunas,
     regionesVolcan, guardarDireccion, quitarDireccion, comenzarEdicionDireccion,
     editandoDireccion, erroresDireccion, mostrarAvisoDireccion = false, preferencia, setPreferencia,
-    guardarPreferencias, preferenciaGuardada = true, mensaje, pedidosCliente, pedidoAbierto,
+    guardarPreferencias, preferenciaGuardada, mensaje, pedidosCliente, pedidoAbierto,
     alternarPedido, textoPedido, comprobanteAbierto, alternarComprobante
 }) {
+    const fallos = useEstadoServicios()
+    const falloPedidos = fallos.venta || fallos.pago || fallos.logistica
+    let estadoPreferencia = 'Desactivada'
+    if (usuarioActual.novedades === true) {
+        estadoPreferencia = 'Activada'
+    }
     const tieneDireccion = direcciones.length > 0
     const mostrarFormularioDireccion = !tieneDireccion || editandoDireccion
     let mensajeDireccion = mensaje
@@ -46,7 +54,8 @@ function CuentaContenido({
                         {seccion === 'seguridad' && (
                             <FormularioSeguridad onCambiar={cambiarPassword} onEliminar={eliminarCuenta} permitirEliminar />
                         )}
-                        {seccion === 'direcciones' && (
+                        {seccion === 'direcciones' && fallos.logistica && <ServicioNoDisponible mensaje={fallos.logistica} />}
+                        {seccion === 'direcciones' && !fallos.logistica && (
                             <section className="cuenta-seccion">
                                 <div className="cuenta-titulo">
                                     <h1>Mi dirección</h1>
@@ -121,14 +130,16 @@ function CuentaContenido({
                                         <input type="checkbox" checked={preferencia} onChange={evento => setPreferencia(evento.target.checked)} />
                                         <span>Deseo recibir novedades y promociones en mi correo electrónico.</span>
                                     </label>
-                                    <p className="small text-secondary mt-3">{AVISO_NOVEDADES}</p>
+                                    <p className="small text-secondary mt-3">Preferencia guardada: <strong>{estadoPreferencia}</strong></p>
+                                    <p className="small text-secondary">{AVISO_NOVEDADES}</p>
                                     {mensaje && preferenciaGuardada && <p className="cuenta-mensaje-exito" role="status">{mensaje}</p>}
                                     {mensaje && !preferenciaGuardada && <p className="mensaje-error-rectangulo" role="alert">{mensaje}</p>}
                                     <button type="submit" className="boton boton-azul">GUARDAR PREFERENCIAS</button>
                                 </form>
                             </section>
                         )}
-                        {seccion === 'pedidos' && (
+                        {seccion === 'pedidos' && falloPedidos && <ServicioNoDisponible mensaje={falloPedidos} />}
+                        {seccion === 'pedidos' && !falloPedidos && (
                             <section className="cuenta-seccion cuenta-pedidos">
                                 <div className="cuenta-titulo">
                                     <h1>Mis compras</h1>

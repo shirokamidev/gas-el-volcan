@@ -15,8 +15,8 @@ function mostrar(errores, datosFormulario = datos) {
             datos={datosFormulario}
             errores={errores}
             mensajeRegistro=""
-            comunasDisponibles={[{ valor: 'chillan', texto: 'Chillán' }]}
-            regionesVolcan={[{ valor: 'nuble', texto: 'Ñuble' }, { valor: 'biobio', texto: 'Biobío' }]}
+            comunasDisponibles={[{ valor: 'Chillán', texto: 'Chillán' }]}
+            regionesVolcan={[{ valor: 'Región de Ñuble', texto: 'Ñuble' }, { valor: 'Región del Biobío', texto: 'Biobío' }]}
             actualizarCampo={acciones.actualizarCampo}
             validarCampo={acciones.validarCampo}
             handleRegistro={acciones.handleRegistro}
@@ -28,7 +28,7 @@ function mostrar(errores, datosFormulario = datos) {
 describe('Registro y lectura de errores', () => {
     // Correcta: Se comprueba el formulario completo desde la escritura hasta el envío
     it('Correcta: Valida RUT y conecta todos los campos necesarios para registrar una cuenta', () => {
-        const acciones = mostrar({ rutRegistro: 'El RUT es obligatorio.' }, { ...datos, regionRegistro: 'nuble' })
+        const acciones = mostrar({ rutRegistro: 'El RUT es obligatorio.' }, { ...datos, regionRegistro: 'Región de Ñuble' })
         expect(screen.getByLabelText(/RUT/)).toHaveAttribute('aria-invalid', 'true')
         expect(screen.getByText('El RUT es obligatorio.')).toBeInTheDocument()
         fireEvent.change(screen.getByLabelText(/RUT/), { target: { value: '19011022K' } })
@@ -37,13 +37,13 @@ describe('Registro y lectura de errores', () => {
         fireEvent.change(screen.getByLabelText(/Apellido Paterno/), { target: { value: 'Rojas' } })
         fireEvent.change(screen.getByLabelText(/Correo Electrónico/), { target: { value: 'elena.rojas@gmail.com' } })
         fireEvent.change(screen.getByLabelText(/Teléfono \(Opcional\)/), { target: { value: '912345678' } })
-        fireEvent.change(screen.getByLabelText(/^Región/), { target: { value: 'biobio' } })
-        fireEvent.change(screen.getByLabelText(/^Comuna/), { target: { value: 'chillan' } })
+        fireEvent.change(screen.getByLabelText(/^Región/), { target: { value: 'Región del Biobío' } })
+        fireEvent.change(screen.getByLabelText(/^Comuna/), { target: { value: 'Chillán' } })
         fireEvent.change(screen.getByLabelText(/Calle y Número/), { target: { value: 'Las Flores 100' } })
         fireEvent.click(screen.getByRole('checkbox'))
         fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
         expect(acciones.actualizarCampo).toHaveBeenCalledWith('rutRegistro', '19011022K')
-        expect(acciones.actualizarCampo).toHaveBeenCalledWith('regionRegistro', 'biobio')
+        expect(acciones.actualizarCampo).toHaveBeenCalledWith('regionRegistro', 'Región del Biobío')
         expect(acciones.actualizarCampo).toHaveBeenCalledWith('terminosRegistro', true)
         expect(acciones.validarCampo).toHaveBeenCalledWith('rutRegistro')
         expect(acciones.handleRegistro).toHaveBeenCalledTimes(1)

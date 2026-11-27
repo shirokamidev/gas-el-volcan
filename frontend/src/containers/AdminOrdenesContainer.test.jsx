@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import AdminOrdenesContainer from './AdminOrdenesContainer'
 
-const funciones = vi.hoisted(() => ({ cambiarEstado: vi.fn(() => true), ordenes: [{ numero: 'GV-706550-630663', cliente: 'Ana Soto', rut: '123456785', etapa: 0 }] }))
+const funciones = vi.hoisted(() => ({ cambiarEstado: vi.fn(() => true), ordenes: [{ id: 1, numero: 'GV-706550-630663', cliente: 'Ana Soto', rut: '123456785', etapa: 0 }] }))
 vi.mock('../context/OrdenesContext', () => ({
     useOrdenes: () => ({
         ordenes: funciones.ordenes,
@@ -24,7 +24,7 @@ describe('Filtrado y transición de órdenes administrativas', () => {
         render(<AdminOrdenesContainer />)
         await userEvent.type(screen.getByRole('textbox', { name: 'Buscar pedidos' }), '123456785')
         await userEvent.click(screen.getByRole('button', { name: 'Ana Soto' }))
-        expect(funciones.cambiarEstado).toHaveBeenCalledWith('GV-706550-630663', expect.any(String), 2)
+        expect(funciones.cambiarEstado).toHaveBeenCalledWith(1, expect.any(String), 2)
         expect(screen.getByRole('status')).toHaveTextContent('GV-706550-630663')
     })
 

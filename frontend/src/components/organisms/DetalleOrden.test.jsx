@@ -31,7 +31,7 @@ describe('Información y seguimiento de una orden', () => {
         render(<MemoryRouter><DetalleOrden orden={{ ...orden, estado: 'Pedido recibido', etapa: 0 }} /></MemoryRouter>)
         expect(screen.getByText('¡Pedido recibido!')).toBeInTheDocument()
         cleanup()
-        render(<MemoryRouter><DetalleOrden orden={{ ...orden, comuna: 'chillan', region: 'nuble', estado: 'Pedido recibido', etapa: 0 }} mostrarAvisoComprobante /></MemoryRouter>)
+        render(<MemoryRouter><DetalleOrden orden={{ ...orden, comuna: 'Chillán', region: 'Región de Ñuble', estado: 'Pedido recibido', etapa: 0 }} mostrarAvisoComprobante /></MemoryRouter>)
         expect(screen.getByText('Calle Volcán 125, Chillán')).toBeInTheDocument()
         expect(screen.queryByText('¿Quieres revisar tu boleta?')).not.toBeInTheDocument()
         cleanup()

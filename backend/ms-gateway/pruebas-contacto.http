@@ -1,0 +1,164 @@
+# REST Client: conservar las cookies de las respuestas y ejecutar las peticiones en orden.
+# Pruebas REST de contacto a través del Gateway
+# Ejecutar las peticiones en orden con REST Client
+@base = http://localhost:8080/api/v1
+@claveDemo = REEMPLAZAR_LOCALMENTE
+@claveAdmin = REEMPLAZAR_LOCALMENTE
+# Después de enviar el POST de creación, copia el id y el código de la respuesta aquí
+@idNuevoContacto = 2
+@codigoNuevoContacto = 00000000-0000-0000-0000-000000000000
+@idContactoCliente = 1
+@codigoEjemplo = 7K9M2X4R8T6D3F5H2Q9W
+
+### Registrar un mensaje público (201)
+POST {{base}}/contactos
+Content-Type: application/json
+
+{
+    "nombre": "Prueba local",
+    "correo": "prueba.volcan@example.com",
+    "telefono": "912345678",
+    "asunto": "consulta",
+    "mensaje": "Necesito información sobre el despacho."
+}
+
+### Consultar el mensaje de ejemplo con su código privado (200)
+POST {{base}}/contactos/seguimiento
+Content-Type: application/json
+
+{
+    "codigo": "{{codigoEjemplo}}"
+}
+
+### Consultar el mensaje pendiente con el código copiado del POST (200)
+POST {{base}}/contactos/seguimiento
+Content-Type: application/json
+
+{
+    "codigo": "{{codigoNuevoContacto}}"
+}
+
+### Rechazar datos incompletos (400)
+POST {{base}}/contactos
+Content-Type: application/json
+
+{
+    "nombre": "Prueba",
+    "asunto": "consulta",
+    "mensaje": "Prueba local"
+}
+
+### Rechazar teléfono vacío (400)
+POST {{base}}/contactos
+Content-Type: application/json
+
+{
+    "nombre": "Camila Soto Miranda",
+    "correo": "csoto.miranda@gmail.com",
+    "telefono": "",
+    "asunto": "consulta",
+    "mensaje": "Consulta de prueba."
+}
+
+### Rechazar código inexistente (404)
+POST {{base}}/contactos/seguimiento
+Content-Type: application/json
+
+{
+    "codigo": "00000000-0000-0000-0000-000000000000"
+}
+
+### Rechazar consulta administrativa sin sesión (401)
+GET {{base}}/contactos
+
+### Iniciar sesión como cliente
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "csoto.miranda@gmail.com",
+    "password": "{{claveDemo}}"
+}
+
+### Registrar un mensaje con todos los datos de Camila (201)
+POST {{base}}/contactos
+Content-Type: application/json
+
+{
+    "nombre": "Camila Soto Miranda",
+    "correo": "csoto.miranda@gmail.com",
+    "telefono": "971283940",
+    "asunto": "consulta",
+    "mensaje": "Necesito información sobre los horarios de despacho."
+}
+
+### Cerrar sesión del cliente (204)
+POST {{base}}/accesos/logout
+
+### Iniciar sesión de administrador
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "roc.contreras@profesor.duoc.cl",
+    "password": "{{claveAdmin}}"
+}
+
+### Listar los mensajes (200)
+GET {{base}}/contactos
+
+### Consultar el mensaje de Camila (200, actualizar idContactoCliente con el POST correspondiente)
+GET {{base}}/contactos/{{idContactoCliente}}
+
+### Consultar el detalle (200)
+GET {{base}}/contactos/{{idNuevoContacto}}
+
+### Responder el mensaje (201)
+POST {{base}}/contactos/{{idNuevoContacto}}/respuesta
+Content-Type: application/json
+
+{
+    "mensaje": "Nuestro equipo puede ayudarte con el despacho."
+}
+
+### Comprobar que no se puede responder dos veces (409)
+POST {{base}}/contactos/{{idNuevoContacto}}/respuesta
+Content-Type: application/json
+
+{
+    "mensaje": "Segunda respuesta de prueba."
+}
+
+### Cerrar sesión administrativa
+POST {{base}}/accesos/logout
+
+### Consultar la respuesta como remitente sin iniciar sesión (200)
+POST {{base}}/contactos/seguimiento
+Content-Type: application/json
+
+{
+    "codigo": "{{codigoNuevoContacto}}"
+}
+
+### Iniciar sesión de vendedor
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "seb.munoz@gmail.com",
+    "password": "{{claveDemo}}"
+}
+
+### Rechazar acceso de vendedor (403)
+GET {{base}}/contactos
+
+### Rechazar respuesta de vendedor (403)
+POST {{base}}/contactos/{{idNuevoContacto}}/respuesta
+Content-Type: application/json
+
+{
+    "mensaje": "Prueba de permiso."
+}
+
+### Cerrar sesión de vendedor
+POST {{base}}/accesos/logout

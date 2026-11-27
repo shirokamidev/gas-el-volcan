@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import SucursalesContainer from './SucursalesContainer'
-import { puntosVolcan } from '../data/sucursalesData'
+import { puntosVolcan } from '../services/sucursalesApi'
 
 vi.mock('./MapaSucursalesContainer', () => ({
     default: () => <p>Mapa de sucursales</p>
@@ -11,7 +11,7 @@ vi.mock('../components/organisms/SucursalesContenido', () => ({ default: propied
     <output data-testid="zona">{propiedades.zonaSeleccionada || 'ninguna'}</output>
     <output data-testid="punto">{propiedades.puntoSeleccionado || 'ninguno'}</output>
     <button onClick={() => propiedades.seleccionarPunto(puntosVolcan[0])}>Seleccionar punto</button>
-    <button onClick={() => propiedades.cambiarRegion('biobio')}>Elegir Biobío</button>
+    <button onClick={() => propiedades.cambiarRegion('Región del Biobío')}>Elegir Biobío</button>
     <button onClick={propiedades.regresarListado}>Volver a zonas</button>
     <button onClick={() => propiedades.cambiarComuna({ target: { value: puntosVolcan[0].comuna } })}>Cambiar comuna</button>
     <button onClick={() => propiedades.cambiarRegion(puntosVolcan[0].region)}>Región del punto</button>
@@ -66,6 +66,6 @@ describe('Selección sincronizada de sucursales y zonas de atención', () => {
     it('Incorrecta: Sincroniza la selección al recibir otra búsqueda desde la portada', () => {
         const { rerender } = render(<SucursalesContainer terminoBusqueda="Chillán" />)
         rerender(<SucursalesContainer terminoBusqueda="Concepción" />)
-        expect(screen.getByTestId('region')).toHaveTextContent('biobio')
+        expect(screen.getByTestId('region')).toHaveTextContent('Región del Biobío')
     })
 })

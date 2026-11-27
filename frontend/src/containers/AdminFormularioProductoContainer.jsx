@@ -42,7 +42,7 @@ function AdminFormularioProductoContainer({ edicion = false }) {
         setErrorGeneral('')
     }
 
-    function guardar(evento) {
+    async function guardar(evento) {
         evento.preventDefault()
         const resultado = validarProductoAdmin(datos)
         setErrores(resultado)
@@ -70,17 +70,16 @@ function AdminFormularioProductoContainer({ edicion = false }) {
             codigo: datos.codigo.trim().toUpperCase(),
             nombre: datos.nombre.trim(),
             descripcion: datos.descripcion.trim(),
-            imagen: datos.imagen.trim()
+            imagen: datos.imagen.trim() || "/images/productos/sin-imagen.svg"
         }
         const numericos = ['precioResidencial', 'precioComercial', 'stock', 'stockCritico']
         numericos.forEach(campo => {
             limpio[campo] = Number(datos[campo])
         })
 
-        if (!limpio.imagen) limpio.imagen = '/images/productos/sin-imagen.svg'
-
-        if (!guardarProducto(limpio)) {
-            setErrorGeneral('No fue posible guardar el producto en este navegador.')
+        let mensajeServidor = ''
+        if (!await guardarProducto(limpio, mensaje => { mensajeServidor = mensaje })) {
+            setErrorGeneral(mensajeServidor || 'No fue posible guardar el producto en el servidor.')
             return
         }
         navegar('/admin/productos')

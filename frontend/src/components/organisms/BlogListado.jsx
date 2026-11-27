@@ -37,8 +37,8 @@ function BlogListado({ busqueda, setBusqueda, categoria, setCategoria, fecha, se
                             <label htmlFor="categoria-blog">Categoría</label>
                             <select id="categoria-blog" value={categoria} onChange={evento => setCategoria(evento.target.value)}>
                                 <option value="todos">Todas las categorías</option>
-                                <option value="negocio">Nuestro Negocio</option>
-                                <option value="comunidad">Comunidad</option>
+                                <option value="1">Nuestro Negocio</option>
+                                <option value="2">Comunidad</option>
                             </select>
                         </div>
                         <div className="grupo-filtro">

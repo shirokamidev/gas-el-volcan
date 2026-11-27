@@ -1,70 +1,74 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { cargarOrdenes, crearNumeroOrden, guardarOrdenes } from '../services/almacenamientoOrdenes'
-import { duracionRecorrido } from '../data/recorridosData'
-import { patenteAsignada } from '../utils/identificacionVehiculo'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { useAuth } from '../hooks/useAuth'
+import { useProductos } from './ProductosContext'
+import { cargarOrdenes } from '../services/almacenamientoOrdenes'
+import { solicitar } from '../services/api'
+import { establecerDatos } from '../services/ordenesApi'
 
 const OrdenesContext = createContext(null)
 
-// Pedidos de clientes y administración
 export function OrdenesProvider({ children }) {
+    const { usuarioActual } = useAuth()
+    const { recargarProductos } = useProductos()
     const [ordenes, setOrdenes] = useState(cargarOrdenes)
+    const consultando = useRef(false)
+    const sesionActual = useRef(usuarioActual)
+    sesionActual.current = usuarioActual
 
-    const confirmarPedido = useCallback(datos => {
-        const numero = crearNumeroOrden(ordenes)
-        const pedido = { ...datos, id: Math.max(0, ...ordenes.map(orden => orden.id)) + 1, numero, fecha: new Date().toISOString(), estado: 'Pedido recibido', etapa: 0, inicioRecorrido: null }
-        const actualizadas = [pedido, ...ordenes]
-        if (!guardarOrdenes(actualizadas)) return null
-        setOrdenes(actualizadas)
-        return pedido
-    }, [ordenes])
-
-    const cambiarEstado = useCallback((numero, estado, etapa) => {
-        const estadosPermitidos = ['Pedido recibido', 'Preparando pedido', 'En camino', 'Entregado']
-        if (!Number.isSafeInteger(etapa) || etapa < 0 || etapa >= estadosPermitidos.length || estadosPermitidos[etapa] !== estado) return false
-        const actualizadas = ordenes.map(orden => {
-            if (orden.numero !== numero) return orden
-            let inicioRecorrido = null
-            let vehiculo = orden.vehiculo
-            if (etapa === 2) {
-                inicioRecorrido = orden.inicioRecorrido || Date.now()
-                if (!vehiculo || /^GV-\d{2}$/.test(vehiculo)) vehiculo = patenteAsignada(orden)
+    const cargar = useCallback(async () => {
+        if (!usuarioActual) {
+            setOrdenes([])
+            return
+        }
+        if (consultando.current) {
+            return
+        }
+        consultando.current = true
+        try {
+            const datos = await solicitar('/pedidos')
+            if (sesionActual.current !== usuarioActual) {
+                return
             }
-            return { ...orden, estado, etapa, inicioRecorrido, vehiculo }
-        })
-        if (!guardarOrdenes(actualizadas)) return false
-        setOrdenes(actualizadas)
-        return true
-    }, [ordenes])
-
-    // Sincroniza cambios hechos desde la administración en otra pestaña
-    useEffect(() => {
-        function sincronizar(evento) {
-            if (evento.key !== 'ordenesVolcan') return
-            setOrdenes(cargarOrdenes())
+            establecerDatos(datos)
+            setOrdenes(datos)
+        } catch (error) {
+            if (sesionActual.current === usuarioActual) setOrdenes([])
+        } finally {
+            consultando.current = false
         }
-        window.addEventListener('storage', sincronizar)
-        return () => window.removeEventListener('storage', sincronizar)
-    }, [])
+    }, [usuarioActual])
 
-    // Actualización automática de los pedidos en camino
     useEffect(() => {
-        function revisarEntregas() {
-            setOrdenes(actuales => {
-                let hayCambios = false
-                const nuevas = actuales.map(orden => {
-                    if (orden.etapa !== 2 || !orden.inicioRecorrido) return orden
-                    if (Date.now() - orden.inicioRecorrido < duracionRecorrido) return orden
-                    hayCambios = true
-                    return { ...orden, etapa: 3, estado: 'Entregado', fechaEntrega: new Date().toISOString() }
-                })
-                if (!hayCambios) return actuales
-                if (!guardarOrdenes(nuevas)) return actuales
-                return nuevas
-            })
-        }
-        revisarEntregas()
-        const intervalo = window.setInterval(revisarEntregas, 1000)
+        setOrdenes(cargarOrdenes())
+        cargar()
+        const intervalo = window.setInterval(cargar, 5000)
         return () => window.clearInterval(intervalo)
+    }, [cargar])
+
+    const confirmarPedido = useCallback(async datos => {
+        try {
+            const pedido = await solicitar('/pedidos', 'POST', datos)
+            setOrdenes(actuales => [pedido, ...actuales])
+            await recargarProductos().catch(() => {})
+            return pedido
+        } catch (error) {
+            return null
+        }
+    }, [recargarProductos])
+
+    const cambiarEstado = useCallback(async (idPedido, estado, etapa) => {
+        try {
+            const pedido = await solicitar(`/pedidos/${idPedido}/estado`, 'PUT', { etapa })
+            setOrdenes(actuales => actuales.map(orden => {
+                if (orden.id === idPedido) {
+                    return pedido
+                }
+                return orden
+            }))
+            return true
+        } catch (error) {
+            return false
+        }
     }, [])
 
     const valor = useMemo(() => ({ ordenes, confirmarPedido, cambiarEstado }), [ordenes, confirmarPedido, cambiarEstado])

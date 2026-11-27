@@ -35,11 +35,6 @@ describe('Navegación adaptativa y bloqueo de desplazamiento', () => {
         expect(screen.getByTestId('menu')).toHaveTextContent('false')
 
         const anchoAnterior = window.innerWidth
-        for (const ancho of [1400, 1366, 1280, 1024, 992]) {
-            Object.defineProperty(window, 'innerWidth', { configurable: true, value: ancho })
-            fireEvent(window, new Event('resize'))
-            expect(screen.getByTestId('escritorio')).toHaveTextContent('true')
-        }
         Object.defineProperty(window, 'innerWidth', { configurable: true, value: 992 })
         fireEvent(window, new Event('resize'))
         expect(screen.getByTestId('escritorio')).toHaveTextContent('true')

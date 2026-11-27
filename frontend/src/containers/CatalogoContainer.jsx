@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useProductos } from '../context/ProductosContext'
-import { cargarCategorias } from '../services/categoriasLocales'
+import { cargarCategorias } from '../services/gestionCategorias'
 import { normalizarTexto } from '../utils/normalizarTexto'
 import { filtrarProductos } from '../utils/filtrarProductos'
 import CatalogoContenido from '../components/organisms/CatalogoContenido'
@@ -27,7 +27,7 @@ function CatalogoContainer() {
     // Productos que coinciden con los filtros seleccionados
     const productosFiltrados = useMemo(() =>
         filtrarProductos(productosData, categoriaAplicada, busquedaActiva),
-    [categoriaAplicada, busquedaActiva])
+    [productosData, categoriaAplicada, busquedaActiva])
 
     // Aplica la búsqueda escrita por el usuario y comprueba sus coincidencias
     const handleBuscar = (evento) => {
@@ -95,6 +95,11 @@ function CatalogoContainer() {
 
     // Abre la impresión del catálogo desde el navegador
     const handleImprimir = () => {
+        if (productosFiltrados.length === 0) {
+            window.alert('No hay productos disponibles para imprimir.')
+            return
+        }
+
         window.print()
     }
 

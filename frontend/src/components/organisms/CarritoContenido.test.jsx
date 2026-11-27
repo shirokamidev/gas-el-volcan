@@ -18,7 +18,7 @@ vi.mock('../../context/CarritoContext', () => ({
 }))
 
 const cilindro = {
-    id: 8, codigo: 'CL008', nombre: 'Cilindro 5 kg', categoria: 'cilindros',
+    id: 8, codigo: 'CL008', nombre: 'Cilindro 5 kg', categoria: '1',
     imagen: '/images/productos/cilindros/cilindro-5kg.svg',
     precioResidencial: 9000, precioComercial: 8500, precioUnitarioVenta: 9000,
     cantidad: -2, stock: 4

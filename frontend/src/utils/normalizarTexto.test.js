@@ -5,7 +5,7 @@ describe('Búsqueda tolerante a tildes y datos invisibles', () => {
     // Correcta: Una búsqueda por nombre debe producir el mismo criterio con o sin tildes
     it('Correcta: Normaliza mayúsculas, acentos y espacios antes de filtrar productos', () => {
         expect(normalizarTexto('  CILÍNDRO DE GAS  ')).toBe('cilindro de gas')
-        expect(normalizarTexto('ÑUBLE')).toBe('nuble')
+        expect(normalizarTexto('ÑUBLE')).toBe('Región de Ñuble')
         expect(normalizarTexto(null)).toBe('')
     })
 

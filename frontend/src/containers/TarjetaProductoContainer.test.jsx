@@ -11,7 +11,7 @@ vi.mock('../context/CarritoContext', () => ({
     })
 }))
 
-const producto = { id: 88, codigo: 'PR088', nombre: 'Cilindro 5 kg', descripcion: 'Gas de uso doméstico', categoria: 'cilindros', stock: 2, precioResidencial: 13000, precioComercial: 12500, imagen: '/gas.jpg' }
+const producto = { id: 88, codigo: 'PR088', nombre: 'Cilindro 5 kg', descripcion: 'Gas de uso doméstico', categoria: '1', stock: 2, precioResidencial: 13000, precioComercial: 12500, imagen: '/gas.jpg' }
 
 describe('Compra desde tarjeta de catálogo', () => {
     beforeEach(() => funciones.agregar.mockClear())

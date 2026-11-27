@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { Banknote, CheckCircle2, CreditCard, Landmark, Package } from 'lucide-react'
 import ResumenPedido from '../molecules/ResumenPedido'
 import { formatearPrecio } from '../../utils/formatearPrecio'
-import { diccionarioComunas } from '../../data/sucursalesData'
+import { diccionarioComunas } from '../../services/sucursalesApi'
+import { metodosPago } from '../../services/ventaApi'
 
 // Presenta el domicilio guardado, los medios de pago y el resumen de compra
 function CheckoutContenido({ datos, direccionGuardada = datos, usarOtraDireccion = false, cambiarDireccion = () => {}, comunas, regionesVolcan, confirmar, cambiarCampo, aceptado, setAceptado, errores, carrito, subtotal, descuento, despacho, total, mensaje }) {
@@ -88,8 +89,14 @@ function CheckoutContenido({ datos, direccionGuardada = datos, usarOtraDireccion
                         </div>
                         <h2 className="checkout-titulo-pago"><CreditCard size={23} aria-hidden="true" /> Medio de pago <span className="checkout-obligatorio">*</span></h2>
                         <div className="eleccion-pago">
-                            <label className="checkout-opcion-pago"><input type="radio" name="pago" checked={datos.medioPago === 'Pago al recibir'} onChange={() => cambiarCampo('medioPago', 'Pago al recibir')} /><Banknote size={19} aria-hidden="true" /><span>Pago al recibir</span></label>
-                            <label className="checkout-opcion-pago"><input type="radio" name="pago" checked={datos.medioPago === 'Transferencia bancaria'} onChange={() => cambiarCampo('medioPago', 'Transferencia bancaria')} /><Landmark size={19} aria-hidden="true" /><span>Transferencia bancaria</span></label>
+                            {metodosPago.map(metodo => (
+                                <label className="checkout-opcion-pago" key={metodo.id}>
+                                    <input type="radio" name="pago" checked={datos.medioPago === metodo.nombre} onChange={() => cambiarCampo('medioPago', metodo.nombre)} />
+                                    {metodo.nombre === 'Pago al recibir' && <Banknote size={19} aria-hidden="true" />}
+                                    {metodo.nombre !== 'Pago al recibir' && <Landmark size={19} aria-hidden="true" />}
+                                    <span>{metodo.nombre}</span>
+                                </label>
+                            ))}
                         </div>
                         <div className="checkout-condiciones">
                             <div className="aceptar-checkout">

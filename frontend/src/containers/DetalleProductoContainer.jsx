@@ -1,6 +1,7 @@
+import useEstadoServicios from '../hooks/useEstadoServicios'
 import { obtenerPrecioVenta } from '../utils/preciosOfertas'
 import { useProductos } from '../context/ProductosContext'
-import { cargarCategorias } from '../services/categoriasLocales'
+import { cargarCategorias } from '../services/gestionCategorias'
 import { useCarrito } from '../context/CarritoContext'
 import { formatearPrecio } from '../utils/formatearPrecio'
 import { obtenerLimiteCritico } from '../services/almacenamientoDatos'
@@ -12,6 +13,7 @@ import TarjetaProductoContainer from './TarjetaProductoContainer'
 function DetalleProductoContainer({ idProducto }) {
     const { productos: productosData } = useProductos()
     const { agregarAlCarrito } = useCarrito()
+    const fallos = useEstadoServicios()
     const producto = productosData.find((item) => item.id === Number(idProducto))
     let stockDisponible = 0
     let categoriaProducto = ''
@@ -38,6 +40,10 @@ function DetalleProductoContainer({ idProducto }) {
     const handleAgregar = () => {
         if (!producto || !Number.isSafeInteger(producto.stock) || producto.stock < 1) return
 
+        if (fallos.carrito || fallos.ofertas) {
+            window.alert('No es posible agregar productos al carrito temporalmente.')
+            return
+        }
         agregarAlCarrito(producto.id, cantidad)
     }
 

@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import DetalleBlogContenido from './DetalleBlogContenido'
 
-const noticia = { id: 8, titulo: 'Seguridad del gas en invierno', categoria: 'seguridad', nombreCategoria: 'Seguridad', fechaPublicacion: '10-10-2026', imagen: '/imagen.jpg', descripcionImagen: 'Cilindro azul' }
+const noticia = { id: 8, titulo: 'Seguridad del gas en invierno', categoria: 'seguridad', nombreCategoria: 'Seguridad', fechaPublicacion: '10-10-2026', imagen: '/imagen.jpg' }
 const contenido = [{ tipo: 'h2', texto: 'Consejos de seguridad' }, { tipo: 'lista', items: [{ texto: 'Revisar las conexiones' }, { texto: 'Ventilar los espacios' }] }, { tipo: 'p', texto: 'Se recomienda revisar el equipo.' }]
 
 describe('Lectura y distribución de los contenidos de un blog', () => {
@@ -21,10 +21,7 @@ describe('Lectura y distribución de los contenidos de un blog', () => {
         const bloques = [
             { tipo: 'p', texto: 'Introducción a la seguridad doméstica.' },
             ...contenido,
-            { tipo: 'p', fragmentos: [
-                { texto: 'Revise ', negrita: false },
-                { texto: 'las conexiones', negrita: true }
-            ] }
+            { tipo: 'p', texto: 'Revise **las conexiones**' }
         ]
         render(<MemoryRouter><DetalleBlogContenido noticia={noticia} contenido={bloques} compartir={compartir} /></MemoryRouter>)
         expect(screen.getByText('Introducción a la seguridad doméstica.')).toHaveClass('texto-intro')

@@ -4,8 +4,8 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import CheckoutContenido from './CheckoutContenido'
 
-const datos = { nombre: 'Ana Soto', telefono: '912345678', correo: 'ana.martinez@gmail.com', rut: '123456785', region: 'nuble', comuna: 'chillan', direccion: 'Calle Volcán 125', referencia: '', medioPago: 'Pago al recibir' }
-const props = { datos, comunas: [{ valor: 'chillan', texto: 'Chillán' }], regionesVolcan: [{ valor: 'nuble', texto: 'Ñuble' }], confirmar: vi.fn(evento => evento.preventDefault()), cambiarCampo: vi.fn(), aceptado: true, setAceptado: vi.fn(), errores: {}, carrito: [], subtotal: 0, descuento: 0, despacho: 0, total: 0, mensaje: '' }
+const datos = { nombre: 'Ana Soto', telefono: '912345678', correo: 'ana.martinez@gmail.com', rut: '123456785', region: 'Región de Ñuble', comuna: 'Chillán', direccion: 'Calle Volcán 125', referencia: '', medioPago: 'Pago al recibir' }
+const props = { datos, comunas: [{ valor: 'Chillán', texto: 'Chillán' }], regionesVolcan: [{ valor: 'Región de Ñuble', texto: 'Ñuble' }], confirmar: vi.fn(evento => evento.preventDefault()), cambiarCampo: vi.fn(), aceptado: true, setAceptado: vi.fn(), errores: {}, carrito: [], subtotal: 0, descuento: 0, despacho: 0, total: 0, mensaje: '' }
 
 describe('Formulario de confirmación de compra', () => {
     // Correcta: El contenedor recibe la opción de pago elegida por el cliente sin modificarla

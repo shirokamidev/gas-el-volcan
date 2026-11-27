@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import DetalleBlogContainer from './DetalleBlogContainer'
-import blogsData from '../data/blogsData'
+import blogsData from '../services/blogsApi'
 
 const datos = vi.hoisted(() => ({ id: '1' }))
 vi.mock('react-router-dom', async original => ({

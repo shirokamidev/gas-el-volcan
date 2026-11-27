@@ -7,8 +7,8 @@ const acciones = {
     handleRestablecer: vi.fn(), handleSeleccionarCategoria: vi.fn(), handleCerrarFiltros: vi.fn(),
     handleMostrarResultados: vi.fn(), handleImprimir: vi.fn()
 }
-const categorias = [{ id: 1, valor: 'todos', label: 'Todos' }, { id: 2, valor: 'cilindros', label: 'Cilindros de gas' }]
-const props = { ...acciones, categorias, categoriaSeleccionada: 'cilindros', categoriaAplicada: 'cilindros',
+const categorias = [{ id: 1, valor: 'todos', label: 'Todos' }, { id: 2, valor: '1', label: 'Cilindros de gas' }]
+const props = { ...acciones, categorias, categoriaSeleccionada: '1', categoriaAplicada: '1',
     terminoBusqueda: '5 kg', busquedaActiva: '5 kg', filtrosMovilVisible: true,
     productosFiltrados: [{ id: 7, nombre: 'Cilindro de 5 kg' }],
     TarjetaProducto: ({ producto }) => <p>{producto.nombre}</p> }
@@ -45,7 +45,7 @@ describe('Interacción con los filtros y resultados del catálogo', () => {
         cleanup()
         render(<CatalogoContenido
             {...props}
-            categoriaAplicada="cilindros"
+            categoriaAplicada="1"
             busquedaActiva=""
             productosFiltrados={[]}
         />)

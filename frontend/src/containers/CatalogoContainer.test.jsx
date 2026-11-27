@@ -3,24 +3,24 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import CatalogoContainer from './CatalogoContainer'
 
-const datos = vi.hoisted(() => ({ productos: [{ id: 1, codigo: 'CL001', nombre: 'Cilindro 5 kg', categoria: 'cilindros', stock: 7 }, { id: 2, codigo: 'MG002', nombre: 'Manguera de gas', categoria: 'accesorios', stock: 3 }] }))
+const datos = vi.hoisted(() => ({ productos: [{ id: 1, codigo: 'CL001', nombre: 'Cilindro 5 kg', categoria: '1', stock: 7 }, { id: 2, codigo: 'MG002', nombre: 'Manguera de gas', categoria: '4', stock: 3 }] }))
 vi.mock('../context/ProductosContext', () => ({
     useProductos: () => ({
         productos: datos.productos
     })
 }))
-vi.mock('../services/categoriasLocales', () => ({
+vi.mock('../services/gestionCategorias', () => ({
     cargarCategorias: () => [{
         id: 1,
         valor: 'todos',
         label: 'Todos'
     }, {
         id: 2,
-        valor: 'cilindros',
+        valor: '1',
         label: 'Cilindros'
     }, {
         id: 3,
-        valor: 'accesorios',
+        valor: '4',
         label: 'Accesorios'
     }]
 }))
@@ -32,7 +32,7 @@ vi.mock('../components/organisms/CatalogoContenido', () => ({ default: propiedad
     <button onClick={() => propiedades.setTerminoBusqueda('producto inexistente')}>Escribir término inexistente</button>
     <button onClick={() => propiedades.setTerminoBusqueda('')}>Borrar término</button>
     <button onClick={propiedades.handleBuscar}>Buscar</button>
-    <button onClick={() => propiedades.handleSeleccionarCategoria('accesorios')}>Seleccionar accesorios</button>
+    <button onClick={() => propiedades.handleSeleccionarCategoria('4')}>Seleccionar accesorios</button>
     <button onClick={() => propiedades.setFiltrosMovilVisible(true)}>Abrir filtros</button>
     <button onClick={propiedades.handleMostrarResultados}>Mostrar resultados</button>
     <button onClick={propiedades.handleCerrarFiltros}>Cancelar filtros móviles</button>
@@ -84,7 +84,7 @@ describe('Catálogo, categorías compartidas y filtros móviles', () => {
         fireEvent.click(screen.getByText('Abrir filtros'))
         fireEvent.click(screen.getByText('Seleccionar accesorios'))
         fireEvent.click(screen.getByText('Mostrar resultados'))
-        expect(screen.getByTestId('categoria')).toHaveTextContent('accesorios')
+        expect(screen.getByTestId('categoria')).toHaveTextContent('4')
         fireEvent.click(screen.getByText('Imprimir catálogo'))
         expect(window.print).toHaveBeenCalledTimes(1)
 
@@ -92,7 +92,7 @@ describe('Catálogo, categorías compartidas y filtros móviles', () => {
         window.matchMedia = vi.fn(() => ({ matches: true }))
         fireEvent.click(screen.getByText('Restablecer'))
         fireEvent.click(screen.getByText('Seleccionar accesorios'))
-        expect(screen.getByTestId('categoria')).toHaveTextContent('accesorios')
+        expect(screen.getByTestId('categoria')).toHaveTextContent('4')
         fireEvent.click(screen.getByText('Abrir filtros'))
         fireEvent(window, new Event('resize'))
         expect(screen.getByTestId('filtros')).toHaveTextContent('false')
@@ -107,5 +107,18 @@ describe('Catálogo, categorías compartidas y filtros móviles', () => {
         fireEvent.click(screen.getByText('Seleccionar accesorios'))
         fireEvent.click(screen.getByText('Mostrar resultados'))
         expect(screen.getByTestId('filtrados')).toHaveTextContent('Manguera de gas')
+    })
+    // Correcta: El catálogo actualiza sus resultados cuando cambia el inventario
+    it('Correcta: Muestra los productos actualizados sin cambiar los filtros', () => {
+        const productosOriginales = datos.productos
+        const { rerender } = render(<MemoryRouter><CatalogoContainer /></MemoryRouter>)
+        try {
+            datos.productos = [{ id: 3, codigo: 'CL003', nombre: 'Cilindro 15 kg', categoria: '1', stock: 8 }]
+            rerender(<MemoryRouter><CatalogoContainer /></MemoryRouter>)
+            expect(screen.getByTestId('filtrados')).toHaveTextContent('Cilindro 15 kg')
+            expect(screen.getByTestId('filtrados')).not.toHaveTextContent('Manguera de gas')
+        } finally {
+            datos.productos = productosOriginales
+        }
     })
 })

@@ -1,4 +1,4 @@
-import { regionesVolcan, diccionarioComunas } from '../data/sucursalesData'
+import { regionesVolcan, diccionarioComunas } from '../services/sucursalesApi'
 
 // Los select y la persistencia mantienen los códigos originales.
 // El texto que ve el cliente utiliza los nombres oficiales del diccionario.

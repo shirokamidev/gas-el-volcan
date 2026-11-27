@@ -1,4 +1,4 @@
-import { crearContacto, consultarContacto } from '../services/contactosLocales'
+import { crearContacto, consultarContacto } from '../services/contactosApi'
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { validarFormularioContacto, validarCodigoContacto } from '../utils/validacionesContacto'

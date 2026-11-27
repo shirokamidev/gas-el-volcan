@@ -1,5 +1,5 @@
 import OfertasContenido from '../components/organisms/OfertasContenido'
-import ofertasData from '../data/ofertasData'
+import ofertasData from '../services/ofertasApi'
 import { useProductos } from '../context/ProductosContext'
 import TarjetaProductoContainer from './TarjetaProductoContainer'
 

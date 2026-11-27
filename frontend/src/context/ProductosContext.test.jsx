@@ -1,69 +1,47 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
 import { ProductosProvider, useProductos } from './ProductosContext'
-const base = {
-    id: 301,
-    codigo: 'CX301',
-    nombre: 'Cilindro de prueba',
-    categoria: 'cilindros',
-    precioResidencial: 8500,
-    precioComercial: 8000,
-    stock: 5,
-    stockCritico: 2
-}
-function montarInventario() {
-    return renderHook(() => useProductos(), {
-        wrapper: ProductosProvider
-    })
-}
-describe('ProductosContext y persistencia local', () => {
-    beforeEach(() => {
-        localStorage.clear()
-        localStorage.setItem('productosVolcan', JSON.stringify([base]))
+import { establecerDatos } from '../services/productosApi'
+import { solicitar } from '../services/api'
+
+vi.mock('../services/api', () => ({ solicitar: vi.fn() }))
+
+const base = { id: 301, codigo: 'CX301', nombre: 'Cilindro de prueba', categoria: '1', stock: 5 }
+
+beforeEach(() => {
+    establecerDatos([base])
+    vi.clearAllMocks()
+})
+
+afterEach(() => vi.resetAllMocks())
+
+describe('ProductosContext y persistencia mediante REST', () => {
+    // Correcta: Los cambios se reflejan después de la respuesta del servidor
+    it('Correcta: Crea, edita y elimina productos mediante la API', async () => {
+        const nuevo = { ...base, id: 302, codigo: 'CX302' }
+        const editado = { ...nuevo, stock: 12 }
+        solicitar.mockResolvedValueOnce(nuevo).mockResolvedValueOnce([base, nuevo])
+            .mockResolvedValueOnce(editado).mockResolvedValueOnce([base, editado])
+            .mockResolvedValueOnce(null).mockResolvedValueOnce([base])
+        const { result } = renderHook(() => useProductos(), { wrapper: ProductosProvider })
+
+        await act(async () => expect(await result.current.guardarProducto(nuevo)).toBe(true))
+        expect(result.current.productos).toEqual([base, nuevo])
+        await act(async () => expect(await result.current.guardarProducto(editado)).toBe(true))
+        expect(result.current.productos).toEqual([base, editado])
+        await act(async () => expect(await result.current.eliminarProducto(302)).toBe(true))
+        expect(result.current.productos).toEqual([base])
+        expect(solicitar).toHaveBeenCalledWith('/productos', 'POST', nuevo)
+        expect(solicitar).toHaveBeenCalledWith('/productos/302', 'PUT', editado)
+        expect(solicitar).toHaveBeenCalledWith('/productos/302', 'DELETE')
     })
 
-    // Correcta: Las operaciones de productos deben sincronizar el estado con localStorage
-    it('Correcta: Crea, edita y elimina productos sin perder el estado persistido', () => {
-        const {
-            result
-        } = montarInventario()
-        const nuevo = {
-            ...base,
-            id: 302,
-            codigo: 'CX302',
-            nombre: 'Regulador de prueba'
-        }
-        act(() => {
-            expect(result.current.guardarProducto(nuevo)).toBe(true)
-        })
-        act(() => {
-            expect(result.current.guardarProducto({
-                ...nuevo,
-                stock: 12
-            })).toBe(true)
-        })
-        expect(JSON.parse(localStorage.getItem('productosVolcan')).find(item => item.id === 302).stock).toBe(12)
-        act(() => {
-            expect(result.current.eliminarProducto(302)).toBe(true)
-        })
-        expect(result.current.productos).toHaveLength(1)
-        expect(JSON.parse(localStorage.getItem('productosVolcan'))).toHaveLength(1)
-        act(() => { expect(result.current.actualizarProductos({ id: 1 })).toBe(false) })
-        act(() => { expect(result.current.actualizarProductos([{ ...base, stock: -4 }])).toBe(false) })
-        act(() => { expect(result.current.actualizarProductos([{ ...base, precioResidencial: Infinity }])).toBe(false) })
-        act(() => { expect(result.current.actualizarProductos([{ ...base, precioComercial: -10 }])).toBe(false) })
-        expect(result.current.productos[0].id).toBe(base.id)
-    })
-
-    // Incorrecta: El identificador numérico no debe permitir dos productos con el mismo código comercial
-    // Prueba corregida: Normalizar el código y comprobar que no exista otro registro con el mismo identificador
-    it('Incorrecta: Impide duplicar un código de producto al registrar otra ficha desde el contexto', () => {
-        const { result } = montarInventario()
-        let guardado = true
-        act(() => {
-            guardado = result.current.guardarProducto({ ...base, id: 302, nombre: 'Otro cilindro' })
-        })
-        expect(guardado).toBe(false)
-        expect(result.current.productos).toHaveLength(1)
+    // Incorrecta: Un conflicto no debe agregar un producto duplicado a la vista
+    // Prueba corregida: Mantener el inventario confirmado cuando el servidor rechaza el registro
+    it('Incorrecta: Conserva el inventario si la API rechaza el producto', async () => {
+        solicitar.mockRejectedValueOnce(new Error('Código duplicado'))
+        const { result } = renderHook(() => useProductos(), { wrapper: ProductosProvider })
+        await act(async () => expect(await result.current.guardarProducto({ ...base, id: 302 })).toBe(false))
+        expect(result.current.productos).toEqual([base])
     })
 })

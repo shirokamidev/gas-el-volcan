@@ -3,7 +3,7 @@ import { cargarUsuarios, obtenerLimiteCritico } from '../services/almacenamiento
 import AdminResumen from '../components/organisms/AdminResumen'
 import LayoutAdmin from '../components/templates/LayoutAdmin'
 import { useOrdenes } from '../context/OrdenesContext'
-import { cargarCategorias } from '../services/categoriasLocales'
+import { cargarCategorias } from '../services/gestionCategorias'
 import AdminGraficos from '../components/organisms/AdminGraficos'
 
 // Indicadores del panel de administración
@@ -32,7 +32,7 @@ function AdminDashboardContainer() {
         if (item.stock === 0) disponibilidad = 'Sin stock'
         return { id: item.id, nombre: item.nombre, disponibilidad }
     })
-    // Agrupa el stock por las categorías registradas en el catálogo
+    // Agrupa el stock por las categorías recibidas desde la API
     const categorias = cargarCategorias().filter(categoria => categoria.valor !== 'todos').map(categoria => ({
         id: categoria.id,
         nombre: categoria.label,

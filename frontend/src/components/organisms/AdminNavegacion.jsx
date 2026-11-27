@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import {
     Menu, X, PanelLeftClose, PanelLeftOpen, LayoutDashboard, Package, AlertTriangle, BarChart3, Tags, Receipt,
     PlusCircle, Users, UserPlus, ClipboardList, UserRound, Store, LogOut, Mail
@@ -30,8 +30,16 @@ const enlaces = [
 function AdminNavegacion() {
     const { usuarioActual, cerrarSesion } = useAuth()
     const ubicacion = useLocation()
+    const navegar = useNavigate()
     const [menuAbierto, setMenuAbierto] = useState(false)
     const [reducido, setReducido] = useState(() => !menuAdminExpandido)
+
+    // Cierra la sesión y vuelve al formulario de ingreso
+    async function salir() {
+        if (await cerrarSesion()) {
+            navegar('/login', { replace: true })
+        }
+    }
 
     function alternarMenuEscritorio() {
         const siguiente = !reducido
@@ -57,10 +65,16 @@ function AdminNavegacion() {
     let clasesPanel = 'admin-panel-navegacion'
     if (menuAbierto) clasesPanel += ' abierto'
 
-    if (!usuarioActual || usuarioActual.rol !== 'administrador') {
+    if (!usuarioActual || !['administrador', 'vendedor'].includes(usuarioActual.rol)) {
         return <aside className={clasesLateral}><p>La sesión administrativa no está disponible.</p></aside>
     }
 
+    let enlacesVisibles = enlaces
+    let rutaInicio = '/admin'
+    if (usuarioActual.rol === 'vendedor') {
+        enlacesVisibles = enlaces.filter(item => ['/admin/productos', '/admin/pedidos', '/admin/perfil'].includes(item.ruta))
+        rutaInicio = '/admin/productos'
+    }
     return (
         <aside className={clasesLateral}>
             <div className="admin-barra-movil">
@@ -71,7 +85,7 @@ function AdminNavegacion() {
                     {menuAbierto && <X size={23} aria-hidden="true" />}
                     {!menuAbierto && <Menu size={23} aria-hidden="true" />}
                 </button>
-                <Link to="/admin" className="admin-marca" onClick={() => setMenuAbierto(false)}>
+                <Link to={rutaInicio} className="admin-marca" onClick={() => setMenuAbierto(false)}>
                     <img className="admin-logo-completo" src={logoVolcan} alt="Gas El Volcán" />
                     <img className="admin-logo-reducido" src={faviconVolcan} alt="" />
                 </Link>
@@ -90,11 +104,11 @@ function AdminNavegacion() {
                     {!usuarioActual.imagenUsuario && <div className="admin-avatar"><UserRound size={22} aria-hidden="true" /></div>}
                     <div className="admin-texto-identidad">
                         <strong>{[usuarioActual.nombre, usuarioActual.apellidoPaterno].filter(Boolean).join(' ')}</strong>
-                        <small>Administración</small>
+                        <small>{usuarioActual.rol}</small>
                     </div>
                 </div>
                 <nav className="admin-menu" aria-label="Menú de administración">
-                    {enlaces.map(item => (
+                    {enlacesVisibles.map(item => (
                         <NavLink key={item.ruta} to={item.ruta} end={item.final}
                             title={item.etiqueta}
                             className={({ isActive }) => {
@@ -111,10 +125,10 @@ function AdminNavegacion() {
                         <Store size={20} aria-hidden="true" />
                         <span className="admin-texto-enlace">Volver a la tienda</span>
                     </Link>
-                    <a href="/login" className="admin-enlace" title="Cerrar sesión" onClick={cerrarSesion}>
+                    <button type="button" className="admin-enlace w-100 border-0 text-start" title="Cerrar sesión" onClick={salir}>
                         <LogOut size={20} aria-hidden="true" />
                         <span className="admin-texto-enlace">Cerrar sesión</span>
-                    </a>
+                    </button>
                 </div>
             </div>
         </aside>

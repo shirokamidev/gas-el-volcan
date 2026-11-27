@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { diccionarioComunas, puntosVolcan, regionesVolcan, resolverBusquedaVolcan, zonaPorComuna, zonasVolcan } from '../data/sucursalesData'
+import { diccionarioComunas, puntosVolcan, regionesVolcan, resolverBusquedaVolcan, zonaPorComuna, zonasVolcan } from '../services/sucursalesApi'
 import SucursalesContenido from '../components/organisms/SucursalesContenido'
 import MapaSucursalesContainer from './MapaSucursalesContainer'
 

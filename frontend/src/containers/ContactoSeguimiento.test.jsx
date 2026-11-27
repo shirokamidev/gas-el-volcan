@@ -3,9 +3,9 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import ContactoContainer from './ContactoContainer'
-import { consultarContacto } from '../services/contactosLocales'
+import { consultarContacto } from '../services/contactosApi'
 
-vi.mock('../services/contactosLocales', () => ({
+vi.mock('../services/contactosApi', () => ({
     crearContacto: vi.fn(),
     consultarContacto: vi.fn()
 }))
@@ -25,7 +25,7 @@ describe('Seguimiento privado de contacto', () => {
         expect(await screen.findByText('Podemos ayudarte.', { exact: false })).toBeInTheDocument()
         expect(consultarContacto).toHaveBeenCalledWith('7K9M2X4R8T6D3F5H2Q9W')
     })
-    // Incorrecta: Un código vacío o incompleto no debe enviarse al servicio local
+    // Incorrecta: Un código vacío o incompleto no debe enviarse a la API
     // Prueba corregida: Mostrar los errores junto al campo y validar antes de consultar
     it('Incorrecta: Rechaza el código vacío e incompleto', async () => {
         consultarContacto.mockClear()

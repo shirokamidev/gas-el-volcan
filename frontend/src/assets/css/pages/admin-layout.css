@@ -381,8 +381,7 @@
         display: grid;
         flex: 1 0 auto;
         grid-template-columns: minmax(0, 1fr);
-        align-content: start;
-        grid-auto-rows: minmax(2.65rem, auto);
+        grid-auto-rows: minmax(3.15rem, max-content);
         justify-content: stretch;
         justify-items: stretch;
         align-items: stretch;
@@ -394,8 +393,8 @@
         justify-content: flex-start;
         align-self: stretch;
         width: 100%;
-        height: auto;
-        min-height: 2.65rem;
+        height: 100%;
+        min-height: 3.15rem;
         padding: 0.45rem 0.8rem;
         text-align: left;
     }
@@ -616,7 +615,7 @@
     .admin-menu {
         /* Cada opción conserva su espacio y el panel se desplaza si hace falta. */
         overflow: visible;
-        grid-auto-rows: minmax(2.65rem, auto);
+        grid-auto-rows: minmax(3.15rem, max-content);
     }
     .admin-menu-inferior .admin-enlace {
         height: var(--admin-alto-enlace);

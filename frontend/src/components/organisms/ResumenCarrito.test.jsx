@@ -38,7 +38,7 @@ describe('Resumen de compra', () => {
     // Prueba corregida: Rechazar totales no finitos en el container antes del checkout
     it('Incorrecta: El resumen integrado bloquea el checkout ante un precio no finito', async () => {
         estado.carrito = [{
-            id: 8, codigo: 'CL008', nombre: 'Cilindro', categoria: 'cilindros',
+            id: 8, codigo: 'CL008', nombre: 'Cilindro', categoria: '1',
             imagen: '/images/productos/cilindros/cilindro-5kg.svg',
             precioResidencial: 9000, precioComercial: 8500,
             precioUnitarioVenta: Number.NaN, cantidad: 1, stock: 4

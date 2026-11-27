@@ -28,8 +28,8 @@ describe('Página de productos y acciones sobre el inventario', () => {
     // Correcta: Buscar y eliminar deben operar sobre el mismo inventario que muestra la tabla
     it('Correcta: Filtra un código y confirma la eliminación del producto correspondiente', () => {
         datos.productos = [
-            { id: 7, codigo: 'CL007', nombre: 'Gas 5 kg', categoria: 'cilindros', precioResidencial: 12000, precioComercial: 10000, stock: 3, stockCritico: 2 },
-            { id: 8, codigo: 'CL008', nombre: 'Gas 11 kg', categoria: 'cilindros', precioResidencial: 24000, precioComercial: 22000, stock: 1, stockCritico: 3 }
+            { id: 7, codigo: 'CL007', nombre: 'Gas 5 kg', categoria: '1', precioResidencial: 12000, precioComercial: 10000, stock: 3, stockCritico: 2 },
+            { id: 8, codigo: 'CL008', nombre: 'Gas 11 kg', categoria: '1', precioResidencial: 24000, precioComercial: 22000, stock: 1, stockCritico: 3 }
         ]
         datos.eliminar.mockClear()
         vi.stubGlobal('confirm', vi.fn(() => true))
@@ -44,7 +44,7 @@ describe('Página de productos y acciones sobre el inventario', () => {
     // Incorrecta: El inventario no debe desaparecer por completo si una ficha persistida es nula
     // Prueba corregida: Filtrar registros nulos antes de normalizar códigos y calcular existencias
     it('Incorrecta: Conserva el listado válido al recuperar un producto nulo', () => {
-        datos.productos = [null, { id: 8, codigo: 'CL008', nombre: 'Gas 11 kg', categoria: 'cilindros', precioResidencial: 24000, precioComercial: 22000, stock: 1, stockCritico: 3 }]
+        datos.productos = [null, { id: 8, codigo: 'CL008', nombre: 'Gas 11 kg', categoria: '1', precioResidencial: 24000, precioComercial: 22000, stock: 1, stockCritico: 3 }]
         expect(() => render(<MemoryRouter><AdminProductos /></MemoryRouter>)).not.toThrow()
         expect(screen.getByText('Gas 11 kg')).toBeInTheDocument()
     })

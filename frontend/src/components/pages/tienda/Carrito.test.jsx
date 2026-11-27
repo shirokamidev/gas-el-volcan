@@ -17,7 +17,7 @@ vi.mock('../../../context/CarritoContext', () => ({
             id: 88,
             codigo: 'CL088',
             nombre: 'Cilindro de ensayo',
-            categoria: 'cilindros',
+            categoria: '1',
             imagen: '/images/productos/cilindros/cilindro-5kg.svg',
             precioResidencial: 10000,
             precioComercial: 9000,

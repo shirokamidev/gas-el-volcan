@@ -21,7 +21,7 @@ function FormularioSeguridad({ onCambiar, onEliminar, permitirEliminar = false }
         setGuardadoCorrecto(false)
     }
 
-    function cambiar(evento) {
+    async function cambiar(evento) {
         evento.preventDefault()
         setAccionMensaje('cambiar')
         setGuardadoCorrecto(false)
@@ -38,7 +38,7 @@ function FormularioSeguridad({ onCambiar, onEliminar, permitirEliminar = false }
             setMensaje('Revisa los campos marcados antes de enviar.')
             return
         }
-        const resultado = onCambiar(actual, nueva)
+        const resultado = await onCambiar(actual, nueva)
         setMensaje(resultado.mensaje)
         setGuardadoCorrecto(resultado.exito === true)
         if (resultado.exito) {
@@ -48,7 +48,7 @@ function FormularioSeguridad({ onCambiar, onEliminar, permitirEliminar = false }
         }
     }
 
-    function eliminar(evento) {
+    async function eliminar(evento) {
         evento.preventDefault()
         setAccionMensaje('eliminar')
         setGuardadoCorrecto(false)
@@ -58,7 +58,7 @@ function FormularioSeguridad({ onCambiar, onEliminar, permitirEliminar = false }
             return
         }
         if (!window.confirm('¿Quieres eliminar esta cuenta? Esta acción no se puede deshacer.')) return
-        const resultado = onEliminar(claveEliminar)
+        const resultado = await onEliminar(claveEliminar)
         setMensaje(resultado.mensaje)
         setGuardadoCorrecto(resultado.exito === true)
         if (resultado.exito) navigate('/', { replace: true })

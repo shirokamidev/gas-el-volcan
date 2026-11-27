@@ -1,4 +1,4 @@
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { Navbar, Nav, NavDropdown } from 'react-bootstrap'
 import { CircleUserRound, ShoppingCart, Truck, LogOut, Settings, LayoutDashboard, LogIn, UserPlus, UserRound } from 'lucide-react'
 import logoVolcan from '../../assets/images/logo-volcan.svg'
@@ -6,9 +6,15 @@ import { esAdministradorRegistrado } from '../../utils/permisosAdministracion'
 
 // La navegación pública mantiene visibles los accesos a pedidos y a la cuenta
 function NavBar({ totalItems, usuarioActual, cerrarSesion, menuAbierto, setMenuAbierto, cerrarMenu, escritorioAmplio }) {
-    function salir() {
-        cerrarSesion()
-        cerrarMenu()
+    const navegar = useNavigate()
+
+    // Cierra la sesión y vuelve al formulario de ingreso
+    async function salir(evento) {
+        evento.preventDefault()
+        if (await cerrarSesion()) {
+            cerrarMenu()
+            navegar('/login', { replace: true })
+        }
     }
 
     const puedeAdministrar = esAdministradorRegistrado(usuarioActual)
@@ -19,6 +25,8 @@ function NavBar({ totalItems, usuarioActual, cerrarSesion, menuAbierto, setMenuA
         rutaCuenta = '/admin/perfil'
         etiquetaCuenta = 'MI PERFIL'
     }
+
+    if (usuarioActual && usuarioActual.rol === 'vendedor') rutaCuenta = '/admin/perfil'
 
     let tituloCuenta = <span className="boton boton-oscuro barra-cuenta-boton">SUCURSAL VIRTUAL</span>
     if (usuarioActual) {
@@ -86,7 +94,7 @@ function NavBar({ totalItems, usuarioActual, cerrarSesion, menuAbierto, setMenuA
                                     <NavDropdown.Item as={Link} to={rutaCuenta} onClick={cerrarMenu}>
                                         <Settings size={17} aria-hidden="true" /> Configuración
                                     </NavDropdown.Item>
-                                    <NavDropdown.Item as="a" href="/login" onClick={salir}>
+                                    <NavDropdown.Item as="button" type="button" onClick={salir}>
                                         <LogOut size={17} aria-hidden="true" /> Cerrar sesión
                                     </NavDropdown.Item>
                                 </>
@@ -132,7 +140,7 @@ function NavBar({ totalItems, usuarioActual, cerrarSesion, menuAbierto, setMenuA
                             <span><span className="cuenta-solo-movil">CARRITO </span>({totalItems})</span>
                         </Nav.Link>
                         {usuarioActual && (
-                            <Nav.Link as="a" href="/login" onClick={salir} className="cuenta-solo-movil"><LogOut size={18} aria-hidden="true" /> CERRAR SESIÓN</Nav.Link>
+                            <Nav.Link as="button" type="button" onClick={salir} className="cuenta-solo-movil"><LogOut size={18} aria-hidden="true" /> CERRAR SESIÓN</Nav.Link>
                         )}
                     </Nav>
                 </div>

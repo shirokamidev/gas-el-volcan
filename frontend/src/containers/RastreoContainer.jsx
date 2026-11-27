@@ -1,13 +1,11 @@
 import { useSearchParams } from 'react-router-dom'
 import RastreoContenido from '../components/organisms/RastreoContenido'
-import { useState } from 'react'
-import { useOrdenes } from '../context/OrdenesContext'
+import { useEffect, useState } from 'react'
 import { consultarOrden } from '../services/almacenamientoOrdenes'
 import { validarRutConsulta, validarNumeroPedido } from '../utils/validacionesPedidos'
 
 // El mapa no se monta hasta validar la combinación de RUT y número de pedido
 function RastreoContainer() {
-    const { ordenes } = useOrdenes()
     const [parametros, setParametros] = useSearchParams()
     const [rut, setRut] = useState('')
     const [numero, setNumero] = useState(parametros.get('numero') || '')
@@ -46,7 +44,7 @@ function RastreoContainer() {
         setErrores(actual => ({ ...actual, numero: validarNumeroPedido(valor) }))
     }
 
-    function buscar(evento) {
+    async function buscar(evento) {
         evento.preventDefault()
         setMostrarResumenErrores(true)
         const erroresActuales = { rut: validarRutConsulta(rut), numero: validarNumeroPedido(numero) }
@@ -54,7 +52,7 @@ function RastreoContainer() {
         setOrdenEncontrada(null)
         setMensaje('')
         if (erroresActuales.rut || erroresActuales.numero) return
-        const resultado = consultarOrden(numero, rut, ordenes)
+        const resultado = await consultarOrden(numero, rut)
         const soloDigitosRut = valor => String(valor || '').replace(/[^0-9kK]/g, '').toUpperCase()
         if (resultado && soloDigitosRut(resultado.rut) !== soloDigitosRut(rut)) {
             setMensaje('El pedido no coincide con los datos consultados.')
@@ -67,10 +65,15 @@ function RastreoContainer() {
         setOrdenEncontrada(resultado)
     }
 
-    let ordenVigente = null
-    if (ordenEncontrada) {
-        ordenVigente = ordenes.find(orden => orden && orden.numero === ordenEncontrada.numero && String(orden.rut).replace(/[^0-9kK]/g, "").toUpperCase() === String(rut).replace(/[^0-9kK]/g, "").toUpperCase()) || null
-    }
+    useEffect(() => {
+        if (!ordenEncontrada) return
+        const intervalo = window.setInterval(async () => {
+            const pedido = await consultarOrden(numero, rut)
+            if (pedido) setOrdenEncontrada(pedido)
+        }, 5000)
+        return () => window.clearInterval(intervalo)
+    }, [Boolean(ordenEncontrada), numero, rut])
+    const ordenVigente = ordenEncontrada
     return (
         <RastreoContenido
             rut={rut}

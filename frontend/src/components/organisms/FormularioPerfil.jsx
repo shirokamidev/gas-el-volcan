@@ -88,7 +88,7 @@ function FormularioPerfil({ usuario, alGuardar, administrativo = false }) {
                 <h1>{titulo}</h1>
                 <p>Actualiza los datos de contacto de tu cuenta.</p>
             </div>
-            <form className="formulario-nuevo formulario-perfil" onSubmit={guardar} noValidate>
+            <form className="formulario-nuevo" onSubmit={guardar} noValidate>
                 <CampoImagenAdmin perfil imagen={datos.imagenUsuario} cambiar={valor => cambiar('imagenUsuario', valor)} alCargar={setCargandoImagen} deshabilitado={guardando} />
                 <div className="formulario-grilla">
                     <div className="cuenta-campo">

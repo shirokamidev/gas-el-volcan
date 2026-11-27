@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
+import { limpiarSesionServidor } from '../../services/inicializarApi'
 import AuthProvider from '../../context/AuthProvider'
 import LayoutAutenticacion from './LayoutAutenticacion'
 import LayoutAutenticacionContainer from '../../containers/LayoutAutenticacionContainer'
@@ -13,8 +14,7 @@ const cliente = {
 
 describe('LayoutAutenticacion y experiencia de ingreso de Sucursal Virtual', () => {
     beforeEach(() => {
-        localStorage.clear()
-        sessionStorage.clear()
+        limpiarSesionServidor()
     })
 
     // Correcta: Muestra el formulario y la navegación recibidos
@@ -27,12 +27,8 @@ describe('LayoutAutenticacion y experiencia de ingreso de Sucursal Virtual', () 
     })
 
     // Incorrecta: Una sesión antigua no debe seguir activa después de cambiar la contraseña en otra pestaña
-    // Prueba corregida: Comparar la sesión recuperada con las credenciales vigentes antes de permitir el acceso
-    it('Incorrecta: La Sucursal Virtual no reanuda una sesión que quedó obsoleta tras cambiar la contraseña', () => {
-        sessionStorage.setItem('accesoUsuarioVolcan', JSON.stringify(cliente))
-        localStorage.setItem('usuariosVolcan', JSON.stringify([
-            { ...cliente, password: 'claveNueva' }
-        ]))
+    // Prueba corregida: Consultar la sesión recuperada en el servidor antes de permitir el acceso
+    it('Incorrecta: La Sucursal Virtual no reanuda una sesión sin credenciales verificadas', () => {
         function IdentidadVisible() {
             const { usuarioActual } = useAuth()
             return <output aria-label="Estado de autenticación">
@@ -48,6 +44,5 @@ describe('LayoutAutenticacion y experiencia de ingreso de Sucursal Virtual', () 
             </AuthProvider>
         </MemoryRouter>)
         expect(screen.getByRole('status', { name: 'Estado de autenticación' })).toHaveTextContent('Sesión cerrada')
-        expect(sessionStorage.getItem('accesoUsuarioVolcan')).toBeNull()
     })
 })

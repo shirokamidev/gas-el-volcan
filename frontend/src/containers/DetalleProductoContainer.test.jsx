@@ -13,10 +13,10 @@ vi.mock('../context/CarritoContext', () => ({
         agregarAlCarrito: datos.agregar
     })
 }))
-vi.mock('../services/categoriasLocales', () => ({
+vi.mock('../services/gestionCategorias', () => ({
     cargarCategorias: () => [{
         id: 1,
-        valor: 'cilindros',
+        valor: '1',
         label: 'Cilindros'
     }]
 }))
@@ -27,7 +27,7 @@ vi.mock('../components/organisms/DetalleProductoContenido', () => ({ default: pr
     <button onClick={propiedades.sumar}>Sumar</button><button onClick={propiedades.handleAgregar}>Agregar</button>
 </section> }))
 
-const base = { id: 7, codigo: 'CL007', nombre: 'Cilindro 5 kg', categoria: 'cilindros', stock: 2, stockCritico: 3, precioResidencial: 14000, precioComercial: 13000 }
+const base = { id: 7, codigo: 'CL007', nombre: 'Cilindro 5 kg', categoria: '1', stock: 2, stockCritico: 3, precioResidencial: 14000, precioComercial: 13000 }
 describe('Detalle de producto y cantidad efectiva del carrito', () => {
     // Correcta: La ficha relaciona productos de su categoría y respeta la cantidad disponible
     it('Correcta: Agrega unidades y mantiene productos relacionados de la misma categoría', () => {

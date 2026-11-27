@@ -1,7 +1,7 @@
 // Validaciones de ingreso y registro de usuarios
 import { validarRequerido } from './validacionesCampos'
 import { validarRutConsulta } from './validacionesPedidos'
-import { diccionarioComunas } from '../data/sucursalesData'
+import { diccionarioComunas } from '../services/sucursalesApi'
 import { validarNombrePersona, validarApellidoPersona, validarCorreoPermitido, validarTelefonoPersona } from './validacionesPersonales'
 
 // Registro, administración y rastreo comparten las mismas reglas de RUT.
@@ -58,7 +58,7 @@ export function validarFormularioRegistro(datos) {
         errores.passwordConfirmRegistro = 'Las contraseñas no coinciden.'
     }
 
-    if (!['nuble', 'biobio'].includes(datos.regionRegistro)) {
+    if (!['Región de Ñuble', 'Región del Biobío'].includes(datos.regionRegistro)) {
         errores.regionRegistro = 'Debe seleccionar una región.'
     }
 

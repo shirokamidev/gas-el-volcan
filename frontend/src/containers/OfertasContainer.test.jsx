@@ -8,7 +8,7 @@ vi.mock('../context/ProductosContext', () => ({
         productos: datos.productos
     })
 }))
-vi.mock('../data/ofertasData', () => ({
+vi.mock('../services/ofertasApi', () => ({
     default: [{
         productoId: 4
     }, {

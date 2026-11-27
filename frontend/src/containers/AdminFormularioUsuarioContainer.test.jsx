@@ -23,7 +23,7 @@ vi.mock('../components/organisms/AdminFormularioUsuario', () => ({ default: prop
     <button onClick={propiedades.guardar}>Guardar usuario</button>
 </section> }))
 
-const cuenta = { id: 4, nombre: 'Elena', apellidoPaterno: 'Rojas', apellidoMaterno: '', rut: '123456785', correo: 'elena.rojas@gmail.com', telefono: '912345678', region: 'nuble', comuna: 'chillan', direccion: 'Los Puelches 120', rol: 'cliente', password: 'clave2026' }
+const cuenta = { id: 4, nombre: 'Elena', apellidoPaterno: 'Rojas', apellidoMaterno: '', rut: '123456785', correo: 'elena.rojas@gmail.com', telefono: '912345678', region: 'Región de Ñuble', comuna: 'Chillán', direccion: 'Los Puelches 120', rol: 'cliente', password: 'clave2026' }
 function montar() {
     return render(<MemoryRouter initialEntries={['/admin/usuarios/editar/4']}><Routes>
         <Route path="/admin/usuarios/editar/:id" element={<AdminFormularioUsuarioContainer edicion />} />

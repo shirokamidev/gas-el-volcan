@@ -26,7 +26,6 @@ describe('PagoFallido', () => {
     // Incorrecta: Se contrasta la promesa de recuperación con los datos reales persistidos
     // Prueba corregida: Comunicar conservación de artículos solo si existen realmente
     it('Incorrecta: La recuperación no promete artículos inexistentes en una visita directa', () => {
-        localStorage.removeItem('carritoVolcan')
         expect(cargarCarrito()).toHaveLength(0)
         render(<MemoryRouter initialEntries={['/pago-fallido']}>
             <Routes><Route path="/pago-fallido" element={<PagoFallido />} /></Routes>

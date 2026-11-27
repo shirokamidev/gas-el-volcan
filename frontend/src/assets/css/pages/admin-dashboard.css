@@ -43,11 +43,6 @@
     color: #fff;
 }
 
-.admin-resumen-paneles,
-.admin-graficos {
-    grid-template-columns: minmax(0, 1fr);
-}
-
 /* Gráficos de inventario con la misma distribución de las tarjetas superiores */
 .admin-graficos {
     margin-top: 1.4rem;
@@ -154,7 +149,7 @@
 
 .admin-grafico-circular {
     position: relative;
-    width: min(100%, 15rem);
+    width: min(100%, 13rem);
     aspect-ratio: 1;
     border-radius: 50%;
 }
@@ -192,7 +187,6 @@
 }
 
 @media (min-width: 992px) {
-    .admin-resumen-paneles,
     .admin-graficos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }

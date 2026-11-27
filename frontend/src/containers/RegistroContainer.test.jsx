@@ -14,10 +14,10 @@ vi.mock('../components/organisms/RegistroContenido', () => ({ default: propiedad
     <output data-testid="errores">{JSON.stringify(propiedades.errores)}</output>
     <output data-testid="comunas">{JSON.stringify(propiedades.comunasDisponibles)}</output>
     <output data-testid="mensaje">{propiedades.mensajeRegistro}</output>
-    <button onClick={() => propiedades.actualizarCampo('regionRegistro', 'nuble')}>Elegir región</button>
-    <button onClick={() => propiedades.actualizarCampo('comunaRegistro', 'chillan')}>Elegir comuna</button>
-    <button onClick={() => propiedades.actualizarCampo('comunaRegistro', 'concepcion')}>Comuna de otra región</button>
-    <button onClick={() => propiedades.actualizarCampo('regionRegistro', 'biobio')}>Cambiar región</button>
+    <button onClick={() => propiedades.actualizarCampo('regionRegistro', 'Región de Ñuble')}>Elegir región</button>
+    <button onClick={() => propiedades.actualizarCampo('comunaRegistro', 'Chillán')}>Elegir comuna</button>
+    <button onClick={() => propiedades.actualizarCampo('comunaRegistro', 'Concepción')}>Comuna de otra región</button>
+    <button onClick={() => propiedades.actualizarCampo('regionRegistro', 'Región del Biobío')}>Cambiar región</button>
     <button onClick={() => {
         propiedades.actualizarCampo('rutRegistro', '123456785')
         propiedades.actualizarCampo('nombreRegistro', 'María')
@@ -26,8 +26,8 @@ vi.mock('../components/organisms/RegistroContenido', () => ({ default: propiedad
         propiedades.actualizarCampo('correoConfirmRegistro', 'maria.soto@gmail.com')
         propiedades.actualizarCampo('passwordRegistro', 'clave123')
         propiedades.actualizarCampo('passwordConfirmRegistro', 'clave123')
-        propiedades.actualizarCampo('regionRegistro', 'nuble')
-        propiedades.actualizarCampo('comunaRegistro', 'chillan')
+        propiedades.actualizarCampo('regionRegistro', 'Región de Ñuble')
+        propiedades.actualizarCampo('comunaRegistro', 'Chillán')
         propiedades.actualizarCampo('calleRegistro', 'Las Flores 200')
         propiedades.actualizarCampo('terminosRegistro', true)
     }}>Completar formulario válido</button>
@@ -41,7 +41,7 @@ describe('Registro de cuentas y coherencia entre región y comuna', () => {
         render(<MemoryRouter><RegistroContainer /></MemoryRouter>)
         fireEvent.click(screen.getByText('Elegir región'))
         fireEvent.click(screen.getByText('Elegir comuna'))
-        expect(JSON.parse(screen.getByTestId('campos').textContent).comunaRegistro).toBe('chillan')
+        expect(JSON.parse(screen.getByTestId('campos').textContent).comunaRegistro).toBe('Chillán')
         fireEvent.click(screen.getByText('Cambiar región'))
         expect(JSON.parse(screen.getByTestId('campos').textContent).comunaRegistro).toBe('')
         fireEvent.click(screen.getByText('Registrar usuario'))

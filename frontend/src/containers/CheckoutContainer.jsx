@@ -5,20 +5,26 @@ import { useAuth } from '../hooks/useAuth'
 import { useCarrito } from '../context/CarritoContext'
 import { useProductos } from '../context/ProductosContext'
 import { useOrdenes } from '../context/OrdenesContext'
-import { diccionarioComunas, regionesVolcan } from '../data/sucursalesData'
+import { diccionarioComunas, regionesVolcan } from '../services/sucursalesApi'
 import { normalizarRut } from '../utils/validacionesPedidos'
 import { validarCheckout } from '../utils/validacionesCheckout'
 import { obtenerPrecioVenta } from '../utils/preciosOfertas'
+import { validarCupon } from '../utils/validarCupon'
+import { costoDespacho, metodosPago } from '../services/ventaApi'
 
 // Datos de la compra y registro del pedido
 function CheckoutContainer() {
     const { usuarioActual } = useAuth()
     const { carrito, vaciarCarrito } = useCarrito()
-    const { productos, actualizarProductos } = useProductos()
+    const { productos } = useProductos()
     const { confirmarPedido } = useOrdenes()
     const navigate = useNavigate()
     const ubicacion = useLocation()
-    const [datos, setDatos] = useState({ nombre: `${usuarioActual.nombre} ${usuarioActual.apellidoPaterno}`, telefono: usuarioActual.telefono || '', region: usuarioActual.region || '', comuna: usuarioActual.comuna || '', direccion: usuarioActual.direccion || '', referencia: '', medioPago: 'Pago al recibir' })
+    let medioInicial = ''
+    if (metodosPago.length > 0) {
+        medioInicial = metodosPago[0].nombre
+    }
+    const [datos, setDatos] = useState({ nombre: `${usuarioActual.nombre} ${usuarioActual.apellidoPaterno}`, telefono: usuarioActual.telefono || '', region: usuarioActual.region || '', comuna: usuarioActual.comuna || '', direccion: usuarioActual.direccion || '', referencia: '', medioPago: medioInicial })
     const direccionGuardada = {
         region: usuarioActual.region || '',
         comuna: usuarioActual.comuna || '',
@@ -36,10 +42,13 @@ function CheckoutContainer() {
     const [errores, setErrores] = useState({})
     const [aceptado, setAceptado] = useState(false)
     const comunas = diccionarioComunas[datos.region] || []
-    let descuento = 0
-    if (ubicacion.state && Number(ubicacion.state.cuponAplicado) === 15) descuento = 15
+    let cuponAplicado = ''
+    if (ubicacion.state) {
+        cuponAplicado = ubicacion.state.cuponAplicado
+    }
+    const descuento = validarCupon(cuponAplicado).descuento * 100
     const subtotal = carrito.reduce((total, item) => total + item.precioUnitarioVenta * item.cantidad, 0)
-    const despacho = 2500
+    const despacho = costoDespacho
     const total = Math.round(subtotal * (100 - descuento) / 100) + despacho
 
     function cambiarCampo(campo, valor) {
@@ -58,9 +67,9 @@ function CheckoutContainer() {
     function cambiarDireccion(alternativa) {
         if (alternativa === usarOtraDireccion) return
         setUsarOtraDireccion(alternativa)
-        let siguienteDireccion = { ...direccionGuardada, referencia: '' }
-        if (alternativa) siguienteDireccion = direccionAlternativa
-        setDatos(actual => ({ ...actual, ...siguienteDireccion }))
+        let direccionSeleccionada = { ...direccionGuardada, referencia: '' }
+        if (alternativa) direccionSeleccionada = direccionAlternativa
+        setDatos(actual => ({ ...actual, ...direccionSeleccionada }))
         setErrores({})
         setMensaje('')
     }
@@ -71,7 +80,7 @@ function CheckoutContainer() {
         setMensaje('')
     }
 
-    function confirmar(evento) {
+    async function confirmar(evento) {
         evento.preventDefault()
         if (procesando.current) return
         if (carrito.length === 0) {
@@ -84,7 +93,11 @@ function CheckoutContainer() {
             setMensaje('Revisa los campos marcados antes de continuar.')
             return
         }
-        // Impide que un almacenamiento alterado cambie la cantidad o el importe del pedido
+        if (!metodosPago.some(metodo => metodo.nombre === datos.medioPago)) {
+            setMensaje('Selecciona un medio de pago disponible.')
+            return
+        }
+        // Impide que datos alterados cambie la cantidad o el importe del pedido
         if (carrito.some(item => !Number.isSafeInteger(item.cantidad) || item.cantidad < 1 ||
             !Number.isFinite(item.precioUnitarioVenta) || item.precioUnitarioVenta < 0)) {
             setMensaje('Revisa las cantidades y los precios de tu carrito.')
@@ -105,11 +118,6 @@ function CheckoutContainer() {
                 return
             }
         }
-        const inventario = productos.map(producto => {
-            const item = carrito.find(articulo => articulo.id === producto.id)
-            if (!item) return producto
-            return { ...producto, stock: producto.stock - item.cantidad }
-        })
         const datosPedido = {
             rut: normalizarRut(usuarioActual.rut),
             usuarioId: usuarioActual.id,
@@ -134,50 +142,23 @@ function CheckoutContainer() {
             medioPago: datos.medioPago
         }
 
-        // Las escrituras locales pueden devolver false o lanzar una excepción
-        procesando.current = true
-        let inventarioIntentado = false
-        let pedido = null
-        let errorInventario = false
-        let fase = 'inventario'
-        try {
-            inventarioIntentado = true
-            const inventarioGuardado = actualizarProductos(inventario)
-            if (!inventarioGuardado) {
-                errorInventario = true
-            } else {
-                fase = 'pedido'
-                pedido = confirmarPedido(datosPedido)
-            }
-        } catch (error) {
-            // No se divulgan detalles técnicos de almacenamiento al cliente
-            if (fase === 'inventario') errorInventario = true
+        if (descuento > 0) {
+            datosPedido.cupon = cuponAplicado
         }
-
+        procesando.current = true
+        let pedido
+        try {
+            pedido = await confirmarPedido(datosPedido)
+        } catch (error) {
+            pedido = null
+        }
         if (!pedido) {
-            let inventarioRestaurado = true
-            if (inventarioIntentado) {
-                try {
-                    inventarioRestaurado = actualizarProductos(productos)
-                } catch (error) {
-                    inventarioRestaurado = false
-                }
-            }
             procesando.current = false
-            if (!inventarioRestaurado) {
-                setMensaje('No se completó el pedido. Verifica el inventario antes de reintentar.')
-                return
-            }
-            let motivo = 'No fue posible registrar el pedido en este navegador.'
-            if (errorInventario) motivo = 'No fue posible guardar el inventario.'
-            navigate('/pago-fallido', {
-                replace: true,
-                state: { motivo }
-            })
+            navigate('/pago-fallido', { replace: true, state: { motivo: 'No fue posible registrar el pedido. Revisa el inventario e inténtalo nuevamente.' } })
             return
         }
         procesando.current = false
-        vaciarCarrito()
+        await vaciarCarrito()
         navigate(`/pedido-confirmado/${pedido.numero}`, { replace: true })
     }
 

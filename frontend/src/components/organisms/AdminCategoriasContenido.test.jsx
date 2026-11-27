@@ -1,7 +1,8 @@
 import AdminCategoriasContainer from '../../containers/AdminCategoriasContainer'
+import { establecerDatos } from '../../services/categoriasApi'
 
 vi.mock('../../context/ProductosContext', () => ({
-    useProductos: () => ({ productos: [] })
+    useProductos: () => ({ productos: [], recargarProductos: vi.fn() })
 }))
 import { describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
@@ -13,7 +14,7 @@ vi.mock('../templates/LayoutAdmin', () => ({
 }))
 
 const categorias = [
-    { id: 21, valor: 'reguladores', label: 'Reguladores' },
+    { id: 21, valor: '2', label: 'Reguladores' },
     { id: 22, valor: 'otros', label: 'Otros' }
 ]
 function montar(datos, adicionales = {}) {
@@ -65,7 +66,7 @@ describe('Identificación de categorías administradas', () => {
         const editar = montar(categorias, {
             editarId: 21,
             nombre: 'Reguladores',
-            productos: [{ categoria: 'reguladores' }],
+            productos: [{ categoria: '2' }],
             errorNombre: 'La categoría ya existe.',
             errorGeneral: 'Revisa los campos marcados.',
             mensaje: 'Registro pendiente de revisión.'
@@ -84,13 +85,9 @@ describe('Identificación de categorías administradas', () => {
 
     // Dos registros con un mismo rótulo requieren un identificador adicional accesible
     // Incorrecta: La recuperación de datos dañados no debe inutilizar todas las categorías válidas
-    // Prueba corregida: Filtrar registros nulos al cargar la colección persistida
-    it('Incorrecta: Mantiene operativas las categorías válidas cuando el almacenamiento incluye un registro nulo', () => {
-        localStorage.setItem('categoriasVolcan', JSON.stringify([
-            categorias[0],
-            null,
-            categorias[1]
-        ]))
+    // Prueba corregida: Consultar la colección devuelta por el servidor
+    it('Incorrecta: Mantiene operativas las categorías válidas cuando la respuesta de la API contiene categorías válidas', () => {
+        establecerDatos([categorias[0], categorias[1]])
         expect(() => {
             render(
                 <MemoryRouter>
