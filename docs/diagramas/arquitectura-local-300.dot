@@ -1,0 +1,19 @@
+digraph arquitectura {
+ graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.7", fontname="DejaVu Sans", label="Gas El Volcán 3.0.0 | arquitectura local", labelloc=t, fontsize=22]
+ node [shape=box, style="rounded,filled", fillcolor="#f2f7fc", color="#004b87", fontname="DejaVu Sans", fontsize=12, margin="0.20,0.12"]
+ edge [color="#426b85", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7]
+ navegador [label="Navegador\nReact + Vite · 5173"]
+ gateway [label="Spring Cloud Gateway\n8080 · /api/v1", fillcolor="#e7f0fb"]
+ registry [label="Eureka Registry\n8761", fillcolor="#f2ecff", color="#7850ab"]
+ subgraph cluster_negocio { label="Microservicios de negocio"; color="#a7c4d9"; style=rounded; fontname="DejaVu Sans";
+ acceso [label="Acceso · 8081"] catalogo [label="Catálogo · 8082"] logistica [label="Logística · 8083"] contenido [label="Contenido · 8084"] venta [label="Venta · 8085"] contacto [label="Contacto · 8086"] usuario [label="Usuario · 8087"] pago [label="Pago · 8088"]
+ {rank=same; acceso; catalogo; logistica; contenido; venta; contacto; usuario; pago}
+ }
+ mysql [shape=cylinder, label="MySQL · 3306\n8 esquemas volcan_*", fillcolor="#fff4e7", color="#f37021"]
+ navegador -> gateway [label="HTTP · cookie"]
+ gateway -> {acceso catalogo logistica contenido venta contacto pago} [label="REST"]
+ gateway -> registry [style=dashed,label="descubre"]
+ acceso -> usuario [label="Feign interno",constraint=false]
+ {acceso catalogo logistica contenido venta contacto usuario pago} -> mysql [label="JDBC"]
+ {acceso catalogo logistica contenido venta contacto usuario pago} -> registry [style=dashed,constraint=false,arrowhead=none]
+}
