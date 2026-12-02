@@ -1,0 +1,6 @@
+# Pruebas REST de contenido a través del Gateway
+# Ejecutar las peticiones en orden con REST Client
+@base = http://localhost:8080/api/v1
+
+### Blogs
+GET {{base}}/contenidos

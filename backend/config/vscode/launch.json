@@ -1,0 +1,115 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "ms-registry",
+            "request": "launch",
+            "mainClass": "com.gaselvolcan.msregistry.MsRegistryApplication",
+            "projectName": "ms-registry",
+            "cwd": "${workspaceFolder}/backend/ms-registry",
+            "envFile": "${workspaceFolder}/backend/.env",
+            "console": "integratedTerminal",
+            "vmArgs": "-Xms64m -Xmx512m"
+        },
+        {
+            "type": "java",
+            "name": "ms-acceso",
+            "request": "launch",
+            "mainClass": "com.gaselvolcan.msacceso.MsAccesoApplication",
+            "projectName": "ms-acceso",
+            "cwd": "${workspaceFolder}/backend/ms-acceso",
+            "envFile": "${workspaceFolder}/backend/.env",
+            "console": "integratedTerminal",
+            "vmArgs": "-Xms64m -Xmx512m"
+        },
+        {
+            "type": "java",
+            "name": "ms-catalogo",
+            "request": "launch",
+            "mainClass": "com.gaselvolcan.mscatalogo.MsCatalogoApplication",
+            "projectName": "ms-catalogo",
+            "cwd": "${workspaceFolder}/backend/ms-catalogo",
+            "envFile": "${workspaceFolder}/backend/.env",
+            "console": "integratedTerminal",
+            "vmArgs": "-Xms64m -Xmx512m"
+        },
+        {
+            "type": "java",
+            "name": "ms-logistica",
+            "request": "launch",
+            "mainClass": "com.gaselvolcan.mslogistica.MsLogisticaApplication",
+            "projectName": "ms-logistica",
+            "cwd": "${workspaceFolder}/backend/ms-logistica",
+            "envFile": "${workspaceFolder}/backend/.env",
+            "console": "integratedTerminal",
+            "vmArgs": "-Xms64m -Xmx512m"
+        },
+        {
+            "type": "java",
+            "name": "ms-contenido",
+            "request": "launch",
+            "mainClass": "com.gaselvolcan.mscontenido.MsContenidoApplication",
+            "projectName": "ms-contenido",
+            "cwd": "${workspaceFolder}/backend/ms-contenido",
+            "envFile": "${workspaceFolder}/backend/.env",
+            "console": "integratedTerminal",
+            "vmArgs": "-Xms64m -Xmx512m"
+        },
+        {
+            "type": "java",
+            "name": "ms-venta",
+            "request": "launch",
+            "mainClass": "com.gaselvolcan.msventa.MsVentaApplication",
+            "projectName": "ms-venta",
+            "cwd": "${workspaceFolder}/backend/ms-venta",
+            "envFile": "${workspaceFolder}/backend/.env",
+            "console": "integratedTerminal",
+            "vmArgs": "-Xms64m -Xmx512m"
+        },
+        {
+            "type": "java",
+            "name": "ms-contacto",
+            "request": "launch",
+            "mainClass": "com.gaselvolcan.mscontacto.MsContactoApplication",
+            "projectName": "ms-contacto",
+            "cwd": "${workspaceFolder}/backend/ms-contacto",
+            "envFile": "${workspaceFolder}/backend/.env",
+            "console": "integratedTerminal",
+            "vmArgs": "-Xms64m -Xmx512m"
+        },
+        {
+            "type": "java",
+            "name": "ms-usuario",
+            "request": "launch",
+            "mainClass": "com.gaselvolcan.msusuario.MsUsuarioApplication",
+            "projectName": "ms-usuario",
+            "cwd": "${workspaceFolder}/backend/ms-usuario",
+            "envFile": "${workspaceFolder}/backend/.env",
+            "console": "integratedTerminal",
+            "vmArgs": "-Xms64m -Xmx512m"
+        },
+        {
+            "type": "java",
+            "name": "ms-pago",
+            "request": "launch",
+            "mainClass": "com.gaselvolcan.mspago.MsPagoApplication",
+            "projectName": "ms-pago",
+            "cwd": "${workspaceFolder}/backend/ms-pago",
+            "envFile": "${workspaceFolder}/backend/.env",
+            "console": "integratedTerminal",
+            "vmArgs": "-Xms64m -Xmx512m"
+        },
+        {
+            "type": "java",
+            "name": "ms-gateway",
+            "request": "launch",
+            "mainClass": "com.gaselvolcan.msgateway.MsGatewayApplication",
+            "projectName": "ms-gateway",
+            "cwd": "${workspaceFolder}/backend/ms-gateway",
+            "envFile": "${workspaceFolder}/backend/.env",
+            "console": "integratedTerminal",
+            "vmArgs": "-Xms64m -Xmx512m"
+        }
+    ]
+}

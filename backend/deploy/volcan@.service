@@ -1,0 +1,14 @@
+[Unit]
+Description=Gas El Volcan - %i
+After=network.target mysql.service
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/gas-el-volcan/backend/%i
+EnvironmentFile=/etc/gas-el-volcan/volcan.env
+ExecStart=/usr/bin/java -jar /opt/gas-el-volcan/backend/%i/target/%i-3.0.0.jar
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

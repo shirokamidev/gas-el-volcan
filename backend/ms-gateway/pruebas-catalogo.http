@@ -1,0 +1,109 @@
+# REST Client: conservar las cookies de las respuestas y ejecutar las peticiones en orden.
+# Pruebas REST de catalogo a través del Gateway
+# Ejecutar las peticiones en orden con REST Client
+@base = http://localhost:8080/api/v1
+@claveAdmin = REEMPLAZAR_LOCALMENTE
+
+# Antes de las operaciones privadas, iniciar sesión con el rol correspondiente.
+
+### Iniciar sesión de administrador
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "roc.contreras@profesor.duoc.cl",
+    "password": "{{claveAdmin}}"
+}
+
+### Catálogo público
+GET {{base}}/productos
+
+### Detalle de producto
+GET {{base}}/productos/2
+
+### Categorías
+GET {{base}}/categorias
+
+### Detalle de categoría
+GET {{base}}/categorias/1
+
+### Ofertas
+GET {{base}}/ofertas
+
+### Detalle de oferta
+GET {{base}}/ofertas/1
+
+### Crear categoría de prueba
+# @name crearCategoria
+POST {{base}}/categorias
+Content-Type: application/json
+
+{
+    "valor": "prueba-rest",
+    "label": "Categoría de prueba REST"
+}
+
+### Editar categoría de prueba
+PUT {{base}}/categorias/{{crearCategoria.response.body.$.id}}
+Content-Type: application/json
+
+{
+    "valor": "prueba-rest",
+    "label": "Categoría REST editada"
+}
+
+### Crear producto de prueba
+# @name crearProducto
+POST {{base}}/productos
+Content-Type: application/json
+
+{
+    "codigo": "REST001",
+    "nombre": "Producto REST",
+    "categoria": "{{crearCategoria.response.body.$.id}}",
+    "descripcion": "Registro de prueba",
+    "precioResidencial": 1000,
+    "precioComercial": 900,
+    "stock": 10,
+    "stockCritico": 2,
+    "imagen": "/images/productos/cilindros/cilindro-5kg.svg"
+}
+
+### Editar producto de prueba
+PUT {{base}}/productos/{{crearProducto.response.body.$.id}}
+Content-Type: application/json
+
+{
+    "codigo": "REST001",
+    "nombre": "Producto REST editado",
+    "categoria": "{{crearCategoria.response.body.$.id}}",
+    "descripcion": "Registro de prueba",
+    "precioResidencial": 1100,
+    "precioComercial": 900,
+    "stock": 10,
+    "stockCritico": 2,
+    "imagen": "/images/productos/cilindros/cilindro-5kg.svg"
+}
+
+### Eliminar producto de prueba
+DELETE {{base}}/productos/{{crearProducto.response.body.$.id}}
+
+### Eliminar categoría de prueba
+DELETE {{base}}/categorias/{{crearCategoria.response.body.$.id}}
+
+### Cerrar sesión de prueba
+POST {{base}}/accesos/logout
+
+### Consultar un producto inexistente (404)
+GET {{base}}/productos/99999999
+
+### Rechazar acceso externo a la reserva interna (404)
+POST http://localhost:8080/api/v1/inventarios/reservar
+Content-Type: application/json
+
+[
+    {
+        "id": 2,
+        "cantidad": 1
+    }
+]

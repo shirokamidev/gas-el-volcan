@@ -8,6 +8,8 @@
 
 ## 📑 Tabla de Contenidos
 
+- 🌋 [Versión 3.0.0: aplicación Fullstack](#version-300)
+
 - 👥 [Equipo de Desarrollo (Grupo 3)](#equipo)
 - 🎯 [Contexto del Negocio y Alcance](#contexto)
 - 🏗️ [Arquitectura y Organización de Archivos](#arquitectura)
@@ -639,3 +641,170 @@ El código de la versión 1.0.0 permanece disponible mediante su etiqueta Git. L
 
 **Gas El Volcán · Grupo 3**
 **Tecnologías:** React · Vite · Bootstrap · LocalStorage · Vitest · Git/GitHub
+
+
+---
+
+<a id="version-300"></a>
+# 🌋 Gas El Volcán — Versión 3.0.0
+
+![](https://img.shields.io/badge/Java-21-ED8B00?style=flat&logo=openjdk&logoColor=white) ![](https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?style=flat&logo=springboot&logoColor=white) ![](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black) ![](https://img.shields.io/badge/MySQL-8-4479A1?style=flat&logo=mysql&logoColor=white) ![](https://img.shields.io/badge/AWS-EC2-FF9900?style=flat&logo=amazonwebservices&logoColor=white)
+
+La tercera versión integra la Sucursal Virtual y el Backoffice con un backend de microservicios REST. Los productos, usuarios, pedidos y contenidos dejan de depender de los datos simulados del navegador. MySQL conserva los datos y Flyway administra el esquema de cada servicio. React mantiene la estructura de componentes, contenedores, contextos y hooks de la versión anterior.
+
+**Estado de esta distribución:** código preparado para ejecución local con Laragon y Visual Studio Code. El despliegue AWS se documenta como implementación realizada anteriormente, no como servicio público permanente.
+
+## 📑 Contenido de la versión 3.0.0
+
+- [Arquitectura y módulos](#arquitectura-300)
+- [Persistencia y base de datos](#datos-300)
+- [API REST y seguridad](#api-300)
+- [Instalación y ejecución local](#local-300)
+- [Pruebas y comprobaciones](#pruebas-300)
+- [Despliegue AWS y recuperación](#aws-300)
+- [Alcance y versionado](#alcance-300)
+
+<a id="arquitectura-300"></a>
+## 🏗️ Arquitectura y organización
+
+![Arquitectura local](docs/diagramas/arquitectura-local-300.png)
+
+| Servicio | Puerto | Responsabilidad | Esquema MySQL |
+| :--- | :---: | :--- | :--- |
+| Registry | 8761 | Registro y descubrimiento Eureka | — |
+| Gateway | 8080 | Entrada HTTP, CORS y enrutamiento | — |
+| Acceso | 8081 | Cuentas, sesiones, roles y autenticación | `volcan_acceso` |
+| Catálogo | 8082 | Productos, categorías, inventario, ofertas e imágenes | `volcan_catalogo` |
+| Logística | 8083 | Sucursales, regiones, comunas y recorridos | `volcan_logistica` |
+| Contenido | 8084 | Publicaciones y contenido informativo | `volcan_contenido` |
+| Venta | 8085 | Carrito, órdenes y coordinación de compras | `volcan_venta` |
+| Contacto | 8086 | Consultas y seguimiento | `volcan_contacto` |
+| Usuario | 8087 | Perfiles y datos personales | `volcan_usuario` |
+| Pago | 8088 | Medios y operaciones de pago del entorno de demostración | `volcan_pago` |
+
+Registry no utiliza una base de datos. Los otros nueve componentes se registran como clientes. Gateway no publica directamente todas las rutas internas, especialmente las operaciones del servicio de usuarios y las referencias entre servicios.
+
+```text
+ gas-el-volcan/
+ ├── backend/
+ │   ├── ms-registry/       # Eureka
+ │   ├── ms-gateway/        # Gateway y solicitudes REST Client
+ │   ├── ms-acceso/
+ │   ├── ms-catalogo/
+ │   ├── ms-logistica/
+ │   ├── ms-contenido/
+ │   ├── ms-venta/
+ │   ├── ms-contacto/
+ │   ├── ms-usuario/
+ │   ├── ms-pago/
+ │   ├── config/vscode/     # Configuración compartida de ejecución
+ │   ├── deploy/            # Nginx y systemd
+ │   ├── CreaBase_Volcan.sql
+ │   ├── .env.example
+ │   ├── pom.xml
+ │   └── mvnw.cmd
+ ├── frontend/
+ │   ├── public/
+ │   ├── src/
+ │   ├── .env.example
+ │   ├── .env.production
+ │   ├── package.json
+ │   └── vite.config.js
+ ├── docs/
+ │   ├── diagramas/
+ │   ├── despliegue/
+ │   ├── pruebas/          # Cobertura histórica 2.0.0
+ │   └── integracion-300.md
+ └── README.md
+```
+
+Los módulos Java utilizan Spring Boot 4.2.0, Spring Cloud 2026.0.0, Java 21, Maven, Spring Data JPA, Hibernate, MySQL, Flyway, Jakarta Validation, Lombok, OpenFeign, Actuator y OpenAPI según la responsabilidad de cada módulo. La interfaz utiliza React 19, Vite, Bootstrap, React Router, Leaflet y Lucide.
+
+<a id="datos-300"></a>
+## 🗄️ Persistencia y base de datos
+
+El script [CreaBase_Volcan.sql](backend/CreaBase_Volcan.sql) prepara los ocho esquemas y el usuario de conexión local. Se puede abrir en la conexión MySQL de Laragon con un usuario autorizado. **El script original contiene DROP DATABASE y una clave de demostración: ejecutarlo únicamente para inicializar un entorno descartable. No usarlo para recuperar una base que deba conservarse.** Cada microservicio ejecuta sus migraciones `V1__crear_tablas.sql` y `V2__insertar_datos.sql` mediante Flyway. Las tablas no se crean desde React.
+
+Los archivos `.env` reales de la instalación se conservan localmente y no se versionan. La clave de demostración que aparece en el SQL no debe reutilizarse en una instalación pública. Los datos iniciales de las migraciones y pruebas corresponden al entorno de demostración. Consultar [configuración e integración](docs/integracion-300.md).
+
+<a id="api-300"></a>
+## 🔐 API REST, sesiones e integración
+
+La entrada local de la API es `http://localhost:8080/api/v1`. Gateway descubre los módulos a través de Eureka y dirige cada solicitud al destino configurado. React centraliza el acceso HTTP en `frontend/src/services/api.js`, utiliza `fetch`, envía cookies con `credentials: 'include'` y procesa los mensajes de error de la API. Las operaciones privadas comprueban permisos y sesión desde el backend. Las cookies de sesión son HttpOnly. El origen permitido es configurable y debe coincidir con la dirección de la interfaz. El modo HTTP local no equivale a un despliegue de producción con HTTPS.
+
+| Ruta desde `/api/v1` | Destino |
+| :--- | :--- |
+| `/accesos/**` | Acceso |
+| `/productos/**`, `/categorias/**`, `/ofertas/**`, `/imagenes/**` | Catálogo |
+| `/logistica/**` | Logística |
+| `/contenidos/**` | Contenido |
+| `/pedidos/**`, `/carritos/**` | Venta |
+| `/contactos/**` | Contacto |
+| `/pagos/metodos` | Pago |
+
+El frontend consulta los datos del servidor y conserva temporalmente las respuestas en memoria. El navegador puede mantener el identificador del carrito, pero los productos y cantidades se gestionan en el servidor. Cuando no hay conexión, se informa la indisponibilidad del servicio correspondiente. La autorización no depende solamente de ocultar botones o rutas de React.
+
+<a id="local-300"></a>
+## 🚀 Instalación y ejecución local
+
+**Requisitos:** Java 21, Node.js compatible con el lockfile, npm, MySQL 8 en Laragon, Visual Studio Code con extensiones Java y Spring Boot. Abrir la raíz del repositorio. Los archivos locales originales entregados se conservan con sus valores de demostración. En un clon público sin ellos, copiar `.env.example` a `.env` y completar las variables locales. El SQL y la contraseña configurada deben corresponder.
+
+1. Iniciar MySQL en Laragon. Ejecutar `backend/CreaBase_Volcan.sql` solamente en una instalación nueva.
+2. Copiar `backend/config/vscode/launch.json` y `settings.json` a `.vscode/` si todavía no existen. Las configuraciones cargan `backend/.env` y utilizan el directorio de cada módulo.
+3. Ejecutar primero `ms-registry`, luego los ocho servicios de negocio y finalmente `ms-gateway` desde Run and Debug o Spring Boot Dashboard. Verificar que cada servicio termine de iniciar.
+4. En una terminal independiente, ejecutar el frontend:
+
+```powershell
+Set-Location frontend
+npm ci
+npm run dev
+```
+
+La URL habitual es `http://localhost:5173`. Mantener el mismo origen que `FRONTEND_ORIGIN`. No es necesario publicar el proyecto en AWS para ejecutarlo localmente.
+
+Para generar artefactos, desde la raíz:
+
+```powershell
+Set-Location backend
+.\mvnw.cmd clean package -DskipTests
+Set-Location ../frontend
+npm ci
+npm run build
+```
+
+Los JAR quedan en `backend/ms-*/target/` y la aplicación compilada en `frontend/dist/`. El empaquetado con `-DskipTests` no certifica la ejecución de pruebas.
+
+<a id="pruebas-300"></a>
+## 🧪 Pruebas y comprobaciones
+
+La versión contiene 127 archivos de pruebas React en el código entregado. Vitest y React Testing Library simulan las respuestas de API y permiten comprobar renderizado, validación, interacción y manejo de errores. No se incluyen clases de prueba Java en esta distribución. Las pruebas REST Client de catálogo, acceso, logística, contenido, contacto, venta y pago permiten comprobar el contrato HTTP con la aplicación en ejecución. Las solicitudes con credenciales de demostración se entregan también como copias locales ignoradas por Git.
+
+```powershell
+Set-Location frontend
+npm run test:run
+npm run test:coverage
+```
+
+El [informe HTML de cobertura de la versión 2.0.0](docs/pruebas/index.html) se conserva como evidencia histórica. No representa una ejecución nueva de la suite 3.0.0. La nueva cobertura se obtiene ejecutando Vitest desde `frontend/` y queda en `frontend/coverage/`.
+
+Ver [documentación de integración y pruebas REST](docs/integracion-300.md). En el despliegue anterior, la guía registra diez validaciones Postman aprobadas, pruebas CRUD y comprobaciones de persistencia en MySQL. Estos resultados corresponden al entorno documentado, no a una nueva ejecución de este paquete.
+
+<a id="aws-300"></a>
+## ☁️ Despliegue en AWS y recuperación
+
+![Arquitectura AWS del despliegue documentado](docs/diagramas/arquitectura-aws-300.png)
+
+La implementación documentada utilizó una EC2 t3.large en `us-east-1a`, Ubuntu, Java 21, Nginx, systemd, MySQL y EBS. La interfaz se entrega por HTTP y Nginx reenvía `/api/` a Gateway. No se utilizó un balanceador, RDS, Route 53 ni HTTPS. El diagrama representa la arquitectura de ese despliegue.
+
+- [Guía de despliegue original (PDF)](docs/despliegue/guia-despliegue-aws.pdf): procedimiento de infraestructura, instalación, transferencia de JAR, publicación React, pruebas y recuperación.
+- [Adaptación de rutas y recuperación con IP elástica](docs/despliegue/adaptacion-rutas-300.md): diferencias entre el ZIP original y la estructura actual `backend/` y `frontend/`, incluyendo el cambio posterior de IP elástica.
+
+Los recursos AWS no se crean automáticamente al descargar este repositorio. La guía permite reproducir la implementación en una instancia autorizada. Los archivos de despliegue no contienen las credenciales reales de EC2 ni claves privadas. La versión local no requiere la IP elástica ni depende de AWS.
+
+<a id="alcance-300"></a>
+## 🛡️ Alcance técnico y versionado
+
+Los pagos y el envío de novedades corresponden a funciones de demostración, no a un servicio financiero o de correo productivo. Las cuentas iniciales no deben exponerse públicamente sin sustituir sus claves y proteger la conexión. La versión 3.0.0 mantiene los tags anteriores y el informe de cobertura histórico. La integración del frontend con los microservicios reemplaza el modelo de persistencia simulada anterior.
+
+**Gas El Volcán · Grupo 3**
+**Tecnologías:** React · Vite · Spring Boot · Spring Cloud · MySQL · Flyway · REST · AWS · Git/GitHub

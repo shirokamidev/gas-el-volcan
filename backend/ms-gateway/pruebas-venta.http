@@ -1,0 +1,139 @@
+# REST Client: conservar las cookies de las respuestas y ejecutar las peticiones en orden.
+# Pruebas REST de venta a través del Gateway
+# Ejecutar las peticiones en orden con REST Client
+@base = http://localhost:8080/api/v1
+@claveAdmin = REEMPLAZAR_LOCALMENTE
+@claveDemo = REEMPLAZAR_LOCALMENTE
+
+# Antes de las operaciones privadas, iniciar sesión con el rol correspondiente.
+
+### Iniciar sesión de administrador
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "roc.contreras@profesor.duoc.cl",
+    "password": "{{claveAdmin}}"
+}
+
+### Rastrear pedido de ejemplo
+POST {{base}}/pedidos/rastreo
+Content-Type: application/json
+
+{
+    "numero": "GV-684219-572361",
+    "rut": "22581029K"
+}
+
+### Listado de pedidos
+GET {{base}}/pedidos
+
+### Iniciar sesión de vendedor
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "seb.munoz@gmail.com",
+    "password": "{{claveDemo}}"
+}
+
+### Consultar pedidos como vendedor
+GET {{base}}/pedidos
+
+### Inicio de sesión cliente
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "csoto.miranda@gmail.com",
+    "password": "{{claveDemo}}"
+}
+
+### Consultar pedidos propios
+GET {{base}}/pedidos
+
+### Registrar pedido de prueba (descuenta stock real local)
+# @name crearPedido
+POST {{base}}/pedidos
+Content-Type: application/json
+
+{
+    "cliente": "Camila Soto Miranda",
+    "telefono": "971283940",
+    "direccion": "Los Puelches 123",
+    "comuna": "Chillán",
+    "region": "Región de Ñuble",
+    "referencia": "Prueba local",
+    "medioPago": "Pago al recibir",
+    "productos": [
+        {
+            "id": 2,
+            "cantidad": 1
+        }
+    ]
+}
+
+### Inicio de sesión administrador para actualizar el pedido
+POST {{base}}/accesos/login
+Content-Type: application/json
+
+{
+    "correo": "roc.contreras@profesor.duoc.cl",
+    "password": "{{claveAdmin}}"
+}
+
+### Actualizar el pedido creado por esta colección
+PUT {{base}}/pedidos/{{crearPedido.response.body.$.id}}/estado
+Content-Type: application/json
+
+{
+    "etapa": 1
+}
+
+### Cerrar sesión de prueba
+POST {{base}}/accesos/logout
+
+# Pruebas REST de carrito a través del Gateway
+# Ejecutar las peticiones en orden con REST Client
+
+### Consultar carrito
+# @name consultarCarrito
+GET {{base}}/carritos
+
+### Actualizar carrito
+PUT {{base}}/carritos
+X-Carrito-Id: {{consultarCarrito.response.headers.X-Carrito-Id}}
+Content-Type: application/json
+
+[
+    {
+        "id": 2,
+        "cantidad": 1
+    }
+]
+
+### Vaciar carrito
+PUT {{base}}/carritos
+X-Carrito-Id: {{consultarCarrito.response.headers.X-Carrito-Id}}
+Content-Type: application/json
+
+[]
+
+### Validar cantidad inválida (400)
+PUT {{base}}/carritos
+X-Carrito-Id: {{consultarCarrito.response.headers.X-Carrito-Id}}
+Content-Type: application/json
+
+[
+    {
+        "id": 2,
+        "cantidad": 0
+    }
+]
+
+### Consultar carrito de ejemplo guardado por Flyway (200)
+GET {{base}}/carritos
+X-Carrito-Id: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB
+
+### Consultar estados y duración del seguimiento (200)
+GET {{base}}/pedidos/configuracion
